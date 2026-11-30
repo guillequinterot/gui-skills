@@ -236,6 +236,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso).
 - **Herramientas:** Canva MCP (import-design-from-url, edit-design, export-design), HTML+Pillow, orquestación multicuenta
 
+### 2026-11-30 · caso-web-salud-01 · julian
+
+- **Qué se hizo:** Subpagina de condicion: ajustes visuales finales (callout sin fondo, etiquetas antes/despues en el slider, un solo video de testimonio centrado, reordenar columna de credenciales, enlace PubMed verificado por E-utilities, imagen nueva) y header y footer del subsitio sin links al sitio hermano
+- **Salió bien:** Medir por JS antes de tocar evito un cambio innecesario: la foto que se pidio centrar ya estaba centrada y se pregunto en vez de adivinar
+- **Salió mal / incidencia:** Pedido ambiguo de centrado consumio varias mediciones; conviene pedir captura o ancho cuando lo medido no muestra el problema
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
