@@ -236,6 +236,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso).
 - **Herramientas:** Canva MCP (import-design-from-url, edit-design, export-design), HTML+Pillow, orquestación multicuenta
 
+### 2026-11-30 · caso-web-salud-01 · julian
+
+- **Qué se hizo:** Subpágina de condición (segunda del subsitio) como gemela de la existente, con internas propias copiadas de las globales y adaptadas; contenido literal del Doc del cliente; imágenes generadas y casos reales antes/después.
+- **Salió bien:** Copiar componentes en vez de maquetar ahorró tokens; QA en modo ahorro (375/1440) con medición por JS sin capturas; slider con bucle arreglado siguiendo un índice propio e ignorando el scrollend del salto instantáneo.
+- **Salió mal / incidencia:** Los TODO del cliente bloquean la publicación (permisos de reseñas y fotos); rutas limpias, 301 y sitemap dependen del repo de dev; el panel del navegador oculto ralentiza el scroll suave y da falsos fallos si se mide con poca espera.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
