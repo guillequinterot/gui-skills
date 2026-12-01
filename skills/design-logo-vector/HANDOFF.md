@@ -59,6 +59,14 @@ Skill **propia** del mantenedor, **sub-skill de `direct-visual-design`** (la pri
 - **Regla candidata:** ninguna
 - **Herramientas:** Python, fontTools, Playwright
 
+### 2026-12-01 · caso-landing-inversion-01 · guille
+
+- **Qué se hizo:** Rebrand tras rechazo del logo por el cliente: 3 propuestas con el nombre completo en sans bold (A solo tipografica con cortes a 30 grados, B monograma + textos, C icono + textos), checkpoint con recomendacion, 12 mockups compuestos desde los PNG reales (tarjeta, valla, lobby, web), hoja de entrega vertical de 1080 px por logo; el cliente eligio A; logo y favicon publicados en su web
+- **Salió bien:** Fuente extendida con letras V y A dibujadas, checkpoint antes del kit, logo siempre compuesto desde PNG/SVG reales (nunca por IA), hojas hechas con HTML + Chrome headless, QA en dos rondas que arreglo la web del mockup y el comparativo
+- **Salió mal / incidencia:** El monograma B (una V sola con chaflan) se parecia a la V de la propuesta A y hubo que rehacerlo como V+D; la propuesta tipografica no tenia simbolo propio y el favicon tuvo que salir de su V Incidencia: Dos propuestas compartian su rasgo distintivo y no se detecto antes del checkpoint
+- **Regla candidata:** Antes del checkpoint, poner las 3 propuestas juntas en una hoja y comprobar que ninguna comparte su forma distintiva con otra; decidir desde el brief cual es el favicon cuando una propuesta no tiene simbolo
+- **Herramientas:** Claude Team CLI (logos), Codex (mockups, hojas, web local), Chrome headless
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -66,3 +74,4 @@ Skill **propia** del mantenedor, **sub-skill de `direct-visual-design`** (la pri
 | Regla | Visto en (casos) | Estado |
 |---|---|---|
 | Un SVG de logo con > 40 segmentos rectos y 0 curvas se trata como trazo por píxeles (ROJO en `verificar_vectorizado.py`) | prueba sintética (2026-10-31) | Heurística propia, sin probar en un caso real |
+| Antes del checkpoint, poner las 3 propuestas juntas en una hoja y comprobar que ninguna comparte su forma distintiva con otra; decidir desde el brief cual es el favicon cuando una propuesta no tiene simbolo | caso-landing-inversion-01 | candidata |

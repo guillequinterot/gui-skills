@@ -244,6 +244,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** hojas de contacto con ffmpeg
 
+### 2026-12-01 · caso-landing-inversion-01 · guille
+
+- **Qué se hizo:** Entrega de presentacion de 3 propuestas de logo como una hoja vertical de 1080 px por opcion (portada, logotipo, versiones, simbolo, colores, tipografia, aplicaciones, cierre) con muy poco texto, a partir de una referencia visual del usuario; cambio de logo y favicon en la web con el mismo diseno
+- **Salió bien:** Hoja sencilla sin agregar contenido nuevo; bloques a todo el ancho con ritmo parejo; mockups ya aprobados reutilizados
+- **Salió mal / incidencia:** Primera version con huecos blancos de unos 300 px y bloque de simbolo descentrado; hubo que ajustar el generador y regenerar las 3 hojas
+- **Regla candidata:** ninguna
+- **Herramientas:** Codex, Chrome headless
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
