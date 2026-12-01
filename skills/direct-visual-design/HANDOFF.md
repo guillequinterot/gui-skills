@@ -236,6 +236,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso).
 - **Herramientas:** Canva MCP (import-design-from-url, edit-design, export-design), HTML+Pillow, orquestación multicuenta
 
+### 2026-11-30 · caso-reel-03 · guille
+
+- **Qué se hizo:** Capa grafica y QA en dos pasadas de un reel tutorial 9:16 (rotulos de paso, resaltes, subtitulos con palabras clave en dorado, tarjeta CTA) sobre el sistema de diseno de redes del cliente.
+- **Salió bien:** el sistema de diseno de redes (tokens, rotulos, panel CTA) se aplico directo al video
+- **Salió mal / incidencia:** el QA de v1 se hizo con hoja de contacto, sin ver el video en movimiento ni oirlo
+- **Regla candidata:** ninguna
+- **Herramientas:** hojas de contacto con ffmpeg
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

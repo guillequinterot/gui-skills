@@ -217,6 +217,14 @@ Relación con otras skills:
 - **Regla candidata:** La plantilla vertical debe admitir 7 nodos en la lista sin solapar subtitulos
 - **Herramientas:** no indicadas
 
+### 2026-11-30 · caso-reel-03 · guille
+
+- **Qué se hizo:** Reel 9:16 de 2:00 que combina un screen recording (protagonista) con un video de persona hablando: persona recortada en alfa con rembg solo en sus tramos (22,5 s), voz en off sincronizada con los pasos de la herramienta, subtitulos por frase, tarjeta CTA y musica IA del usuario mezclada 16 dB bajo la voz (-16 LUFS). v2 aprobada tras agrandar la pantalla y bajar subtitulos.
+- **Salió bien:** rembg ya instalado bastó para el alfa sin servicios de pago; reutilizar alfa, voz y timeline hizo la v2 en ~20 min; anadir_musica.py dejó la mezcla en un comando
+- **Salió mal / incidencia:** v1 con la pantalla de la herramienta pequena (~40 % vacio) por respetar zonas seguras: el usuario prefirio pantalla grande y subtitulos abajo; el ejecutor marco pasos tarde y no leyo la nota de musica anadida al encargo a mitad de trabajo Incidencia: la terminal que lanzo el ejecutor murio con codigo 255 y el proceso hijo siguio vivo; el vigilante se cayo y hubo que rearmarlo varias veces
+- **Regla candidata:** en tutoriales de screen recording vertical, la captura debe ocupar ~90 % del ancho aunque los subtitulos invadan la zona de interfaz (1 caso)
+- **Herramientas:** hyperframes, rembg, ffmpeg (Shotcut), faster-whisper, verify_entrega.py, anadir_musica.py
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -244,3 +252,4 @@ Relación con otras skills:
 | Un revisor distinto debe intentar refutar cada P0/P1 antes de que alguien lo arregle; las prohibiciones de la marca no se rebajan por breves (candidata: falta una pieza real) | caso-fuentes-video-02 | candidata |
 | Antes de planear voz o musica de pago, consultar el saldo con account_balance y confirmar que el ejecutor tiene las herramientas; si el usuario graba su voz, entregarle el guion final cerrado antes de producir, para no regrabar ni re-renderizar. | caso-redes-02 | candidata |
 | La plantilla vertical debe admitir 7 nodos en la lista sin solapar subtitulos | caso-video-blog-02 | candidata |
+| en tutoriales de screen recording vertical, la captura debe ocupar ~90 % del ancho aunque los subtitulos invadan la zona de interfaz (1 caso) | caso-reel-03 | candidata |
