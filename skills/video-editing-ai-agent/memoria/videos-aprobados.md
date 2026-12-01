@@ -254,3 +254,23 @@ Etiquetas: blog, comparativa, trading
 - con 7 reglas la lista del vertical se solapaba con los subtitulos (arreglado solo en esa pieza, la plantilla no se toco); Whisper oyo mal 'Rendimientos' en la frase legal
 
 Etiquetas: video, blog, voz-local, vertical, horizontal
+
+## V013 · Reel tutorial calculadora caso-reel-03 (v2, 120 s) · 2026-11-30
+
+- **Pieza:** Reel Instagram 9:16 tutorial de herramienta web · 1080x1920 · 120.1 s · ruta `screen-recording-protagonista + persona en alfa + voz en off` · motor hyperframes + rembg + ffmpeg · proyecto `caso-reel-03`
+- **Mensaje:** Cómo usar la calculadora de costos de cierre del sitio, paso a paso
+- **Aprobado por Guille:** «Aprobado»
+- **Aprobado explícitamente:** estructura gancho con persona recortada en alfa (15 s) > tutorial de pantalla con voz en off y pasos rotulados > cierre con persona y tarjeta CTA; pantalla de la herramienta grande (~90 % del ancho) y subtitulos en el tercio inferior ignorando zonas de reserva (pedido v2); musica suave generada con IA por el usuario, 16 dB bajo la voz, mezcla -16 LUFS
+- **Sin decidir (no usar como preferencia):** difuminar datos de la propiedad visibles en la grabacion; subtitulos bajo vs texto de la publicacion de Instagram
+- **Estructura:** gancho persona alfa 0-15 s > portada del sitio 15-25 s > pasos 1-5 sobre pantalla 25-109 s > persona + logo + tarjeta CTA 109-120 s
+- **Receta:** rembg (isnet/u2net_human_seg) solo en tramos de la persona (22,5 s de 198 s) -> ProRes 4444; captura 416 px escalada ~x2,4 en tarjeta con zooms; subtitulos por frase con palabras clave en dorado; anadir_musica.py (bed -16 dB, EQ -6 dB a 1,8 kHz)
+- **Medido:** -16.0 LUFS; pico -2.7 dBFS; 1080x1920 30 fps BT.709
+
+**Lo bueno (repetir)**
+- v2 legible en telefono; gancho con pregunta del cliente; resaltes de pasos claros
+
+**Lo malo (evitar)**
+- v1: tarjeta de pantalla pequena dejaba ~40 % vacio (costo: una v2)
+- ejecutor no marco pasos a tiempo y no vio la nota de musica (costo: mezcla manual del orquestador)
+
+Etiquetas: reel, tutorial, screen-recording, alfa, voz, musica-ia
