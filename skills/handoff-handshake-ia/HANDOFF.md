@@ -53,6 +53,14 @@ Skill **propia** del mantenedor para que los agentes de IA traspasen proyectos y
 - **Regla candidata:** ninguna
 - **Herramientas:** Codex, Claude Pro CLI, subagentes de Desktop
 
+### 2026-12-09 · caso-piezas-universidad-02 · guille
+
+- **Qué se hizo:** Encargo y ronda de corrección delegados a un ejecutor CLI con sello, progreso y vigilante.
+- **Salió bien:** El encargo con texto literal y pasos medibles permitió QA directo sobre los PNG.
+- **Salió mal / incidencia:** El aviso de inactividad del mod marcó 15 horas cuando el reloj mostraba pocos minutos.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
