@@ -252,6 +252,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** Codex, Chrome headless
 
+### 2026-12-09 · caso-piezas-universidad-02 · guille
+
+- **Qué se hizo:** QA visual de tres formatos de una pieza de webinar derivada de una línea gráfica aprobada.
+- **Salió bien:** Sustituir la tarjeta de conferencista por una foto temática en el mismo hueco mantuvo la línea gráfica.
+- **Salió mal / incidencia:** Nada relevante más allá de los dos ajustes de composición anotados en canva-design.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

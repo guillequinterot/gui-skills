@@ -120,6 +120,14 @@ Verificación por exportación: diferencia media HTML↔Canva de referencia 8–
 - **Regla candidata:** Antes del primer edit-design, ensanchar a 900 px las cajas de titulares en fuente condensada con mas de 14 caracteres; en el preparado, calcular height de cada <img> que solo traiga width.
 - **Herramientas:** import-design-from-url, upload-asset-from-url, read-design, edit-design, merge-designs, export-design, temp_host.sh, canva_verify.py
 
+### 2026-12-09 · caso-piezas-universidad-02 · guille
+
+- **Qué se hizo:** Pieza de webinar sin conferencista (post, historia y banner) a partir de una copia del diseño aprobado, con foto de stock recortada en local; segunda ronda de ajustes tras aprobación.
+- **Salió bien:** Copiar el diseño y reemplazar texto conservó la negrita parcial y las capas; el recorte con el modelo birefnet-portrait quedó limpio en cabello y casco.
+- **Salió mal / incidencia:** El auto-QA del ejecutor dio por bueno un artículo colgando después de los dos puntos del título y, en la historia, el objeto que explica el tema casi fuera del lienzo; lo detectó el QA del orquestador.
+- **Regla candidata:** En títulos con parte en negrita terminada en dos puntos, cortar la línea ahí; en historias, comprobar que el objeto que explica el tema se vea.
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -141,6 +149,7 @@ Estas viven en `memoria/inbox-aprendizajes.md` (candidatas, sin promover); se pr
 | Tras importar a Canva, compensar top ≈ -0,1 x font-size en titulares Montserrat 800 (101 px: -9/-10; 127 px: -13; 156 px: -16; 116 px: -12) y -1/-2 px en textos de 56-58 px; verificar exportando y comparando bandas de texto con el render del HTML. | caso-carrusel-02 | candidata |
 | Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso). | caso-carrusel-02 | candidata |
 | Antes del primer edit-design, ensanchar a 900 px las cajas de titulares en fuente condensada con mas de 14 caracteres; en el preparado, calcular height de cada <img> que solo traiga width. | caso-carrusel-02 | candidata |
+| En títulos con parte en negrita terminada en dos puntos, cortar la línea ahí; en historias, comprobar que el objeto que explica el tema se vea. | caso-piezas-universidad-02 | candidata |
 
 ## 6. Anexos heredados
 
