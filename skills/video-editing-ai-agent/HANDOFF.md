@@ -225,6 +225,14 @@ Relación con otras skills:
 - **Regla candidata:** en tutoriales de screen recording vertical, la captura debe ocupar ~90 % del ancho aunque los subtitulos invadan la zona de interfaz (1 caso)
 - **Herramientas:** hyperframes, rembg, ffmpeg (Shotcut), faster-whisper, verify_entrega.py, anadir_musica.py
 
+### 2026-12-11 · caso-grupo-agro-01 · guille
+
+- **Qué se hizo:** Reel 9:16 de 22.6 s animado desde 5 páginas de Canva reconstruidas por capas con HyperFrames; entregado en dos variantes (zona segura y posiciones originales)
+- **Salió bien:** Capas con assets originales y textos recortados de la exportación: fidelidad alta (diferencia media 1-3 niveles). Entregar las dos variantes dejó elegir: se aprobó la de posiciones originales
+- **Salió mal / incidencia:** La variante de zona segura, presentada como principal, perdió contraste y aire al mover bloques de texto; no fue la elegida. Se siguió con QA y arreglos cuando el usuario ya daba la pieza por buena
+- **Regla candidata:** Con un diseño ya aprobado, la versión principal respeta sus posiciones; la de zona segura se ofrece como alternativa explicando qué tapa la interfaz. Mostrar el video al usuario antes de lanzar más rondas de QA o arreglos
+- **Herramientas:** Canva MCP (lectura y exportación), HyperFrames, ffmpeg, Pillow
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -253,3 +261,4 @@ Relación con otras skills:
 | Antes de planear voz o musica de pago, consultar el saldo con account_balance y confirmar que el ejecutor tiene las herramientas; si el usuario graba su voz, entregarle el guion final cerrado antes de producir, para no regrabar ni re-renderizar. | caso-redes-02 | candidata |
 | La plantilla vertical debe admitir 7 nodos en la lista sin solapar subtitulos | caso-video-blog-02 | candidata |
 | en tutoriales de screen recording vertical, la captura debe ocupar ~90 % del ancho aunque los subtitulos invadan la zona de interfaz (1 caso) | caso-reel-03 | candidata |
+| Con un diseño ya aprobado, la versión principal respeta sus posiciones; la de zona segura se ofrece como alternativa explicando qué tapa la interfaz. Mostrar el video al usuario antes de lanzar más rondas de QA o arreglos | caso-grupo-agro-01 | candidata |

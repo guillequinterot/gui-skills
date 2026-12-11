@@ -128,6 +128,14 @@ Verificación por exportación: diferencia media HTML↔Canva de referencia 8–
 - **Regla candidata:** En títulos con parte en negrita terminada en dos puntos, cortar la línea ahí; en historias, comprobar que el objeto que explica el tema se vea.
 - **Herramientas:** no indicadas
 
+### 2026-12-11 · caso-grupo-agro-01 · guille
+
+- **Qué se hizo:** Lectura y exportación de 5 páginas de un diseño existente (sin modificarlo) como base de un reel
+- **Salió bien:** La exportación por página más la geometría de la lectura bastan para reconstruir capas fieles
+- **Salió mal / incidencia:** Algunos assets del diseño devuelven permiso denegado; se recortaron de la exportación
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
