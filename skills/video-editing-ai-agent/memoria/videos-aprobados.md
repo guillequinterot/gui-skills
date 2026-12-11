@@ -274,3 +274,22 @@ Etiquetas: video, blog, voz-local, vertical, horizontal
 - ejecutor no marco pasos a tiempo y no vio la nota de musica (costo: mezcla manual del orquestador)
 
 Etiquetas: reel, tutorial, screen-recording, alfa, voz, musica-ia
+
+## V014 · Reel animado desde un carrusel de historias ya diseñado en Canva · 2026-12-11
+
+- **Pieza:** reel de marca a partir de 5 páginas 1080x1920 aprobadas · 9:16 1080x1920, 30 fps, sin audio · 22.6 s · ruta `diseño aprobado en Canva reconstruido por capas y animado` · motor HyperFrames 0.8.162 + ffmpeg · proyecto `caso-grupo-agro-01`
+- **Mensaje:** Contar el diseño estático en orden, sin textos ni imágenes nuevas
+- **Aprobado por Guille:** «este fue el que quedo (versión con posiciones de Canva); quedo bien el video gracias»
+- **Aprobado explícitamente:** (no se detalló: aprobación general de la pieza)
+- **Sin decidir (no usar como preferencia):** Sin música ni voz; sin probar en un teléfono
+- **Estructura:** 5 escenas (4.0, 5.6, 4.4, 4.8, 3.8 s) unidas por empuje vertical de 0.6 s; título visible desde el fotograma 0
+- **Receta:** exportar cada página como verdad; rehacer fondos, velos y logos con los assets originales y la geometría de Canva; recortar textos y sellos de la exportación por diferencia; entradas por líneas y sellos con rebote; zoom lento en la foto
+- **Medido:** 
+
+**Lo bueno (repetir)**
+- Eligió la variante con las posiciones exactas del diseño; texto y tipografía idénticos a Canva
+
+**Lo malo (evitar)**
+- La variante principal movía textos para esquivar la interfaz de Instagram y no fue la elegida
+
+Etiquetas: canva, reel, capas, hyperframes, zona-segura
