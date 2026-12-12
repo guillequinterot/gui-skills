@@ -260,6 +260,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-11 · caso-marca-unas-01 · guille
+
+- **Qué se hizo:** Plantillas de un UI kit de redes para un estudio de uñas, una por una (cartel, buscador, frase 9:16, mosaico de 9), a partir de referencias de Pinterest; ejecutadas por otra cuenta con QA del orquestador.
+- **Salió bien:** Construir y mostrar una plantilla a la vez permitió corregir a tiempo. Extender con IA solo el fondo de la foto para 9:16, con la foto original encima, gustó más que las bandas y degradados.
+- **Salió mal / incidencia:** La primera versión quedó sin carácter y otra con demasiados elementos. El texto con sombra suave para lograr contraste no gustó; al quitarla, el tema oscuro sin fondo oscuro parejo quedó casi igual al claro.
+- **Regla candidata:** Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar.
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -286,6 +294,7 @@ Contenido de la carpeta:
 | En un CV, no escribir ningún dato de contacto o disponibilidad que no esté en una fuente; ante conflicto entre fuentes, usar la del sitio propio y dejarlo marcado para confirmar (1 caso). | caso-cv-01 | candidata |
 | Tras importar a Canva, compensar top ≈ -0,1 x font-size en titulares Montserrat 800 (101 px: -9/-10; 127 px: -13; 156 px: -16; 116 px: -12) y -1/-2 px en textos de 56-58 px; verificar exportando y comparando bandas de texto con el render del HTML. | caso-carrusel-02 | candidata |
 | Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso). | caso-carrusel-02 | candidata |
+| Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar. | caso-marca-unas-01 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
