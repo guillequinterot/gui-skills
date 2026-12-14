@@ -81,6 +81,14 @@ Nace de analizar el sistema de código abierto **Helix** (MIT, de Marta Conde) y
 - **Regla candidata:** En un kit sin codigo, no crear capa semantica ni renombrar propiedades hasta conocer los nombres de los tokens del cliente.
 - **Herramientas:** Claude Code, Figma MCP use_figma, contraste.py
 
+### 2026-12-14 · caso-ds-03 · guille
+
+- **Qué se hizo:** Menu de escritorio y movil y pie de pagina de un sitio real adaptados al UI kit en Figma, con desplegables prototipados como componente interactivo. Aprobado por el dueño.
+- **Salió bien:** Recorrer el sitio publico con un navegador automatizado, pasando el cursor y abriendo cada desplegable, antes de dibujar; un componente con un estado por panel para prototipar.
+- **Salió mal / incidencia:** Adapte el menu a fondo claro siguiendo la guia y el dueño lo queria oscuro como el sitio; los velos salieron solidos porque la opacidad del relleno enlazado a variable se ignora. Incidencia: En el plugin de Figma, la opacidad de un relleno enlazado a variable no se aplica: ponerla en la capa.
+- **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
+- **Herramientas:** Claude Code, Figma MCP, Playwright
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -90,3 +98,4 @@ Nace de analizar el sistema de código abierto **Helix** (MIT, de Marta Conde) y
 | La entrega de documentacion de un sistema es una carpeta con logo del cliente y capa para IA (sistema.json, llms.txt, AGENTS.md), no solo una pagina | caso-ds-01 | candidata |
 | En website con código existente: generar tokens.md con script y validar nombres de clase de cada contrato contra el CSS real antes de darlo por escrito. | caso-ds-02 | candidata |
 | En un kit sin codigo, no crear capa semantica ni renombrar propiedades hasta conocer los nombres de los tokens del cliente. | caso-ds-03 | candidata |
+| Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
