@@ -284,6 +284,14 @@ Contenido de la carpeta:
 - **Regla candidata:** En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada.
 - **Herramientas:** Claude Code, Figma MCP, PyMuPDF, Pillow
 
+### 2026-12-14 · caso-ds-03 · guille
+
+- **Qué se hizo:** Menu de escritorio y movil y pie de pagina de un sitio real adaptados al UI kit en Figma, con desplegables prototipados como componente interactivo. Aprobado por el dueño.
+- **Salió bien:** Recorrer el sitio publico con un navegador automatizado, pasando el cursor y abriendo cada desplegable, antes de dibujar; un componente con un estado por panel para prototipar.
+- **Salió mal / incidencia:** Adapte el menu a fondo claro siguiendo la guia y el dueño lo queria oscuro como el sitio; los velos salieron solidos porque la opacidad del relleno enlazado a variable se ignora. Incidencia: En el plugin de Figma, la opacidad de un relleno enlazado a variable no se aplica: ponerla en la capa.
+- **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
+- **Herramientas:** Claude Code, Figma MCP, Playwright
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -312,6 +320,7 @@ Contenido de la carpeta:
 | Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso). | caso-carrusel-02 | candidata |
 | Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar. | caso-marca-unas-01 | candidata |
 | En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada. | caso-ds-03 | candidata |
+| Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
