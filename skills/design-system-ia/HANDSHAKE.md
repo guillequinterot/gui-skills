@@ -22,7 +22,7 @@
 | `comparar_figma_contrato.py` | verificado con datos de prueba | 2026-10-27 | Falta probarlo con una lectura real de Figma |
 | `generar_biblioteca.py` + `extraer_modulo.py` | verificado | 2026-10-27 | Probado con el sitio de `caso-ds-01`: 11 módulos, 22 variantes, 83 copias sin vacíos; QA a 1440, 375 y 320 px; la entrega completa (16 archivos, con capa para IA) está en el hosting con `noindex` y SHA-256 verificado. Una herramienta externa de lectura de URLs leyó `llms.txt` y listó los 11 módulos. **Sin probar:** una IA construyendo una página completa solo con la URL; lector de pantalla real; otros navegadores |
 | Figma MCP (`use_figma`, solo lectura) | verificado | 2026-10-27 | Lectura de archivos de la comunidad sin duplicarlos; las funciones síncronas de variables no se probaron |
-| Figma MCP (escritura) | sin probar | — | Exige previsualizar y aprobar; cargar `figma:figma-use` antes |
+| Figma MCP (escritura) | verificado | 2026-12-14 | `caso-ds-03`: enlazar variables y describir sobre un kit existente. Exige previsualizar y aprobar; cargar `figma:figma-use` antes |
 | Cálculo automático del estado de un componente | no existe | — | Necesitaría un catálogo de ejemplos y un navegador automatizado |
 | Pruebas de teclado, analizador de accesibilidad en navegador, evaluaciones con IA | no existen | — | No se lanzan evaluaciones que gasten turnos de un modelo sin permiso expreso |
 | Servidor MCP de otro sistema (Helix) y su instalador de IA | sin probar | — | Por seguridad no se ejecutaron ni se registraron |

@@ -268,6 +268,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar.
 - **Herramientas:** no indicadas
 
+### 2026-12-14 · caso-ds-03 · guille
+
+- **Qué se hizo:** UI kit completo en Figma a partir de una guia PDF de diseño web: fundaciones (variables y estilos), documentacion, componentes con estados y plantillas; borrado de estilos anteriores y QA propio mas revision independiente.
+- **Salió bien:** La revision independiente encontro lo que el QA propio no vio; anotar los valores de los estilos antes de borrarlos; medir por script textos sin estilo y colores sueltos.
+- **Salió mal / incidencia:** El primer QA propio dejo pasar un anillo de foco invisible, un boton antiguo de dos tamaños todavia en uso y plantillas que eran solo texto. Incidencia: Un efecto de sombra con expansion no se dibujaba como anillo de foco; se resolvio con un rectangulo absoluto.
+- **Regla candidata:** ninguna
+- **Herramientas:** Claude Code, Figma MCP
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
