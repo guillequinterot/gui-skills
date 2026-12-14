@@ -276,6 +276,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Code, Figma MCP
 
+### 2026-12-14 · caso-ds-03 · guille
+
+- **Qué se hizo:** Ajuste de las plantillas del UI kit en Figma segun las paginas de hero de la guia PDF: anillos con desvanecido por mascara y proporciones medidas en el PDF, heroes redimensionados, clip content desactivado, QA con un segundo modelo y correccion de fotos estiradas. Aprobado por el dueño.
+- **Salió bien:** Medir radios y bandas sobre la imagen original del PDF; comprobar con geometria que texto y botones quedan fuera del arco; medir el contraste ocultando el texto y muestreando el fondo real.
+- **Salió mal / incidencia:** Al redimensionar marcos con fotos en modo recorte, las fotos quedaron estiradas y no lo detecte yo sino el dueño; los anillos tapaban el texto del hero en la primera version; clip content quedaba activado por defecto en todos los marcos creados. Incidencia: resize() no recalcula imageTransform en modo CROP: hay que comparar la proporcion del recorte con la del marco despues de cada cambio de tamaño.
+- **Regla candidata:** En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada.
+- **Herramientas:** Claude Code, Figma MCP, PyMuPDF, Pillow
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -303,6 +311,7 @@ Contenido de la carpeta:
 | Tras importar a Canva, compensar top ≈ -0,1 x font-size en titulares Montserrat 800 (101 px: -9/-10; 127 px: -13; 156 px: -16; 116 px: -12) y -1/-2 px en textos de 56-58 px; verificar exportando y comparando bandas de texto con el render del HTML. | caso-carrusel-02 | candidata |
 | Al montar titulares serif ultrabold >=90 px en Canva, subirlos ~0.07-0.08 em tras importar y medir por exportación; verificar el desfase en cada lámina (candidata: falta un segundo caso). | caso-carrusel-02 | candidata |
 | Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar. | caso-marca-unas-01 | candidata |
+| En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada. | caso-ds-03 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
