@@ -73,6 +73,14 @@ Nace de analizar el sistema de código abierto **Helix** (MIT, de Marta Conde) y
 - **Regla candidata:** En website con código existente: generar tokens.md con script y validar nombres de clase de cada contrato contra el CSS real antes de darlo por escrito.
 - **Herramientas:** validar_contrato.py, contraste.py, vocabulario_check.py, scripts propios del caso
 
+### 2026-12-14 · caso-ds-03 · guille
+
+- **Qué se hizo:** Auditoria de un UI kit ya montado en Figma (perfil website, gobierno individual, fuente de verdad la guia PDF del cliente): contraste de 37 pares, textos con estilo, altura unica de boton; enlazado a variables existentes de espaciados, radios, margenes moviles y paradas opacas de degradados, sin cambios visuales. Primera escritura real en Figma con la skill.
+- **Salió bien:** Aplicar solo lo invisible y separar aparte lo que cambia la logica, con opciones, evito cambios de mas; el dueño eligio no crear capa semantica hasta tener los tokens del cliente. La comparacion pixel a pixel antes y despues de las plantillas confirmo que no hubo cambio visual.
+- **Salió mal / incidencia:** La referencia de Figma pide mostrar antes de escribir y los enlaces invisibles se aplicaron sin vista previa. No se comprobo contraste sobre fotos. Incidencia: Enlazar una variable opaca a una parada transparente de degradado se evito por riesgo de volverla opaca (no probado).
+- **Regla candidata:** En un kit sin codigo, no crear capa semantica ni renombrar propiedades hasta conocer los nombres de los tokens del cliente.
+- **Herramientas:** Claude Code, Figma MCP use_figma, contraste.py
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -81,3 +89,4 @@ Nace de analizar el sistema de código abierto **Helix** (MIT, de Marta Conde) y
 |---|---|---|
 | La entrega de documentacion de un sistema es una carpeta con logo del cliente y capa para IA (sistema.json, llms.txt, AGENTS.md), no solo una pagina | caso-ds-01 | candidata |
 | En website con código existente: generar tokens.md con script y validar nombres de clase de cada contrato contra el CSS real antes de darlo por escrito. | caso-ds-02 | candidata |
+| En un kit sin codigo, no crear capa semantica ni renombrar propiedades hasta conocer los nombres de los tokens del cliente. | caso-ds-03 | candidata |
