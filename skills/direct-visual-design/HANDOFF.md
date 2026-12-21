@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Brandbook en HTML para una marca sombrilla con dos líneas de negocio: color, tipografía, recurso gráfico, imagen, key visual, aplicaciones y voz.
+- **Salió bien:** Aprobado por el usuario. Se avanzó sección por sección y el brandbook se regenera completo con scripts.
+- **Salió mal / incidencia:** Mezclar todas las referencias en una sola pieza no funcionó: cada estilo va por separado. El vehículo recortado sobre un fondo desenfocado se vio de juguete. Falta la prueba impresa.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

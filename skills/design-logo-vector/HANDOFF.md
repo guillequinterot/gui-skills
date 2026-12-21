@@ -67,6 +67,14 @@ Skill **propia** del mantenedor, **sub-skill de `direct-visual-design`** (la pri
 - **Regla candidata:** Antes del checkpoint, poner las 3 propuestas juntas en una hoja y comprobar que ninguna comparte su forma distintiva con otra; decidir desde el brief cual es el favicon cuando una propuesta no tiene simbolo
 - **Herramientas:** Claude Team CLI (logos), Codex (mockups, hojas, web local), Chrome headless
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Familia de tres logos en vector para una marca sombrilla y sus dos líneas, con variantes a color, una tinta, símbolo e icono.
+- **Salió bien:** Aprobado por el usuario. Una misma letra en tres contenedores (cuadrado, círculo y mitad de cada uno) distingue las marcas.
+- **Salió mal / incidencia:** Los nombres y la forma de la letra cambiaron varias veces durante el diseño. Falta la prueba impresa.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
