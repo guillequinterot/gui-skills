@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Portada del sitio con foto editorial única, fondo cálido y carrusel de logos; aprobada y pasada al brandbook
+- **Salió bien:** Una sola foto nítida con vehículos blancos y la marca aplicada en perspectiva; texto y botones en un solo bloque
+- **Salió mal / incidencia:** Capas recortadas con desenfoque rechazadas; el tono de fondo tomó varias vueltas (casi blanco, frío y oscuro) hasta un gris cálido claro
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
