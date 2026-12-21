@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Versión de celular de la portada: foto vertical extendida, texto y botones arriba, datos abajo; aprobada
+- **Salió bien:** Foto propia para celular con cielo y vía alargados para alojar el texto; los vehículos quedan completos en cualquier ancho
+- **Salió mal / incidencia:** La primera versión de celular reutilizaba la foto horizontal y se veía como un bloque aparte; los datos apilados quedaron con demasiado aire
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
