@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Portada completa aprobada (secciones, movimiento sobrio, menú de celular) y pasada a un sitio estático con componentes compartidos; ayudas de uso añadidas: flecha de bajar, volver arriba y barra al subir
+- **Salió bien:** Comparar por geometría la versión aprobada y la nueva en tres anchos confirma la fidelidad sin rondas de capturas; las decisiones se cerraron sección por sección
+- **Salió mal / incidencia:** Quitar una entrada del menú con un motivo inexacto obligó a restaurarla: verificar el sitio actual antes de recomendar quitar páginas
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
