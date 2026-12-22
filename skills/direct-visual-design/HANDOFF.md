@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Separación de secciones del inicio con un panel blanco escalonado que repite las esquinas de la portada; fondo general más claro; aprobado
+- **Salió bien:** Repetir la curva de la portada en el borde del panel une la página sin sumar adornos
+- **Salió mal / incidencia:** «Más sutil» se aplicó de más y casi borró el recurso: bajar un poco es mover un paso intermedio, no cambiar la forma
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
