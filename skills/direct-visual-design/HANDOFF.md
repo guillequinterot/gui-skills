@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-22 · caso-mod-equipo-01 · guille
+
+- **Qué se hizo:** Rediseño de un panel de estado de agentes en un motor de extensiones con componentes limitados: una sola pestaña, jerarquía e insignias de estado.
+- **Salió bien:** Boceto en texto antes de implementar; color solo para estado, siempre con símbolo y palabra; lo que está en curso primero. La persona usuaria dio el panel por bueno.
+- **Salió mal / incidencia:** El ejecutor no pudo ver el panel dibujado; las pruebas revisan la estructura, no el aspecto.
+- **Regla candidata:** ninguna
+- **Herramientas:** Claude Team CLI, pruebas del motor de extensiones
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

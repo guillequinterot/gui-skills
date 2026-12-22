@@ -61,6 +61,14 @@ Skill **propia** del mantenedor para que los agentes de IA traspasen proyectos y
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-22 · caso-mod-equipo-01 · guille
+
+- **Qué se hizo:** Cierre de jornada de un proyecto con varias cuentas de IA: estado vivo, ficha de cierre, nota externa y sellos puestos al día.
+- **Salió bien:** Los informes por encargo permitieron separar hecho, verificado, no verificado y pendientes reales sin repetir el trabajo.
+- **Salió mal / incidencia:** El HANDSHAKE tenía notas apiladas por cada ejecutor y la sección de estado llevaba diez días sin actualizar.
+- **Regla candidata:** Cada ejecutor reescribe la sección de estado del HANDSHAKE en vez de apilar notas encima.
+- **Herramientas:** Claude Team CLI, sello.py
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -68,4 +76,5 @@ Skill **propia** del mantenedor para que los agentes de IA traspasen proyectos y
 | Regla | Visto en (casos) | Estado |
 |---|---|---|
 | Umbral provisional: migrar solo si el HANDOFF no cabe en una lectura (unas 1.000 líneas o más) o hay un estado desactualizado conocido; entre 150 y 1.000 líneas sin evidencia en ningún sentido; si es corto y limpio, solo AGENTS.md, Último trabajo real y Estado en una frase. | caso-handoff-01, caso-handoff-02, caso-handoff-03, caso-handoff-04, caso-handoff-05 | candidata |
+| Cada ejecutor reescribe la sección de estado del HANDSHAKE en vez de apilar notas encima. | caso-mod-equipo-01 | candidata |
 
