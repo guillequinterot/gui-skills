@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Sección de servicio del inicio: título, dos fotos pequeñas, botón y cinco enlaces; aprobada en computador, tableta y celular
+- **Salió bien:** Prompts de imagen partiendo de fotos reales del cliente, con fondo gris y el color de marca solo en vehículo o uniforme; el logo oficial se monta encima después
+- **Salió mal / incidencia:** Una línea con círculos en celular se leía como pasos de un proceso; una petición ambigua sobre el tono del botón se aplicó al revés: medir contraste y confirmar si es más claro o más oscuro
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
