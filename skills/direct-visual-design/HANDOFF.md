@@ -292,6 +292,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-21 · caso-marca-servicios-01 · julian
+
+- **Qué se hizo:** Segunda sección de servicio del inicio, en espejo de la primera: dos fotos, botón en el color de la línea y tres pasos sobre un recorrido; aprobada
+- **Salió bien:** Corregir una imagen por partes en la misma conversación (solo la carga) y montar el logo oficial encima siguiendo los pliegues
+- **Salió mal / incidencia:** La imagen adjunta como referencia de estilo se copió como vehículo: si el modelo cambia, no adjuntar el anterior y usar una referencia real
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
