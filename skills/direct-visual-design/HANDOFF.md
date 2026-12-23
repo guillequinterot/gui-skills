@@ -300,6 +300,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Team CLI, pruebas del motor de extensiones
 
+### 2026-12-23 · caso-web-dos-lineas-01 · julian
+
+- **Qué se hizo:** Sitio web de una empresa de servicios con dos líneas de negocio y marca sombrilla: portadas con foto, páginas por línea, una línea en una sola página, pasos con iconos ilustrados, tarjetas de formatos, espaciados estándar y ajuste fino en celular; aprobado para revisión del cliente en una versión de prueba privada
+- **Salió bien:** Armar todas las páginas con un catálogo cerrado de piezas y un script que lo comprueba; pedir las fotos con un prompt a la vez y montar después el logo oficial; bajar de sección propia a franja discreta lo secundario; alinear cada bloque con las columnas del siguiente
+- **Salió mal / incidencia:** Resolver la lectura del texto solo con un velo negro sobre la foto; rehacer composiciones enteras cuando se pidió un ajuste; un icono de caja que parecía regalo; una foto con animación de escala que dejaba hueco con la línea que la tocaba
+- **Regla candidata:** Si una línea gráfica debe tocar una foto, esa foto no lleva animación de escala
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -329,6 +337,7 @@ Contenido de la carpeta:
 | Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar. | caso-marca-unas-01 | candidata |
 | En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada. | caso-ds-03 | candidata |
 | Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
+| Si una línea gráfica debe tocar una foto, esa foto no lleva animación de escala | caso-web-dos-lineas-01 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
