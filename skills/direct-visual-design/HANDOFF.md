@@ -300,6 +300,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Team CLI, pruebas del motor de extensiones
 
+### 2026-12-23 · caso-web-dos-lineas-01 · julian
+
+- **Qué se hizo:** Once imágenes para compartir (1200x630) armadas con un script a partir de las fotos del sitio; segunda ronda para agrandar a los protagonistas
+- **Salió bien:** Medir la caja del protagonista en cada foto y fijar un recorte propio por imagen; revisar también a 400 px de ancho
+- **Salió mal / incidencia:** Al cambiar las fotos de cuadradas a 3:2 el marco quedó bajito y los protagonistas pequeños; el primer QA solo buscó cortes y estiramientos, y lo vio el dueño
+- **Regla candidata:** En imágenes para compartir, medir qué porcentaje del alto ocupa el protagonista y no solo si está cortado; repetirlo cuando cambie la proporción de la foto
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -329,6 +337,7 @@ Contenido de la carpeta:
 | Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar. | caso-marca-unas-01 | candidata |
 | En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada. | caso-ds-03 | candidata |
 | Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
+| En imágenes para compartir, medir qué porcentaje del alto ocupa el protagonista y no solo si está cortado; repetirlo cuando cambie la proporción de la foto | caso-web-dos-lineas-01 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
