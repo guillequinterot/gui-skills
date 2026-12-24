@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella 87cfc8e82991). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella 9274e47f7b8e). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Medición, Search Console y decisiones
 
@@ -105,6 +105,8 @@ No atribuir causalidad a un antes/después sin controlar cambios relevantes.
 
 ## Informe
 
+**[Marketplace 2026-12]** Guardar cada informe de búsqueda fechado en `reports/` de la carpeta del proyecto y comparar contra el último archivo guardado ([search-report.md](../assets/templates/search-report.md), [site-working-state.md](site-working-state.md)). Nunca inventar clics, impresiones, CTR, posición ni conversiones: sin fuente, «sin datos». Si faltan conectores, declarar datos parciales.
+
 Separar:
 
 - Hallazgo.
@@ -174,7 +176,7 @@ Origen: auditorías reales de WordPress documentadas en la bóveda del mantenedo
    - *Problema de descubrimiento*: buena posición, buen engagement, pocos clics → el fragmento (title, meta, rich result).
    - *Problema de contenido*: entran y se van en segundos → el título no lo arregla.
 4. **Rompecachés**: usar `?cb=<timestamp>`. Nunca `?s=` ni `?m=` en WordPress (búsqueda y archivo por mes): producen falsos 404.
-5. **PageSpeed**: una sola pasada no es concluyente; mínimo tres por URL.
+5. **PageSpeed**: una sola pasada no es concluyente; mínimo tres por URL. **[Marketplace 2026-12]** Nunca inventar una puntuación de Lighthouse, un resultado de PageSpeed Insights ni un LCP, INP, CLS o TTFB. Si la herramienta no corrió o devolvió cuota agotada, el dato queda «no evaluado» y se declara. Lo mismo vale para volumen, dificultad, posición, clics y citaciones en IA.
 6. Si la keyword ya está en slug, title y H1 y la consulta sigue en la página 3, el cuello de botella no es léxico. No presentar como demostrado lo que solo es plausible.
 7. **Competidores reales**: no elegirlos a priori. Sacarlos de las consultas que el sitio ya comparte y de SERP reales, y verificar en vivo que existen (a menudo el «competidor» está caído). Extraer su estructura real (title, H1, H2) y compararla.
 8. **Auditoría de afirmaciones**: buscar superlativos sin sustento, promesas de resultado y datos legales incorrectos en titles, metas y copy. Comprobar que cada metadescripción corresponde al artículo que describe: el copiado-pegado entre plantillas pasa desapercibido.
@@ -353,6 +355,10 @@ Documentar qué se cambió para no aprender de una versión inexistente.
 - «En revisión» no equivale a hecho. Registrar la **fecha en que el cliente implementó** y la **re-medición** posterior; sin ella, el resultado se pierde.
 - Si una entrega quedó en estado de tipo «hecho» sin que nadie la cerrara, abrir una tarea de ajustes finales y cerrar con comentario de decisión.
 - Un informe de impacto compara antes y después **desde la fecha de despliegue real**, no desde la de entrega.
+
+## Pilar CRO de la auditoría de 6 pilares [Marketplace 2026-12]
+
+Cuando el pedido es un chequeo del sitio completo, los hallazgos de conversión de este archivo alimentan el pilar CRO de [six-pillar-site-audit.md](six-pillar-site-audit.md): CTA, fricción, formularios y siguiente paso, cada uno con prioridad P0/P1/P2 y URL de evidencia. No se inventan tasas de conversión.
 
 ---
 

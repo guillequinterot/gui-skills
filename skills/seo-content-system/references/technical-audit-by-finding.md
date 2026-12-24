@@ -20,6 +20,8 @@ Se abre una tarea por cada tipo de hallazgo y mercado. Cada una indica origen (f
 
 Para la pestaña índice usar `assets/templates/audit-understanding-matrix.md`. Para WordPress, `wordpress-technical-audit-checklist.md`. Para validar las correcciones, `migration-redirects-and-validation.md` (sección "Validar las implementaciones").
 
+**[Marketplace 2026-12]** Un chequeo del sitio completo añade la auditoría de 6 pilares ([six-pillar-site-audit.md](six-pillar-site-audit.md)): cada hallazgo lleva también P0/P1/P2 y URL de evidencia, y la reauditoría compara con el archivo anterior en `audits/`. La prioridad Alta/Media/Baja de esta tabla no se retira: P0 suele equivaler a Alta; P1, a Alta o Media; P2, a Media o Baja.
+
 ## Riesgo y ámbito
 
 Cada hallazgo declara riesgo y ámbito, además de prioridad:

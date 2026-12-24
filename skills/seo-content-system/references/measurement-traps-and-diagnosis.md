@@ -43,7 +43,7 @@ Origen: auditorías reales de WordPress documentadas en la bóveda del mantenedo
    - *Problema de descubrimiento*: buena posición, buen engagement, pocos clics → el fragmento (title, meta, rich result).
    - *Problema de contenido*: entran y se van en segundos → el título no lo arregla.
 4. **Rompecachés**: usar `?cb=<timestamp>`. Nunca `?s=` ni `?m=` en WordPress (búsqueda y archivo por mes): producen falsos 404.
-5. **PageSpeed**: una sola pasada no es concluyente; mínimo tres por URL.
+5. **PageSpeed**: una sola pasada no es concluyente; mínimo tres por URL. **[Marketplace 2026-12]** Nunca inventar una puntuación de Lighthouse, un resultado de PageSpeed Insights ni un LCP, INP, CLS o TTFB. Si la herramienta no corrió o devolvió cuota agotada, el dato queda «no evaluado» y se declara. Lo mismo vale para volumen, dificultad, posición, clics y citaciones en IA.
 6. Si la keyword ya está en slug, title y H1 y la consulta sigue en la página 3, el cuello de botella no es léxico. No presentar como demostrado lo que solo es plausible.
 7. **Competidores reales**: no elegirlos a priori. Sacarlos de las consultas que el sitio ya comparte y de SERP reales, y verificar en vivo que existen (a menudo el «competidor» está caído). Extraer su estructura real (title, H1, H2) y compararla.
 8. **Auditoría de afirmaciones**: buscar superlativos sin sustento, promesas de resultado y datos legales incorrectos en titles, metas y copy. Comprobar que cada metadescripción corresponde al artículo que describe: el copiado-pegado entre plantillas pasa desapercibido.

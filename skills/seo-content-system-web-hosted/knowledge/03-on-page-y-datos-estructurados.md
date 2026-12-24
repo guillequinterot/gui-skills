@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella bbc01a902865). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella b367c4e07566). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # On-page, imágenes y datos estructurados
 
@@ -254,6 +254,8 @@ Las correcciones de marcado se entregan como **antes y después**.
 
 ### Puntuación (valores iniciales)
 Parte de 100 y resta: −20 si la imagen LCP tiene carga diferida · −15 si más del 30 % no tiene dimensiones · −10 si más del 20 % no tiene alt · −10 si hay imágenes de más de 500 KB · −5 si más del 50 % está en formato antiguo · −5 sin `srcset` en las grandes · −3 por nombres genéricos. Mínimo 0. Si se integra en una auditoría general, ver [audit-scoring-and-weights.md](audit-scoring-and-weights.md).
+
+**[Marketplace 2026-12]** En la auditoría de 6 pilares, `alt`, idioma de la página, encabezados y etiquetas de formulario alimentan el pilar Accesibilidad ([six-pillar-site-audit.md](six-pillar-site-audit.md)). Esa revisión no certifica WCAG.
 
 ---
 

@@ -5,7 +5,7 @@ la fuente canónica; se instala por enlaces con `tools/install.ps1` / `tools/ins
 
 - `SKILL.md`: procedimiento. El Paso 0 lee primero `HANDSHAKE.md` / `HANDOFF.md` y la carpeta `memoria/`; la
   bóveda de Obsidian es **opcional** (si el usuario la tiene, se consulta además).
-- `references/`: referencias especializadas. `assets/`: plantillas y fuentes oficiales.
+- `references/`: referencias especializadas. `assets/`: plantillas y fuentes oficiales. El estado de cada sitio (tablero, briefs, mapa de preguntas, informes, auditorías) vive en la carpeta del proyecto del usuario, no en esta skill.
 - `scripts/`: `capture_learning.py`, `research_update.py`, `scheduler.py`, `validate_vault.py`,
   `editorial_lint.py`, `install.py`. Todos funcionan sin bóveda y guardan en `memoria/`.
 - `HANDOFF.md` / `HANDSHAKE.md`: decisiones, registro de trabajos y estado vivo.

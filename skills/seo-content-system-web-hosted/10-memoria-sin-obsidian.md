@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella a58725daa895). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella 4430588ec967). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 # Memoria y continuidad sin acceso al repo ni a una bóveda de Obsidian
 
 Adaptación de `references/memory-integration.md` (versión con sistema de archivos) para el entorno alojado, donde no hay MCP de Obsidian ni acceso al clon del repo gui-skills. La memoria de largo plazo real vive en el `HANDOFF.md` y la carpeta `memoria/` de la skill (y, si el usuario la usa, en su bóveda de Obsidian). Este archivo define cómo trabajar sin acceso directo a ellas: **el usuario sube manualmente las notas relevantes cuando hacen falta**, sin sincronización automática.
@@ -24,6 +24,7 @@ No pedir "toda la memoria" — pedir solo lo pertinente al tema concreto:
 | Retomar un proyecto existente | Nota del proyecto (objetivo, brief, decisiones, entregables previos) o sus entradas del registro de trabajos del `HANDOFF.md` |
 | Verificar una regla o dato SEO | Registro de fuentes / decisiones relacionadas, si las tiene documentadas |
 | Evitar repetir investigación de keywords | Matriz de keywords o mapa temático previos |
+| Retomar el trabajo de un sitio | `ideas-board.md`, `question-map.md`, el último brief, el último informe de `reports/` y la última auditoría de `audits/` |
 | Escribir en la voz de una marca ya definida | Nota de voz de marca / guía de estilo |
 
 ## Registrar un aprendizaje sin script

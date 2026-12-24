@@ -145,7 +145,7 @@ Origen: skill `keyword-cluster` de `seo-skills.com` (Jorge Jaramillo), reformula
 ### Qué fuente de keywords hay
 - **Lista del usuario** (Search Console, Semrush, Ahrefs, Keyword Planner o manual): lo ideal, porque trae volumen y dificultad.
 - **Sin lista:** construirla con términos de títulos y H1 del sitio y con ideas de un modelo de lenguaje (sinónimos, preguntas, comparaciones, términos transaccionales, variantes por público o uso).
-- **Regla:** las keywords generadas por un modelo **no tienen volumen ni dificultad**. Rotularlas "generadas por IA, sin volumen", no inventar cifras y sugerir validarlas con Keyword Planner o Search Console.
+- **Regla:** las keywords generadas por un modelo **no tienen volumen ni dificultad**. Rotularlas "generadas por IA, sin volumen", no inventar cifras y sugerir validarlas con Keyword Planner o Search Console. **[Marketplace 2026-12]** Tampoco se inventan dificultad, posición, clics ni citaciones. El tablero de ideas ([ideas-board.md](../assets/templates/ideas-board.md)) usa «sin datos» en esas columnas cuando no hay fuente.
 - **Sin sitio o sin la keyword en el sitio** no es un error: todos los clústeres salen como "hueco" y el entregable es la arquitectura de páginas por crear.
 
 ### Agrupar y corregir

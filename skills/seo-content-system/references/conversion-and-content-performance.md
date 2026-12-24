@@ -113,3 +113,7 @@ Documentar qué se cambió para no aprender de una versión inexistente.
 - «En revisión» no equivale a hecho. Registrar la **fecha en que el cliente implementó** y la **re-medición** posterior; sin ella, el resultado se pierde.
 - Si una entrega quedó en estado de tipo «hecho» sin que nadie la cerrara, abrir una tarea de ajustes finales y cerrar con comentario de decisión.
 - Un informe de impacto compara antes y después **desde la fecha de despliegue real**, no desde la de entrega.
+
+## Pilar CRO de la auditoría de 6 pilares [Marketplace 2026-12]
+
+Cuando el pedido es un chequeo del sitio completo, los hallazgos de conversión de este archivo alimentan el pilar CRO de [six-pillar-site-audit.md](six-pillar-site-audit.md): CTA, fricción, formularios y siguiente paso, cada uno con prioridad P0/P1/P2 y URL de evidencia. No se inventan tasas de conversión.
