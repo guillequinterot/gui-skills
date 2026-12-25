@@ -80,6 +80,14 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 - **Regla candidata:** Antes de crear en lote, comprobar que la lectura de la cola devuelve algo conocido; una cola vacia sin error se trata como lectura fallida.
 - **Herramientas:** no indicadas
 
+### 2026-12-24 · caso-video-blog-01 · guille
+
+- **Qué se hizo:** Se cambio la portada de un reel ya programado en Instagram y se programaron un carrusel y un documento PDF con un cargador en seco primero.
+- **Salió bien:** editPost sobre el mismo post permitio fijar la portada sin borrar ni recrear; comparacion antes y despues de toda la cola confirmo que solo cambiaron la portada, su miniatura y updatedAt.
+- **Salió mal / incidencia:** La pieza programada afirmaba un conteo de articulos que ya habia quedado viejo el mismo dia. Incidencia: Para cambiar solo la portada hay que reenviar el mismo video en el asset con metadata.thumbnailOffset (ms) y los metadatos de Instagram; texto, hora y modo se omiten para que se conserven.
+- **Regla candidata:** Antes de programar, revisar que las cifras de la pieza sigan siendo ciertas en la fecha de salida.
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -90,3 +98,4 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 | Los medios alojados para publicar en redes se borran del hosting tras 'sent' (con comando que se niega antes de ese estado). | banco-pruebas-buffer-api | candidata |
 | Programar varios posts de video con ejecutores distintos: usar una carpeta de medios por tipo de pieza y limpiar solo cuando todos sus posts figuren sent. | caso-redes-02 | candidata |
 | Antes de crear en lote, comprobar que la lectura de la cola devuelve algo conocido; una cola vacia sin error se trata como lectura fallida. | caso-migracion-01 | candidata |
+| Antes de programar, revisar que las cifras de la pieza sigan siendo ciertas en la fecha de salida. | caso-video-blog-01 | candidata |
