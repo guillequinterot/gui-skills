@@ -1,3 +1,15 @@
+# CAMBIOS v1.8.0 → v1.9.0 (2026-12-24)
+
+Origen: fichas públicas de dos bots del Grok Bot Marketplace, `seo-aeo-desk` y `site-audit`, consultadas el 2026-12-24. Las fichas describen el trabajo, los archivos de estado y las prohibiciones; **no publican el texto interno de cada playbook**. Se reformularon los patrones operativos con palabras propias y se encajaron en la metodología ya vigente (1.5.0 a 1.8.0). No se retiró ningún modo, principio, referencia ni plantilla anterior.
+
+- **Nuevas referencias:** `site-working-state.md` (disposición por sitio, ciclo `idea` → `en-cola` → `brief` → `publicado`, ruteo de entrada, una URL basta para empezar, informes y auditorías con diferencia), `six-pillar-site-audit.md` (SEO + contenido + velocidad + accesibilidad + CRO + schema; puntuación; P0/P1/P2; URL de evidencia; diferencia periódica; pilares no medidos = «no evaluado»), `answer-engine-question-map.md` (preguntas a asistentes y huecos citables; citación solo si se observó).
+- **Plantillas nuevas:** `ideas-board.md`, `question-map.md`, `writer-ready-brief.md`, `search-report.md`, `six-pillar-site-audit.md`, `page-audit-refresh-plan.md`.
+- **SKILL.md:** versión 1.9.0; Paso 0 punto 5 (leer el estado del sitio); principios 28 (estado en archivos) y 29 (no fabricar métricas); ruteo de entrada; modos `brief`, `keyword-research`, `geo`, `audit`/`technical` y paso 7 ampliados sin quitar el texto previo.
+- **Ampliadas:** `audit-scoring-and-weights.md`, `technical-audit-by-finding.md`, `analytics-search-console-and-decisions.md`, `measurement-traps-and-diagnosis.md`, `source-verification-and-evidence.md`, `keyword-research-and-query-mapping.md` (punteros y la misma prohibición de fabricar).
+- **Manifest:** `assets/system-manifest.json` pasa a 1.9.0 (estaba en 1.5.0, desfasado respecto de SKILL.md 1.8.0).
+- **hosted-src:** `knowledge-map.json` clasifica las referencias y plantillas nuevas; `00-instrucciones-del-proyecto.md` y `10-memoria-sin-obsidian.md` recogen ruteo, estado y no fabricar. Versión alojada regenerada con `tools/build_hosted.py`.
+- **Qué no entra:** las rutinas, integraciones y el tono de bot de esas fichas; no se convierte esta skill en un escritorio que solo briefa (el modo `write` sigue vigente).
+
 # CAMBIOS v1.6.0 → v1.7.0 (2026-10-30)
 
 Origen: nueve fuentes de SEO Skills (Jorge Jaramillo): las skills `images` y `basic-audit` del repositorio `jorgejaramillo/seoskills` y las páginas `internal-linking`, `robots`, `crawler`, `no-slop`, `title-generator`, `description-generator` y `keyword-cluster` de `seo-skills.com`. El sitio y el repositorio no declaran licencia: **se reformuló la metodología, no se copiaron textos**, y se cita la fuente en cada archivo. Los umbrales son criterio de su autor y quedan como valores iniciales.

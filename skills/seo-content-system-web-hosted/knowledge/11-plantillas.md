@@ -1,8 +1,8 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella 7728c2399c55). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella 9ec41bc01b4f). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Plantillas de la skill
 
-Plantillas reutilizables: brief de contenido, brief GEO/AEO, registro de fuente, registro de decisión, paquete de página SEO.
+Plantillas reutilizables: brief de contenido, brief GEO/AEO, registro de fuente, registro de decisión, paquete de página SEO, tablero de ideas, mapa de preguntas, brief para el redactor, informe de búsqueda, auditoría de 6 pilares y plan de refresco de una URL.
 
 ---
 
@@ -557,3 +557,292 @@ Reglas: las tasas se expresan en pp; en posición, "menor es mejor"; explicar la
 | Rendimiento | CWV | En verde | | |
 | HTML5 | Encabezados/nav | Un H1, `<nav>` | | |
 | Datos estructurados | JSON-LD | Sin advertencias | | |
+
+---
+
+## Fuente original: `ideas-board.md`
+
+# Tablero de ideas — {{SITIO}}
+
+> Fuente de verdad del ciclo de vida de cada idea de página. Una fila por idea. No borrar filas: una idea descartada pasa a `descartada` con motivo.
+> Estados: `idea` → `en-cola` → `brief` → `publicado`. Volumen y dificultad solo si hay fuente; si no, `sin datos`.
+
+- Sitio: {{URL de producción}}
+- Actualizado: {{AAAA-MM-DD}}
+- Fuentes usadas: {{lista / Search Console / sitio público / hipótesis}}
+- Datos: {{completos / parciales: qué falta}}
+
+| ID | Idea de página | Consulta o pregunta | Intención | Estado | Prioridad | Volumen | Dificultad | Fuente del dato | Brief | URL publicada | Notas |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| I-01 | | | Informativa / Comercial / Transaccional / Navegacional | idea | | sin datos | sin datos | | | | |
+
+## Recuento
+
+- idea:
+- en-cola:
+- brief:
+- publicado:
+- descartada:
+
+## Próximo brief sugerido
+
+- ID:
+- Por qué ahora:
+- Qué falta para briefar:
+
+---
+
+## Fuente original: `question-map.md`
+
+# Mapa de preguntas a asistentes de IA — {{SITIO}}
+
+> Qué pregunta la gente a asistentes de IA en este nicho y dónde el sitio no da nada citable.
+> Nunca inventar una citación, un volumen de prompts ni una mención. Si no se observó: `citación no observada`.
+
+- Sitio: {{URL de producción}}
+- Actualizado: {{AAAA-MM-DD}}
+- Asistentes o fuentes consultados: {{lista}}
+- Datos: {{completos / parciales: qué falta}}
+
+| ID | Pregunta | Fuente y fecha | URL del sitio que responde hoy | ¿Citable? | Hueco | Citación observada | Idea en el tablero | Notas |
+|---|---|---|---|---|---|---|---|---|
+| Q-01 | | | nada citable / {{URL}} | sí / no / parcial | sí / no | no observada / {{dónde y cuándo}} | I-0N | |
+
+## Huecos prioritarios
+
+1.
+
+## Hipótesis (sin fuente de demanda todavía)
+
+-
+
+## Límites de esta corrida
+
+-
+
+---
+
+## Fuente original: `writer-ready-brief.md`
+
+# Brief para el redactor — {{TITULO}}
+
+> Archivo: `briefs/{{AAAA-MM-DD}}-{{slug}}.md`. Un brief por idea. El redactor debe poder trabajar sin otra reunión.
+> No inventar volumen, dificultad, posición, clics ni citaciones: `sin datos` si no hay fuente.
+
+- Fecha: {{AAAA-MM-DD}}
+- ID del tablero: {{I-0N}}
+- Sitio: {{URL de producción}}
+- URL objetivo (si ya existe): {{URL o «página nueva»}}
+- Estado al cerrar el brief: `brief`
+
+## Encargo
+
+- Objetivo del negocio:
+- Audiencia:
+- País e idioma:
+- Acción siguiente / CTA:
+- Qué no hacer:
+
+## Consulta
+
+- Keyword o pregunta principal:
+- Intención:
+- Journey:
+- Volumen / dificultad: {{cifra + fuente, o «sin datos»}}
+- Preguntas secundarias:
+- Hueco del mapa de preguntas (si aplica): {{Q-0N o «no aplica»}}
+
+## Respuesta que debe quedar clara
+
+- Tesis (una o dos frases):
+- Diferenciador (dato, caso o criterio propio; si no hay, pedirlo):
+- Evidencia obligatoria (qué hay que verificar antes de afirmar):
+- Qué debe poder citar un asistente de IA (definición, pasos, dato, límite):
+
+## Arquitectura
+
+- Title SEO:
+- H1:
+- H2/H3:
+- Slug:
+- Enlaces internos de entrada:
+- Enlaces internos de salida:
+- Agrupador o página específica:
+
+## Medición
+
+- Línea base: {{cifras con fuente, o «sin datos»}}
+- KPI:
+- Revisión:
+
+## Entrega del redactor
+
+- Texto + paquete SEO ([seo-page-package.md](seo-page-package.md))
+- Fuentes de cada dato
+- Dudas abiertas para el dueño del sitio
+
+---
+
+## Fuente original: `search-report.md`
+
+# Informe de búsqueda — {{SITIO}} — {{AAAA-MM-DD}}
+
+> Archivo: `reports/{{AAAA-MM-DD}}-busqueda.md`. No reescribir un informe anterior: este archivo es una corrida nueva.
+> Toda cifra lleva fuente. Si no hay fuente: `sin datos`. Si faltan conectores: declarar **datos parciales**.
+
+- Periodo de esta corrida: {{desde}} → {{hasta}}
+- Informe anterior: {{reports/AAAA-MM-DD-busqueda.md o «primer informe; no hay diferencia»}}
+- Fuentes leídas: {{Search Console / GA4 / exportación / ninguna}}
+- Datos: {{completos / parciales: qué falta}}
+
+## Diferencia contra el último informe guardado
+
+| Métrica | Anterior | Actual | Δ | Fuente | Comparable (sí/no + motivo) |
+|---|---|---|---|---|---|
+| Clics | | | | GSC | |
+| Impresiones | | | | GSC | |
+| CTR | | | | GSC | |
+| Posición media | | | | GSC | |
+| Sesiones orgánicas | | | | GA4 | |
+| Conversiones | | | | GA4 | |
+
+Si el periodo, la propiedad o la fuente cambiaron, la fila queda `no comparable`.
+
+## Qué se movió
+
+- Sube:
+- Baja:
+- Nuevo:
+- Desaparece:
+
+## Páginas publicadas desde el informe anterior
+
+| URL | ID del tablero | Fecha de publicación |
+|---|---|---|
+| | | |
+
+## Lectura
+
+- Hechos:
+- Hipótesis (no presentarlas como causa):
+- Datos parciales y su efecto en la lectura:
+
+## Acciones (2 a 4)
+
+1.
+
+---
+
+## Fuente original: `six-pillar-site-audit.md`
+
+# Auditoría de 6 pilares — {{SITIO}} — {{AAAA-MM-DD}}
+
+> Archivo: `audits/{{AAAA-MM-DD}}-sitio.md`. Una reauditoría es un archivo nuevo con la diferencia contra la captura anterior.
+> Nunca inventar Lighthouse, PageSpeed Insights, Core Web Vitals, volúmenes, posiciones, clics ni citaciones.
+> Pilar no medido: `no evaluado`. Hallazgo no comprobado: `candidato` o `no evaluado`.
+
+- URL de producción: {{dicha por una persona}}
+- Muestra: {{N URLs / plantillas; o rastreo completo}}
+- Auditoría anterior: {{audits/AAAA-MM-DD-sitio.md o «primera captura; no hay diferencia»}}
+- Herramientas usadas: {{lista comprobada}}
+- Datos: {{completos / parciales: qué falta}}
+- Fórmula de la puntuación global: {{media de pilares evaluados / pesos del cliente}}
+
+## Puntuación
+
+| Pilar | Nota (0–100 o `no evaluado`) | P0 abiertos | P1 | P2 | Notas |
+|---|---|---|---|---|---|
+| SEO | | | | | |
+| Contenido | | | | | |
+| Velocidad | | | | | |
+| Accesibilidad | | | | | |
+| CRO | | | | | |
+| Schema | | | | | |
+| **Global** | | | | | |
+
+Un P0 abierto se nombra aquí aunque la nota global sea alta:
+
+-
+
+## Hallazgos
+
+| ID | Pilar | Prioridad | Título | URL de evidencia | Dato observado | Por qué importa | Recomendación | Medición |
+|---|---|---|---|---|---|---|---|---|
+| SEO-01 | SEO | P0 / P1 / P2 | | | | | | medido / observado / no evaluado |
+
+## Diferencia contra la auditoría anterior
+
+| Pilar | Nota anterior | Nota actual | Δ | Comparable |
+|---|---|---|---|---|
+| SEO | | | | sí / no |
+| Contenido | | | | |
+| Velocidad | | | | |
+| Accesibilidad | | | | |
+| CRO | | | | |
+| Schema | | | | |
+| Global | | | | |
+
+- Nuevos:
+- Corregidos (URL re-comprobada):
+- Siguen abiertos:
+- Regresiones:
+- Cambios de muestra, herramienta o pesos:
+
+## Límites de esta corrida
+
+-
+
+---
+
+## Fuente original: `page-audit-refresh-plan.md`
+
+# Auditoría de página y plan de refresco — {{URL}} — {{AAAA-MM-DD}}
+
+> Archivo: `audits/{{AAAA-MM-DD}}-{{slug}}-pagina.md`.
+> Usar cuando una URL baja, no posiciona, está por salir, o el usuario pregunta por qué no rinde.
+> Nunca inventar posición, clics, volumen ni métricas de laboratorio.
+
+- URL: {{URL de producción}}
+- Motivo: {{baja / no posiciona / pre-publicación / otro}}
+- ID del tablero (si existe): {{I-0N}}
+- Auditoría anterior de esta URL: {{archivo o «primera captura»}}
+- Fuentes: {{HTML en vivo / GSC / GA4 / PSI / ninguna}}
+- Datos: {{completos / parciales}}
+
+## Línea base (solo cifras con fuente)
+
+| Métrica | Valor | Periodo | Fuente |
+|---|---|---|---|
+| Clics | sin datos | | |
+| Impresiones | sin datos | | |
+| Posición media | sin datos | | |
+| LCP / INP / CLS | no evaluado | | |
+
+## Observado en la página
+
+- Title / H1 / intención:
+- Contenido frente a la consulta:
+- Enlaces internos:
+- CTA:
+- Schema (¿un solo `@graph`?):
+- Indexación / canonical / estado HTTP:
+
+## Hallazgos
+
+| ID | Prioridad | Hallazgo | Evidencia | Recomendación |
+|---|---|---|---|---|
+| P-01 | P0 / P1 / P2 | | | |
+
+## Plan de refresco
+
+1. Qué cambiar:
+2. Qué no tocar sin aprobación:
+3. Criterio de hecho:
+4. Re-medición (fechas):
+
+## Diferencia contra la captura anterior de esta URL
+
+- Mejoró:
+- Empeoró:
+- Sigue igual:
+- No comparable:

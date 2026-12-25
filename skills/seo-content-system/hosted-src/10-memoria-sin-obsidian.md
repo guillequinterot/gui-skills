@@ -24,6 +24,7 @@ No pedir "toda la memoria" — pedir solo lo pertinente al tema concreto:
 | Retomar un proyecto existente | Nota del proyecto (objetivo, brief, decisiones, entregables previos) o sus entradas del registro de trabajos del `HANDOFF.md` |
 | Verificar una regla o dato SEO | Registro de fuentes / decisiones relacionadas, si las tiene documentadas |
 | Evitar repetir investigación de keywords | Matriz de keywords o mapa temático previos |
+| Retomar el trabajo de un sitio | `ideas-board.md`, `question-map.md`, el último brief, el último informe de `reports/` y la última auditoría de `audits/` |
 | Escribir en la voz de una marca ya definida | Nota de voz de marca / guía de estilo |
 
 ## Registrar un aprendizaje sin script

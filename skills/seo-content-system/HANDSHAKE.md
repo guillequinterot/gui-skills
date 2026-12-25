@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 1.8.0 |
-| Última actualización | 2026-11-08 (1.8.0: línea de producción de artículos de blog y schema en un solo bloque @graph OBLIGATORIO, con kit y puerta; antes, 2026-10-30: 1.7.0: metodología de SEO Skills integrada: auditoría con puntuación, robots.txt, HTML renderizado, title y metadescripción, imágenes, enlazado y clústeres; antes, 2026-10-29: 1.6.0: puerta SEO para sitios de servicios y páginas nuevas, derivada de una auditoría real; antes, 2026-10-23: 1.5.0: segunda y tercera pasada ClickUp + Obsidian + Drive/Sheets integradas; hosted regenerada; decisiones pendientes de Guille resueltas; publicada. ClickUp sigue pendiente por el tope diario del conector) |
+| Versión | 1.9.0 |
+| Última actualización | 2026-12-24 (1.9.0: estado de trabajo por sitio en archivos, ruteo de entrada, auditoría de 6 pilares con P0/P1/P2 y diferencia periódica, prohibición de fabricar métricas de búsqueda y de laboratorio; metodología 1.5.0 a 1.8.0 intacta. Antes, 2026-11-08: 1.8.0: línea de producción de artículos de blog y schema en un solo bloque @graph OBLIGATORIO, con kit y puerta; antes, 2026-10-30: 1.7.0: metodología de SEO Skills integrada: auditoría con puntuación, robots.txt, HTML renderizado, title y metadescripción, imágenes, enlazado y clústeres; antes, 2026-10-29: 1.6.0: puerta SEO para sitios de servicios y páginas nuevas, derivada de una auditoría real; antes, 2026-10-23: 1.5.0: segunda y tercera pasada ClickUp + Obsidian + Drive/Sheets integradas; hosted regenerada; decisiones pendientes de Guille resueltas; publicada. ClickUp sigue pendiente por el tope diario del conector) |
 | Skill principal / padre | ninguna (es skill de primera capa para todo contenido; `web-go-high-level-ia` y `rea-reverse-engineer` son sus sub-skills / apoyo) |
 | Llama a | `web-go-high-level-ia` (SEO dentro del constructor de GoHighLevel), `rea-reverse-engineer` (entender competidores), `screaming-frog-seo` (externa y opcional, no está en gui-skills) |
 | La llaman | `web-go-high-level-ia`, `direct-visual-design` (cuando el diseño implica textos, metadatos o schema) |
@@ -29,6 +29,7 @@
 | `scripts/site_seo_gate.py` (estático y `--live`) | verificado | 2026-10-29 | 16 pruebas sin red externa (`test_site_seo_gate.py`); probado sobre el build real de un sitio de servicios y, en vivo, con las cuatro variantes del host. Los avisos son candidatos, no hallazgos; no mide similitud semántica (usa la frase raíz del título y los primeros 60 palabras), así que no sustituye la verificación con Search Console |
 | `scripts/disavow_desde_exportacion.py` | verificado | 2026-10-29 | Prueba con CSV falso (`test_disavow_desde_exportacion.py`); lee exportaciones de Ahrefs/Search Console, agrupa por dominio y separa confianza alta (archivo) de media (revisión). No sube nada: el archivo se sube a mano en Search Console |
 | Referencias de SEO Skills (`audit-scoring-and-weights`, `robots-txt-audit-and-generation`, `title-and-description-generation`, `rendered-html-crawl`) | metodología, sin script | 2026-10-30 | Reformuladas de nueve fuentes de un tercero sin licencia declarada. Los umbrales son valores iniciales de su autor. Ningún script de la fuente se copió ni se probó aquí |
+| Referencias `[Marketplace 2026-12]` (`site-working-state`, `six-pillar-site-audit`, `answer-engine-question-map`) | metodología, sin script | 2026-12-24 | Reformuladas de las fichas públicas de `seo-aeo-desk` y `site-audit`. El playbook interno de esos bots no es público. Los pesos de 6 pilares y las deducciones P0/P1/P2 son valores iniciales |
 | Rastreo con Cloudflare Browser Rendering (`rendered-html-crawl.md`) | sin probar | — | Requiere cuenta, token con permiso de edición sobre Browser Rendering y `.env` fuera del repo; las rutas de la API pueden haber cambiado |
 | Lista de 22 user-agents de IA (`robots-txt-audit-and-generation.md`) | sin verificar | 2026-10-30 | Tomada de `seo-skills.com`; confirmar nombre y función de cada bot en la documentación de su proveedor antes de bloquearlo en un cliente |
 | `tools/build_hosted.py` | verificado | 2026-10-16 | Regenera `skills/seo-content-system-web-hosted/`; `--check` sale con 1 si está desfasado |
@@ -41,7 +42,7 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 
 ## Capacidades confirmadas
 
-- Flujo maestro con 15 modos (`research`, `strategy`, `brief`, `write`, `on-page`, `technical`, `local`, `programmatic`, `social-search`, `geo`, `keyword-research`, `entity`, `measure`, `update`, `learn`), 36 referencias, 5 plantillas y un detector editorial.
+- Flujo maestro con los modos de `SKILL.md` (incluye `onboarding`, `audit`, `gate`, `migration`, `deindex` y `report` además de los 15 originales), referencias, plantillas y un detector editorial. Desde 1.9.0: estado de trabajo por sitio en archivos, ruteo de entrada a modo y auditoría de 6 pilares.
 - Memoria en el repo sin Obsidian: aprendizajes, decisiones, novedades y fuentes en `memoria/`; el registro de casos terminados en `HANDOFF.md`.
 - Versión web hosted regenerable de forma determinista desde esta skill (`tools/build_hosted.py`).
 - Evidencia que respalda las reglas de GEO (lenguaje natural frente a optimizado, agrupadores): experimento de 90 días de la agencia del mantenedor, publicado en su blog; es evidencia direccional.
@@ -56,6 +57,7 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 - [ ] (1.7.0) Decidir si se implementan como scripts propios (solo biblioteca estándar, con pruebas) las piezas que la fuente resolvía con código: extractor de metadatos con peso real de imágenes, grafo de enlaces (huérfanas, profundidad, anchors) y agrupador léxico de keywords. Hoy son solo metodología.
 - [ ] (1.7.0) Ajustar con casos reales los pesos de `audit-scoring-and-weights.md` (30/25/20/15/10), las deducciones y los rangos 45 a 55 / 150 a 160, y probar `rendered-html-crawl.md` con una cuenta de Cloudflare.
 - [ ] (1.7.0) Verificar los nombres de los bots de IA nuevos contra la documentación de cada proveedor y registrarlos en `official-source-register.md`.
+- [ ] (1.9.0) Ajustar con casos reales los pesos de los 6 pilares y las deducciones P0/P1/P2 de `six-pillar-site-audit.md`. Hoy son valores iniciales para poder comparar corridas.
 - [ ] Validar o descartar las reglas candidatas de `HANDOFF.md` §5 cuando se repitan en otros casos.
 - [ ] Decidir si los aprendizajes candidatos que viven en la bóveda privada del mantenedor se migran a `memoria/aprendizaje/inbox/` (con códigos de caso) o se quedan solo resumidos en el HANDOFF.
 

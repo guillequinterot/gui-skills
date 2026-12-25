@@ -6,7 +6,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | la de `seo-content-system` en el momento de generar (ver la cabecera de cada archivo y `skills/seo-content-system/HANDSHAKE.md`) |
-| Última actualización | 2026-10-16 por guille |
+| Última actualización | 2026-12-24 (regenerada con la skill 1.9.0: estado por sitio, ruteo, auditoría de 6 pilares y no fabricar métricas) |
 | Skill principal / padre | `seo-content-system` (de la que se genera) |
 | Llama a | ninguna |
 | La llaman | ninguna (se usa pegada en un Project/GPT, no desde Claude Code) |

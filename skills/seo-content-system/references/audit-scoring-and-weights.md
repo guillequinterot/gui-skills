@@ -16,11 +16,14 @@ tags:
 - Cómo se escribe un hallazgo
 - Acciones: cuatro niveles
 - Reglas que no se saltan
+- Relación con la auditoría de 6 pilares [Marketplace 2026-12]
 - Lista de revisión
 
 ## Para qué sirve y cuándo se usa
 
 Una auditoría general de dominio o de un grupo de páginas ("auditoría SEO", "por qué no posiciono", "chequeo de salud") necesita dos cosas que [technical-audit-by-finding.md](technical-audit-by-finding.md) no define: **una puntuación comparable entre auditorías** y **un orden de prioridades**. Este archivo aporta ese modelo. Diagnostica y prioriza; no implementa cambios salvo que se pida (entonces se pasa a modo prescriptivo: pasos concretos, no consejos generales).
+
+**[Marketplace 2026-12]** Si el pedido es un chequeo del sitio completo, usar también la auditoría de 6 pilares ([six-pillar-site-audit.md](six-pillar-site-audit.md)): este modelo de 5 categorías sigue vigente y puede detallar el pilar SEO.
 
 La puntuación es una herramienta de comunicación, no un resultado de Google. Un 82 no significa que Google puntúe 82: significa "en las categorías que revisamos, con esta evidencia, perdimos 18 puntos por estos hallazgos".
 
@@ -83,6 +86,8 @@ Cada hallazgo lleva cinco cosas:
 
 No se declara que falta un elemento (title, canonical, alt…) sin haberlo verificado en los datos extraídos. No se inventan métricas de tráfico, posiciones ni Core Web Vitals: si no hay dato, se escribe "no evaluado".
 
+**[Marketplace 2026-12]** La misma prohibición cubre volumen de búsqueda, dificultad, clics, citaciones en IA y cualquier cifra de Lighthouse o PageSpeed Insights. Si solo hay parte de las fuentes, se declara **datos parciales**.
+
 ## Acciones: cuatro niveles
 
 | Nivel | Qué entra |
@@ -100,6 +105,10 @@ Cada acción lleva **impacto** y **esfuerzo** (alto, medio o bajo). Para convert
 - Sin datos no hay métrica: "no evaluado" es una respuesta válida.
 - Si el usuario pide implementar, cambiar a pasos concretos ("corregir X en Y"), no a recomendaciones generales.
 - La regla del cliente (longitudes, escalas de prioridad) manda sobre los valores por defecto.
+
+## Relación con la auditoría de 6 pilares [Marketplace 2026-12]
+
+Este modelo de 5 categorías (rastreo, técnico, on-page, contenido, autoridad) **sigue vigente**. Cuando el pedido es un chequeo del sitio completo, se usa además la auditoría de 6 pilares ([six-pillar-site-audit.md](six-pillar-site-audit.md)): SEO, contenido, velocidad, accesibilidad, CRO y schema, con prioridad P0/P1/P2, URL de evidencia y diferencia contra la auditoría anterior guardada. Las 5 categorías pueden detallar el pilar SEO. La gestión de cada hallazgo como tarea sigue en [technical-audit-by-finding.md](technical-audit-by-finding.md).
 
 ## Lista de revisión
 

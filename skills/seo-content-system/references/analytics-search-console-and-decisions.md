@@ -100,6 +100,8 @@ No atribuir causalidad a un antes/después sin controlar cambios relevantes.
 
 ## Informe
 
+**[Marketplace 2026-12]** Guardar cada informe de búsqueda fechado en `reports/` de la carpeta del proyecto y comparar contra el último archivo guardado ([search-report.md](../assets/templates/search-report.md), [site-working-state.md](site-working-state.md)). Nunca inventar clics, impresiones, CTR, posición ni conversiones: sin fuente, «sin datos». Si faltan conectores, declarar datos parciales.
+
 Separar:
 
 - Hallazgo.

@@ -50,6 +50,7 @@ Una síntesis interna organiza conocimiento; no prueba sus propias conclusiones.
 - Contrastar cifras importantes.
 - Diferenciar correlación y causalidad.
 - Conservar contexto y limitaciones.
+- **[Marketplace 2026-12]** Una cifra de búsqueda o de laboratorio (volumen, dificultad, posición, clics, citación en IA, Lighthouse, PageSpeed, Core Web Vitals) solo se escribe si hay fuente leída en esta sesión o aportada por el usuario. Si no, «sin datos» o «no evaluado». Si faltan fuentes, se declara que los datos son parciales.
 
 ## Citas
 

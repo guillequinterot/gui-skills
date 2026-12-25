@@ -5,7 +5,7 @@ description: Investiga, planifica, redacta, optimiza, audita, mide y actualiza c
 
 # SEO Content System
 
-> Versión 1.8.0 (sobre la 1.7.0: **línea de producción de artículos de blog** (`references/blog-production-line.md`: parámetros por proyecto, esqueleto, componentes, puertas, flujo, derivados en PDF, carrusel, video y redes) y **schema en un solo bloque `@graph` OBLIGATORIO** con su kit (`assets/blog-kit/`) y su puerta (`scripts/check_schema_single_block.py`); antes, la 1.7.0, sobre la 1.6.0: **metodología de SEO Skills integrada**, marcada **[SEO Skills 2026-10]**: auditoría con puntuación, robots.txt (RFC 9309 y 22 bots), HTML renderizado, procedimiento para title y metadescripción, umbrales de imágenes, auditoría del grafo de enlaces y mapa de clústeres frente al sitio; corrige además el ejemplo de `Allow: /` por bot de IA; ver `docs/CAMBIOS.md`). En la 1.6.0 (sobre la 1.5.0: **puerta SEO para sitios de servicios y páginas nuevas**, marcada **[Auditoría 2026-10]**, derivada de una auditoría real: principios 23 a 27, modo `gate`, referencia `service-site-seo-gate.md` y script `site_seo_gate.py`; ver `docs/CAMBIOS.md`). En la 1.5.0 (sobre la 1.4.0: segunda pasada por ClickUp, Obsidian y Drive, marcada **[ClickUp 2]**: contrato por fases y control de alcance, lanzamiento de sitio nuevo, e-commerce multipaís, SEO de oferta académica, trampas de medición y diagnóstico de caídas, criterio de hecho por hallazgo; ver `docs/CAMBIOS.md`). En la 1.4.0: higiene de archivos, retiro de datos, schema con Rank Math y sin precio, riesgo de ajustes globales, matriz con brief por hallazgo, YMYL. En la 1.3.0, Las marcas **[ClickUp]**, **[Obsidian]**, **[Sheets]** y **[Drive]** señalan lo que se añadió sobre la 1.2.0, a partir de la metodología interna de la agencia (anonimizada), de la bóveda del usuario, de 18 libros de Google Sheets del equipo y de Docs, Slides y .xlsx de su Drive (solo estructura). Todo lo que no lleva marca sigue igual. Detalle en [`docs/CAMBIOS.md`](docs/CAMBIOS.md).
+> Versión 1.9.0 (sobre la 1.8.0: **estado de trabajo por sitio en archivos**, **ruteo de entrada a modo**, **auditoría de 6 pilares** con P0/P1/P2, URL de evidencia y diferencia periódica, y **prohibición de fabricar métricas** de búsqueda y de laboratorio; marcado **[Marketplace 2026-12]**; no retira la metodología 1.5.0 a 1.8.0; ver `docs/CAMBIOS.md`). Antes, la 1.8.0 (sobre la 1.7.0: **línea de producción de artículos de blog** (`references/blog-production-line.md`: parámetros por proyecto, esqueleto, componentes, puertas, flujo, derivados en PDF, carrusel, video y redes) y **schema en un solo bloque `@graph` OBLIGATORIO** con su kit (`assets/blog-kit/`) y su puerta (`scripts/check_schema_single_block.py`); antes, la 1.7.0, sobre la 1.6.0: **metodología de SEO Skills integrada**, marcada **[SEO Skills 2026-10]**: auditoría con puntuación, robots.txt (RFC 9309 y 22 bots), HTML renderizado, procedimiento para title y metadescripción, umbrales de imágenes, auditoría del grafo de enlaces y mapa de clústeres frente al sitio; corrige además el ejemplo de `Allow: /` por bot de IA; ver `docs/CAMBIOS.md`). En la 1.6.0 (sobre la 1.5.0: **puerta SEO para sitios de servicios y páginas nuevas**, marcada **[Auditoría 2026-10]**, derivada de una auditoría real: principios 23 a 27, modo `gate`, referencia `service-site-seo-gate.md` y script `site_seo_gate.py`; ver `docs/CAMBIOS.md`). En la 1.5.0 (sobre la 1.4.0: segunda pasada por ClickUp, Obsidian y Drive, marcada **[ClickUp 2]**: contrato por fases y control de alcance, lanzamiento de sitio nuevo, e-commerce multipaís, SEO de oferta académica, trampas de medición y diagnóstico de caídas, criterio de hecho por hallazgo; ver `docs/CAMBIOS.md`). En la 1.4.0: higiene de archivos, retiro de datos, schema con Rank Math y sin precio, riesgo de ajustes globales, matriz con brief por hallazgo, YMYL. En la 1.3.0, Las marcas **[ClickUp]**, **[Obsidian]**, **[Sheets]** y **[Drive]** señalan lo que se añadió sobre la 1.2.0, a partir de la metodología interna de la agencia (anonimizada), de la bóveda del usuario, de 18 libros de Google Sheets del equipo y de Docs, Slides y .xlsx de su Drive (solo estructura). Todo lo que no lleva marca sigue igual. Detalle en [`docs/CAMBIOS.md`](docs/CAMBIOS.md).
 
 ## Protocolo gui-skills (obligatorio)
 
@@ -44,6 +44,7 @@ Antes de producir cualquier salida:
 2. Revisar la memoria de la propia skill por tema (no entera): `memoria/aprendizaje/inbox/` (candidatos aún sin validar), `memoria/decisiones/` (cambios aprobados) y `memoria/fuentes/` (fuentes ya evaluadas) antes de afirmar datos, cifras o reglas SEO.
 3. **Si el usuario usa Obsidian** (clave `obsidian_vault` en `~/.gui-skills/config.json`, la clave heredada `vault` en `~/.seo-content-system.json` o el MCP de Obsidian responde): consultar además la carpeta de esta skill en su bóveda (`06_Aprendizaje/`, `08_Fuentes/`, `09_Proyectos/`, ver [memory-integration.md](references/memory-integration.md)) y la nota madre del proyecto en la carpeta de proyectos que indique `obsidian_projects_folder`. Sin Obsidian, este punto se salta sin más.
 4. Si el trabajo pertenece a un proyecto del usuario, abrir su brief o nota de proyecto (en la carpeta del proyecto del usuario, nunca dentro del repo).
+5. **[Marketplace 2026-12]** Si el sitio ya tiene carpeta de estado (`ideas-board.md`, `question-map.md`, `briefs/`, `reports/`, `audits/`), leer el tablero y el último informe o auditoría del mismo tipo **antes** de producir. El estado del sitio vive en esos archivos, no en el chat. Ver [site-working-state.md](references/site-working-state.md).
 
 La memoria (HANDOFF/HANDSHAKE, `memoria/` y, si existe, la bóveda) es la versión actual del conocimiento; el modelo entrenado es la versión vieja. Cuando ambos difieran, **gana la memoria**, salvo que la instrucción presente del usuario, el brief activo o una fuente primaria digan otra cosa.
 
@@ -80,6 +81,8 @@ Al cerrar el trabajo, devolver lo aprendido a la memoria según el "Paso final" 
 25. **[Auditoría 2026-10]** Un servicio no se publica sin su **estructura mínima** (problema, para quién y para quién no, qué incluye y qué no, proceso, plazos, precio o rango, objeciones) y sin **al menos un caso propio** de ese servicio. Una página de servicio más delgada que el artículo que la rodea pierde la búsqueda comercial. Nunca se rellena: lo que no se sabe se pide al dueño.
 26. **[Auditoría 2026-10]** El **host canónico se resuelve en el servidor**: las cuatro variantes (`http`/`https` × con/sin `www`) terminan en **un solo salto 301**, con ruta y consulta conservadas. La etiqueta `canonical` mitiga, no sustituye. Se verifica en vivo con `scripts/site_seo_gate.py --live`.
 27. **[Auditoría 2026-10]** Antes de escribir «no hay datos» se prueban **todas** las rutas de acceso disponibles (cuenta del dueño, cuenta de servicio, exportaciones). La indexación no se infiere con `site:` en un buscador que no es Google. Todo cambio de título en una URL indexada lleva fecha, línea base y medición a los 14 y 28 días.
+28. **[Marketplace 2026-12]** El estado de trabajo de cada sitio vive en archivos de la carpeta del proyecto (tablero de ideas, briefs fechados, mapa de preguntas, informes fechados, auditorías fechadas), no en el chat ni en la memoria del modelo. Una URL de sitio basta para empezar. Ver [site-working-state.md](references/site-working-state.md).
+29. **[Marketplace 2026-12]** Nunca inventar un volumen de búsqueda, una dificultad, una posición o ranking, un clic, una citación en IA, ni una métrica de Lighthouse, PageSpeed Insights o Core Web Vitals. Si no hay fuente, se escribe «sin datos» o «no evaluado». Si solo hay parte de las fuentes, se declara **datos parciales** y qué falta. Ver [six-pillar-site-audit.md](references/six-pillar-site-audit.md) y [measurement-traps-and-diagnosis.md](references/measurement-traps-and-diagnosis.md).
 
 ## Flujo maestro
 
@@ -89,25 +92,37 @@ Fases: Fase inicial (onboarding, accesos, auditoría, KWR, competidores, OKR, ro
 
 ### 1. Clasificar la tarea
 
+**[Marketplace 2026-12] Ruteo de entrada** (detalle en [site-working-state.md](references/site-working-state.md)):
+
+| Entrada | Entregable | Archivo de estado |
+|---|---|---|
+| Keywords, un tema o solo la URL del sitio | Tablero de ideas rankeado | `ideas-board.md` |
+| Tema, clúster o URL ya elegidos | Brief listo para el redactor | `briefs/AAAA-MM-DD-<slug>.md` |
+| URL que baja, no posiciona o está por salir | Auditoría de página y plan de refresco | `audits/AAAA-MM-DD-<slug>-pagina.md` |
+| «Qué pregunta la gente a la IA» | Mapa de preguntas a asistentes | `question-map.md` |
+| Chequeo del sitio completo | Auditoría puntuada de 6 pilares | `audits/AAAA-MM-DD-sitio.md` |
+| «Cómo van las páginas» | Informe de búsqueda con diferencia | `reports/AAAA-MM-DD-busqueda.md` |
+
 Elegir uno o varios modos:
 
 - `research`: investigar demanda, SERP, fuentes, entidades y competidores.
 - `strategy`: construir mapa de temas, intención, journey, arquitectura y prioridades.
-- `brief`: preparar un brief verificable antes de redactar.
+- `brief`: preparar un brief verificable antes de redactar. **[Marketplace 2026-12]** Si el tema ya está elegido, el brief queda fechado en `briefs/` y la fila del tablero pasa a `brief` ([writer-ready-brief.md](assets/templates/writer-ready-brief.md)).
 - `write`: crear o reescribir contenido.
 - `on-page`: optimizar títulos, metadescripciones, encabezados, URLs, imágenes y enlaces.
 - `technical`: revisar rastreo, indexación, canonicals, rendimiento, renderizado y schema.
 - `local`: trabajar entidades, sedes, GBP y necesidades geográficas reales.
 - `programmatic`: diseñar páginas escalables con datos y utilidad diferenciada.
 - `social-search`: adaptar contenido a descubrimiento en plataformas sociales y video.
-- `geo`: trabajar visibilidad y citación ante sistemas de inteligencia artificial (agrupadores, ecosistema, formatos).
-- `keyword-research`: recopilar, ampliar, validar, agrupar, mapear, priorizar y medir consultas con datos verificables y asistencia de IA.
+- `geo`: trabajar visibilidad y citación ante sistemas de inteligencia artificial (agrupadores, ecosistema, formatos). **[Marketplace 2026-12]** Si preguntan qué consulta la gente a la IA, el entregable es el mapa de preguntas ([answer-engine-question-map.md](references/answer-engine-question-map.md), [question-map.md](assets/templates/question-map.md)).
+- `keyword-research`: recopilar, ampliar, validar, agrupar, mapear, priorizar y medir consultas con datos verificables y asistencia de IA. **[Marketplace 2026-12]** Keywords, un tema o solo la URL del sitio alimentan el tablero de ideas rankeado ([ideas-board.md](assets/templates/ideas-board.md)).
 - `entity`: construir o corregir la entidad y su presencia en grafos de conocimiento (Wikidata, `sameAs`, perfiles).
 - `measure`: analizar Search Console, GA4, Clarity y conversiones.
 - `update`: actualizar contenido o revisar novedades SEO.
 - `learn`: registrar un aprendizaje del trabajo para revisión posterior.
 - `onboarding` **[ClickUp]**: kickoff, auditoría inicial en 3 pasos, cuatro tipos de KWR, competidores en 7 pasos y OKR. Ver [onboarding-and-initial-audit.md](references/onboarding-and-initial-audit.md).
 - `audit` **[ClickUp]**: auditoría técnica por hallazgo, con matriz de entendimiento. Ver [technical-audit-by-finding.md](references/technical-audit-by-finding.md), [wordpress-technical-audit-checklist.md](references/wordpress-technical-audit-checklist.md) y la plantilla [audit-understanding-matrix.md](assets/templates/audit-understanding-matrix.md).
+- `audit` / `technical` **[Marketplace 2026-12]**: además, si el pedido es un chequeo del sitio completo, auditoría puntuada de 6 pilares (SEO, contenido, velocidad, accesibilidad, CRO, schema), cada hallazgo con P0/P1/P2 y URL de evidencia, y diferencia contra la auditoría anterior guardada. Ver [six-pillar-site-audit.md](references/six-pillar-site-audit.md) y la plantilla [six-pillar-site-audit.md](assets/templates/six-pillar-site-audit.md). La puntuación de 5 categorías ([audit-scoring-and-weights.md](references/audit-scoring-and-weights.md)) sigue vigente como detalle del pilar SEO.
 - `gate` **[Auditoría 2026-10]**: puerta SEO para sitios de servicios y páginas nuevas (nombre por búsqueda, frase raíz e intención únicas, estructura mínima del servicio, caso propio, host canónico, lang/hreflang, alt, medición). Ver [service-site-seo-gate.md](references/service-site-seo-gate.md) y `scripts/site_seo_gate.py`.
 - `migration` **[ClickUp]**: comparar desarrollo con producción, plan de redirecciones, reporte post-migración, mapa de 404 y validación de implementaciones. Ver [migration-redirects-and-validation.md](references/migration-redirects-and-validation.md).
 - `deindex` **[ClickUp]**: retirada controlada del índice con `X-Robots-Tag`. Ver [deindexing-procedure.md](references/deindexing-procedure.md).
@@ -122,6 +137,8 @@ Declarar cuál escenario aplica:
 - Investigación web verificable.
 - Información aportada por el usuario.
 - Proyecto nuevo sin datos propios.
+
+**[Marketplace 2026-12]** Nunca inventar volumen, dificultad, posición, clics, citaciones en IA ni métricas de Lighthouse/PSI/Core Web Vitals. Sin fuente: «sin datos» o «no evaluado». Con fuentes incompletas: decir que los datos son parciales.
 
 Antes de pedir datos al usuario, agotar lo disponible: la carpeta del proyecto completa (briefs, entregables previos, CSV, exportaciones, `AGENTS.md`/README, actas) y el sitio público (home, servicios, legales, footer, schema y `sameAs` actuales, sitemap, robots, `llms.txt`). Preguntar solo lo que no se encontró, en una sola lista y diciendo dónde se buscó; si aun así falta información crítica, avanzar con supuestos etiquetados.
 
@@ -240,6 +257,8 @@ Comparar periodos equivalentes, estacionalidad, despliegues y actualizaciones co
 
 Leer [analytics-search-console-and-decisions.md](references/analytics-search-console-and-decisions.md) y [conversion-and-content-performance.md](references/conversion-and-content-performance.md).
 
+**[Marketplace 2026-12]** Cada informe de búsqueda se guarda fechado en `reports/` y compara contra el último informe guardado del mismo sitio ([search-report.md](assets/templates/search-report.md), [site-working-state.md](references/site-working-state.md)). Si no hay informe anterior, se declara. No se compara contra un resumen recordado del chat.
+
 **[ClickUp]** Cada informe compara el antes y el después de cada implementación (con su fecha de despliegue) y cuenta cuántos artículos están publicados, cuántos en el sitemap y cuántos indexados. Hay que avisar de que la indexación puede tardar de 2 a 3 meses. El dashboard mínimo tiene tres secciones: adquisición e interacción (GA4), visibilidad (impresiones, posición, keywords en GSC) y salud del sitio (Core Web Vitals). Plantilla: [seo-report.md](assets/templates/seo-report.md).
 
 ### 8. Control de calidad
@@ -351,6 +370,9 @@ El formato `SKILL.md` es común. La instalación en Claude Code la hace el insta
 - Modelo de tareas, estados, campos y alcance: [clickup-task-operating-model.md](references/clickup-task-operating-model.md)
 - Auditoría técnica por hallazgo: [technical-audit-by-finding.md](references/technical-audit-by-finding.md)
 - **[SEO Skills 2026-10]** Auditoría general con categorías, pesos y puntuación: [audit-scoring-and-weights.md](references/audit-scoring-and-weights.md)
+- **[Marketplace 2026-12]** Estado de trabajo por sitio (tablero, briefs, mapa de preguntas, informes y auditorías fechadas): [site-working-state.md](references/site-working-state.md)
+- **[Marketplace 2026-12]** Auditoría de sitio en 6 pilares (P0/P1/P2, URL de evidencia, diferencia periódica): [six-pillar-site-audit.md](references/six-pillar-site-audit.md)
+- **[Marketplace 2026-12]** Mapa de preguntas a asistentes de IA: [answer-engine-question-map.md](references/answer-engine-question-map.md)
 - **[SEO Skills 2026-10]** robots.txt (auditar, validar, generar; RFC 9309; bots de referencia): [robots-txt-audit-and-generation.md](references/robots-txt-audit-and-generation.md)
 - **[SEO Skills 2026-10]** Rastreo con HTML renderizado para sitios con JavaScript: [rendered-html-crawl.md](references/rendered-html-crawl.md)
 - **[Auditoría 2026-10]** Puerta SEO para sitios de servicios y páginas nuevas (ocho causas raíz, spam de enlaces, checklist de 10 puntos): [service-site-seo-gate.md](references/service-site-seo-gate.md); script `scripts/site_seo_gate.py` con sus pruebas `scripts/test_site_seo_gate.py`.
@@ -363,6 +385,7 @@ El formato `SKILL.md` es común. La instalación en Claude Code la hace el insta
 - **[ClickUp 2]** Oferta académica (programa como unidad, ficha de acción, schema, QA, rediseño): [education-program-seo.md](references/education-program-seo.md)
 - **[ClickUp 2]** Trampas de medición, enlazado, diagnóstico de caídas, priorización y regla de bloqueo: [measurement-traps-and-diagnosis.md](references/measurement-traps-and-diagnosis.md)
 - Plantillas: [task-brief.md](assets/templates/task-brief.md), [seo-report.md](assets/templates/seo-report.md), [audit-understanding-matrix.md](assets/templates/audit-understanding-matrix.md)
+- **[Marketplace 2026-12]** Plantillas de estado por sitio: [ideas-board.md](assets/templates/ideas-board.md), [question-map.md](assets/templates/question-map.md), [writer-ready-brief.md](assets/templates/writer-ready-brief.md), [search-report.md](assets/templates/search-report.md), [six-pillar-site-audit.md](assets/templates/six-pillar-site-audit.md), [page-audit-refresh-plan.md](assets/templates/page-audit-refresh-plan.md)
 
 #### Plantillas de hoja de cálculo [Sheets]
 Reconstruidas de 18 libros reales del equipo (solo estructura). Detalle en `references/sheets-workbook-templates.md`.

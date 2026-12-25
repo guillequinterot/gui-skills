@@ -14,7 +14,8 @@
         "references/content-brief-and-architecture.md",
         "references/internal-linking-and-conversion-paths.md",
         "references/onboarding-and-initial-audit.md",
-        "references/growth-driven-design-gdd.md"
+        "references/growth-driven-design-gdd.md",
+        "references/site-working-state.md"
       ]
     },
     {
@@ -64,6 +65,7 @@
         "references/deindexing-procedure.md",
         "references/launch-checklist-new-site.md",
         "references/service-site-seo-gate.md",
+        "references/six-pillar-site-audit.md",
         "references/ecommerce-seo-multicountry.md",
         "references/sheets-workbook-templates.md",
         "references/drive-deliverables-and-guidelines.md"
@@ -76,6 +78,7 @@
       "layout": "sections",
       "sources": [
         "references/ai-citation-and-geo-playbook.md",
+        "references/answer-engine-question-map.md",
         "references/entity-presence-and-knowledge-graph.md",
         "references/signal-density-methodology-and-kpi.md",
         "references/channel-diversification-and-youtube-seo.md",
@@ -131,7 +134,7 @@
     {
       "name": "11-plantillas.md",
       "title": "Plantillas de la skill",
-      "intro": "Plantillas reutilizables: brief de contenido, brief GEO/AEO, registro de fuente, registro de decisión, paquete de página SEO.",
+      "intro": "Plantillas reutilizables: brief de contenido, brief GEO/AEO, registro de fuente, registro de decisión, paquete de página SEO, tablero de ideas, mapa de preguntas, brief para el redactor, informe de búsqueda, auditoría de 6 pilares y plan de refresco de una URL.",
       "layout": "sections",
       "sources": [
         "assets/templates/content-brief.md",
@@ -152,7 +155,13 @@
         "assets/templates/sme-interview-guide.md",
         "assets/templates/sprint-meeting-memo.md",
         "assets/templates/technical-proposal-deck.md",
-        "assets/templates/technical-seo-guidelines.md"
+        "assets/templates/technical-seo-guidelines.md",
+        "assets/templates/ideas-board.md",
+        "assets/templates/question-map.md",
+        "assets/templates/writer-ready-brief.md",
+        "assets/templates/search-report.md",
+        "assets/templates/six-pillar-site-audit.md",
+        "assets/templates/page-audit-refresh-plan.md"
       ]
     }
   ],

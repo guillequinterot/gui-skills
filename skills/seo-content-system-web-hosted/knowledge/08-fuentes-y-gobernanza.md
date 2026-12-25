@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella fdd48375d5ea). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella f9c83c963dc4). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Fuentes, evidencia y gobernanza de actualizaciones
 
@@ -55,6 +55,7 @@ Una síntesis interna organiza conocimiento; no prueba sus propias conclusiones.
 - Contrastar cifras importantes.
 - Diferenciar correlación y causalidad.
 - Conservar contexto y limitaciones.
+- **[Marketplace 2026-12]** Una cifra de búsqueda o de laboratorio (volumen, dificultad, posición, clics, citación en IA, Lighthouse, PageSpeed, Core Web Vitals) solo se escribe si hay fuente leída en esta sesión o aportada por el usuario. Si no, «sin datos» o «no evaluado». Si faltan fuentes, se declara que los datos son parciales.
 
 ## Citas
 

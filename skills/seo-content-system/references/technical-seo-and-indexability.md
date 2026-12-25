@@ -130,3 +130,4 @@ Antes y después:
 - Sintaxis, coincidencia de reglas, auditoría y generación de `robots.txt`: [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md).
 - HTML renderizado para sitios con JavaScript y comparación con el HTML inicial: [rendered-html-crawl.md](rendered-html-crawl.md).
 - Auditoría general con categorías, pesos y puntuación: [audit-scoring-and-weights.md](audit-scoring-and-weights.md).
+- **[Marketplace 2026-12]** Chequeo del sitio completo en 6 pilares (incluye velocidad solo con métricas medidas): [six-pillar-site-audit.md](six-pillar-site-audit.md).
