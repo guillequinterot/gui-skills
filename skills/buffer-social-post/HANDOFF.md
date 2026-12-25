@@ -72,6 +72,14 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 - **Regla candidata:** Programar varios posts de video con ejecutores distintos: usar una carpeta de medios por tipo de pieza y limpiar solo cuando todos sus posts figuren sent.
 - **Herramientas:** buffer_api.py, hosting por scp con SHA-256
 
+### 2026-12-24 · caso-migracion-01 · guille
+
+- **Qué se hizo:** Cargas por tandas con script propio en tres cuentas: videos, carruseles (PDF y varias imagenes) e imagenes en LinkedIn, Facebook, Instagram, TikTok, YouTube y Google Business, mas tareas programadas para lo que no cabe en la cola.
+- **Salió bien:** Cargadores idempotentes: simulan por defecto, miran la cola antes de crear, omiten lo ya programado y verifican cada post contra la API con hash del medio.
+- **Salió mal / incidencia:** Un cargador no veia la cola y habria duplicado publicaciones; se detecto en revision antes de la primera carga real. Incidencia: En una cuenta, la consulta posts con filtro de estado que incluye needs_approval junto a scheduled devolvio lista vacia SIN error (en otra cuenta el mismo filtro si respondio). Solucion: pedir sin filtro de estado, filtrar en el script y detenerse si no aparece ningun enviado. Ademas la API marca obsoleto el campo url de los medios (pide id) con retiro anunciado para el 14-abr-2027.
+- **Regla candidata:** Antes de crear en lote, comprobar que la lectura de la cola devuelve algo conocido; una cola vacia sin error se trata como lectura fallida.
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -81,3 +89,4 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 | Ante un campo que la documentación no muestra, usar introspección del tipo antes de enviarlo | banco-pruebas-buffer-api | candidata |
 | Los medios alojados para publicar en redes se borran del hosting tras 'sent' (con comando que se niega antes de ese estado). | banco-pruebas-buffer-api | candidata |
 | Programar varios posts de video con ejecutores distintos: usar una carpeta de medios por tipo de pieza y limpiar solo cuando todos sus posts figuren sent. | caso-redes-02 | candidata |
+| Antes de crear en lote, comprobar que la lectura de la cola devuelve algo conocido; una cola vacia sin error se trata como lectura fallida. | caso-migracion-01 | candidata |
