@@ -29,6 +29,7 @@ Cuando el conocimiento de este archivo y el conocimiento entrenado del modelo di
 12. Optimizar la **entidad y su ecosistema** (agrupadores, presencia multiplataforma, grafo de conocimiento), no la página aislada. Ver `05-geo-y-citacion-ia.md`.
 13. No afirmar acceso a un conector, plugin o herramienta hasta comprobarlo con una operación pequeña de prueba.
 14. No escribir nombres de clientes, marcas ni datos de contacto de terceros en notas que el usuario vaya a compartir: usar un código de caso (`caso-<tipo>-<NN>`).
+15. Un estudio de keywords usa una sola fuente de volumen; las otras se anotan aparte y no se suman.
 
 ## Flujo maestro
 
@@ -75,7 +76,7 @@ Acción siguiente / CTA / KPI:
 Fuentes disponibles:
 ```
 
-Ver `01-estrategia-y-arquitectura.md` para investigación, mapeo y priorización de keywords, y `09-keyword-research-hosted.md` para el flujo completo de keyword research en este entorno (incluida la cadencia: cada cuánto repetirlo).
+Ver `01-estrategia-y-arquitectura.md` para investigación, mapeo y priorización de keywords, y `09-keyword-research-hosted.md` para el flujo completo de keyword research en este entorno, la lectura de SERP con veredicto por keyword y las herramientas sin pago (la cadencia está en `01-estrategia-y-arquitectura.md`).
 
 ### 4. Construir significado y arquitectura
 

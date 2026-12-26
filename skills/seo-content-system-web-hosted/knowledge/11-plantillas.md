@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella 7728c2399c55). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella 286f89e8ef5d). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Plantillas de la skill
 
@@ -25,6 +25,8 @@ Plantillas reutilizables: brief de contenido, brief GEO/AEO, registro de fuente,
 - Journey:
 - Necesidad:
 - Objeción:
+- Veredicto de la keyword y razón:
+- Composición de la SERP (tipos, elementos) y debilidades del top 10:
 
 ## Respuesta
 

@@ -67,6 +67,8 @@ Dos consultas pertenecen al mismo clúster cuando:
 
 Separarlas cuando exigen un formato, entidad, ubicación, profundidad o acción diferente.
 
+Para decidirlo con evidencia, comparar el top 10: con muchas URL comunes (la skill usa 3 o 4) es una página; con casi ninguna, dos; en el caso intermedio **decide una persona**. Una frase más larga con la misma SERP («falsa long tail») no es más fácil ni merece URL propia. Detalle y script: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+
 ## Priorización
 
 Usar una puntuación explicable, por ejemplo:
@@ -77,6 +79,8 @@ Prioridad = valor de negocio + evidencia de demanda + ajuste estratégico
 ```
 
 No convertir umbrales como KD < 40 o volumen > 100 en reglas universales. Ajustar al mercado, autoridad, ticket, margen y madurez del sitio.
+
+Vista opcional, que no sustituye la anterior: viabilidad = competencia × visibilidad × rentabilidad (1 a 3, siendo 3 lo favorable; `assets/templates/keyword-viabilidad.csv`). Mostrar por separado el **tamaño** de la oportunidad y si es **ganable**: no son lo mismo.
 
 ## Canibalización
 
@@ -149,12 +153,12 @@ Origen: skill `keyword-cluster` de `seo-skills.com` (Jorge Jaramillo), reformula
 - **Sin sitio o sin la keyword en el sitio** no es un error: todos los clústeres salen como "hueco" y el entregable es la arquitectura de páginas por crear.
 
 ### Agrupar y corregir
-Un agrupamiento léxico automático (normalizar minúsculas, tildes, palabras vacías y plurales; fusionar por tokens contenidos o por similitud de Jaccard, umbral inicial 0,5; pilar = la keyword de mayor volumen) **no entiende significado**. La persona corrige:
+Un agrupamiento léxico automático (normalizar minúsculas, tildes, palabras vacías y plurales; fusionar por tokens contenidos o por similitud de Jaccard, umbral inicial 0,5; pilar = la de mayor volumen entre las más genéricas) **no entiende significado**. La persona corrige:
 
 1. Fusionar sinónimos y variantes que se separaron.
 2. Separar falsos amigos y clústeres con **intenciones mezcladas**: una consulta transaccional y una informativa no comparten página.
 3. Confirmar la intención de cada clúster (informacional, comercial, transaccional, navegacional). Los clústeres "genéricos" son términos amplios: decidir con el contexto del negocio.
-4. Pilar y apoyo: el término más amplio y de mayor volumen es el pilar; el resto son subtemas o secciones. **Una página por intención, no por keyword.**
+4. Pilar y apoyo: el pilar es el de mayor volumen **entre los términos más genéricos** (una frase larga con más volumen no desplaza al término amplio); el resto son subtemas o secciones. **Una página por intención, no por keyword.**
 5. Si hay duda entre fusionar y separar, **separar** y anotarlo.
 6. Si el usuario aporta los 10 primeros resultados por keyword, fusionar los clústeres que comparten 3 o 4 URLs o más. Sin esos datos, no simularlos.
 
@@ -163,7 +167,7 @@ Un agrupamiento léxico automático (normalizar minúsculas, tildes, palabras va
 |---|---|---|
 | Cubierto | Hay una página adecuada | Optimizar la existente (title, H1, secciones para términos de apoyo) |
 | Parcial | Hay algo cercano | Ampliar el contenido o rehacer la página más próxima |
-| Hueco | No hay página | Crear (tipo: categoría, producto, guía, comparación o landing; slug propuesto) |
+| Hueco | No hay página | Crear (tipo: categoría, producto, guía, comparación, landing, herramienta gratis o video, según lo que muestre la SERP; slug propuesto) |
 | Canibalización | Varias páginas compiten por el pilar | Elegir una canónica, consolidar o diferenciar por intención (ver "Canibalización" arriba) |
 
 Orden de acciones: **crear, consolidar, optimizar**, según volumen × intención × esfuerzo.

@@ -122,10 +122,12 @@
     {
       "name": "09-keyword-research-hosted.md",
       "title": "Keyword research asistido por IA en entornos alojados",
-      "intro": "",
-      "layout": "single",
+      "intro": "Flujo en entornos alojados, lectura de la SERP hasta el veredicto y herramientas sin pago. Aquí no hay scripts ni comandos locales: los procedimientos se aplican a mano y solo valen los conectores remotos.",
+      "layout": "sections",
       "sources": [
-        "references/keyword-research-ia-web-hosted.md"
+        "references/keyword-research-ia-web-hosted.md",
+        "references/keyword-research-serp-and-competitors.md",
+        "references/keyword-research-free-tools.md"
       ]
     },
     {

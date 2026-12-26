@@ -15,6 +15,7 @@ Origen: el Doc interno "Onboarding SEO" y unas 60 tareas de auditoría leídas a
 Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md` (ver `technical-audit-by-finding.md`).
 
 ## 3. Keyword research inicial
+- Antes de buscar, encuadrar: sitio nuevo, existente o una sola intención; por perfil de comprador, dolor, motivación, forma de monetizar y viabilidad; qué acción deja dinero. Procedimiento completo: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
 - Se parte de una semilla genérica más el país. Se sacan las relacionadas y las **preguntas**.
 - Columnas mínimas: `KW · Volumen mensual · Dificultad`. Se colorean las que tienen buena relación volumen/dificultad.
 - **Cuatro tipos de KWR** (cada uno va a una pestaña):
@@ -28,7 +29,7 @@ Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md`
 ## 4. Análisis de competidores en 7 pasos
 1. Mirar la SERP local de las keywords principales para saber quién compite de verdad en el buscador, que no siempre es quien el cliente cree.
 2. Hacer un overview de dominio por competidor: keywords top, tráfico estimado, backlinks y dominios de referencia.
-3. Limpiar la lista: quitar marketplaces, medios y directorios que no compiten por el mismo servicio.
+3. Limpiar la lista: quitar marketplaces, medios y directorios que no compiten por el mismo servicio. Separar en dos niveles: **grandes** (se estudia su arquitectura) y **de tu liga** (se disputa su tráfico); desde uno débil, mirar quién compite con él y repetir.
 4. **Keyword gap**: qué keywords tienen ellos y nosotros no.
 5. Perfilar los sitios que enlazan a la competencia, que son la base de la prospección de link building.
 6. Armar la matriz: índice, un dashboard por competidor y una carpeta de evidencias.

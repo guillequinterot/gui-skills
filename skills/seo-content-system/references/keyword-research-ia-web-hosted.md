@@ -2,7 +2,7 @@
 
 Documento de referencia para `seo-content-system` en entornos web alojados que no tienen acceso directo al computador del usuario, sus procesos locales, Screaming Frog local, carpetas privadas ni una bóveda local de Obsidian.
 
-Fecha de revisión: 2026-08-26  
+Fecha de revisión: 2026-08-26 (vigencia parcial y procedimiento: 2026-12-26)  
 Revisión recomendada: trimestral o cuando cambien las capacidades de ChatGPT, Claude o los conectores utilizados.
 
 Para la frecuencia con la que repetir cada tipo de keyword research (fundacional, revisión de mapa, minería de oportunidad) y qué eventos deben adelantar una revisión, ver [keyword-research-cadence-and-triggers.md](keyword-research-cadence-and-triggers.md).
@@ -188,6 +188,22 @@ Ruta:
 
 No asumir que imágenes incrustadas en documentos serán procesadas como contenido visual. No asumir acceso a archivos fuera de la cuenta conectada.
 
+## Vigencia comprobada (2026-12-26)
+
+Solo se revisó lo de esta tabla; el resto de la referencia sigue con su fecha original.
+
+| Elemento | Estado | Fuente |
+|---|---|---|
+| Google Ads API | los **developer tokens se retiraron el 2026-09-09**; el nivel de acceso se gestiona en el proyecto de Google Cloud (Test, Explorer con 2.880 operaciones/día en producción, Basic con 15.000, Standard). No pedir ni configurar un developer token nuevo | [aviso](https://developers.google.com/google-ads/api/docs/api-policy/developer-token), [niveles](https://developers.google.com/google-ads/api/docs/api-policy/access-levels) |
+| Google Custom Search JSON API | cerrada a clientes nuevos; se apaga el 2027-01-01. No usar | [aviso](https://developers.google.com/custom-search/v1/overview) |
+| Bing Search APIs (Azure) | retiradas el 2025-08-11. No confundir con Bing Webmaster API | [aviso](https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement) |
+| Bing Webmaster API | usar REST/JSON; SOAP y POX tenían retiro el 2026-08-31 | [doc](https://learn.microsoft.com/en-us/bingwebmaster/) |
+| YouTube Data API | `search.list` tiene cupo propio de 100 llamadas/día; 10.000 unidades/día para el resto | [cuotas](https://developers.google.com/youtube/v3/determine_quota_cost) |
+| Google Trends API | alfa para pocos probadores, con solicitud | [anuncio](https://developers.google.com/search/blog/2025/07/trends-api) |
+| Ahrefs y Semrush por MCP | requieren plan de pago | [Ahrefs](https://docs.ahrefs.com/en/mcp/docs/introduction), [Semrush](https://developer.semrush.com/api/v4/semrush-mcp/overview/) |
+
+Qué se puede hacer sin pagar, con límites y comandos: [keyword-research-free-tools.md](keyword-research-free-tools.md).
+
 ## Fuentes oficiales y URLs
 
 ### Datos propios y medición
@@ -211,7 +227,7 @@ No asumir que imágenes incrustadas en documentos serán procesadas como conteni
 - Endpoint MCP remoto: [https://mcp.dataforseo.com/mcp](https://mcp.dataforseo.com/mcp)
 - Ahrefs MCP: [https://docs.ahrefs.com/en/mcp/docs/introduction](https://docs.ahrefs.com/en/mcp/docs/introduction)
 - Endpoint MCP de Ahrefs: [https://api.ahrefs.com/mcp/mcp](https://api.ahrefs.com/mcp/mcp)
-- Semrush MCP: [https://developer.semrush.com/api/v4/introduction/semrush-mcp/](https://developer.semrush.com/api/v4/introduction/semrush-mcp/)
+- Semrush MCP: [https://developer.semrush.com/api/v4/semrush-mcp/overview/](https://developer.semrush.com/api/v4/semrush-mcp/overview/)
 - Endpoint MCP de Semrush: [https://mcp.semrush.com/v2/mcp](https://mcp.semrush.com/v2/mcp)
 - SerpApi MCP: [https://serpapi.com/integrations/mcp](https://serpapi.com/integrations/mcp)
 - SE Ranking API: [https://seranking.com/api.html](https://seranking.com/api.html)
@@ -384,7 +400,16 @@ priority_score
 priority_reason
 status
 review_date
+verdict
+skip_reason
+serp_page_types
+serp_weakest_authority
+authority_metric
+seasonality
+buyer_persona
 ```
+
+`verdict` y `skip_reason` son el veredicto por keyword (`ir`, `quiza`, `saltar`, `sin_serp`) con su razón; en `assets/templates/keyword-veredicto.csv` son las columnas `veredicto`, `razon`, `tipos_serp`, `autoridad_mas_debil` y `metrica`. Ver [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
 
 Usar `not_available` cuando falte un dato. No completar métricas mediante conocimiento general del modelo.
 
@@ -406,13 +431,17 @@ Procesar Search Console y GA4. Priorizar consultas reales y páginas que ya mues
 
 Usar Keyword Tool, Keyword Planner, Trends, Bing, competidores, SERP y lenguaje de usuarios. Marcar las ideas de IA como hipótesis hasta validarlas.
 
+Expansión y limpieza: secciones 2 y 5 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md). Sin ejecución de scripts, aplicar los mismos pasos a mano: descartes con motivo, una sola fuente de volumen y variantes sin sumar. No automatizar autocompletados.
+
 ### 5. SERP e intención
 
 Consultar resultados actuales cuando la herramienta web lo permita. Registrar país, idioma, ubicación, dispositivo, fecha y tipos de resultados. No usar una SERP global para una estrategia local sin advertencia.
 
+Cerrar cada candidata con veredicto y razón (sección 7 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)); sin resultados capturados es `sin_serp`.
+
 ### 6. Clustering
 
-Agrupar por respuesta, necesidad e intención. Separar cuando cambien entidad, ubicación, formato, profundidad o acción. No crear una URL por cada variación.
+Agrupar por respuesta, necesidad e intención. Separar cuando cambien entidad, ubicación, formato, profundidad o acción. No crear una URL por cada variación. Para decidir una o dos páginas, contar las URL comunes del top 10 contra el pilar (sección 8 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)).
 
 ### 7. Mapa de URLs
 

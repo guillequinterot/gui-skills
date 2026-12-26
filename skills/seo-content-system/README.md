@@ -7,7 +7,9 @@ la fuente canónica; se instala por enlaces con `tools/install.ps1` / `tools/ins
   bóveda de Obsidian es **opcional** (si el usuario la tiene, se consulta además).
 - `references/`: referencias especializadas. `assets/`: plantillas y fuentes oficiales.
 - `scripts/`: `capture_learning.py`, `research_update.py`, `scheduler.py`, `validate_vault.py`,
-  `editorial_lint.py`, `install.py`. Todos funcionan sin bóveda y guardan en `memoria/`.
+  `editorial_lint.py`, `install.py` (memoria e instalación; funcionan sin bóveda y guardan en `memoria/`) y
+  `kwr_expandir.py`, `kwr_limpiar.py`, `kwr_serp_agrupar.py`, `kwr_veredicto.py`, `kwr_fuentes_gratis.py`
+  (keyword research; pruebas en `test_kwr.py`, ejemplo inventado en `assets/examples/kwr/`).
 - `HANDOFF.md` / `HANDSHAKE.md`: decisiones, registro de trabajos y estado vivo.
 - `hosted-src/` + `tools/build_hosted.py`: de aquí se **genera** `skills/seo-content-system-web-hosted/`
   (versión para Claude.ai / ChatGPT sin sistema de archivos). No se edita a mano.
