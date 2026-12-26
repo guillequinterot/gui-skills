@@ -318,3 +318,23 @@ Etiquetas: canva, reel, capas, hyperframes, zona-segura
 **Archivos:** `<carpeta-del-proyecto>/caso-reel-04/reel-v2_completo_1080x1920.mp4`; `<carpeta-del-proyecto>/caso-reel-04/portada-reel-v2.png`; `<carpeta-del-proyecto>/caso-reel-04/reel-v2_completo_es.srt`; `<carpeta-del-proyecto>/caso-reel-04/produccion-completo/`
 
 Etiquetas: estilo-preferido, reel, vertical, voz, musica, sfx, motion-graphics, 3d, vidrio, hyperframes
+
+## V016 · Los 12 principios de animación (pruebas en EffectCraft) · 2026-12-26
+
+- **Pieza:** Pruebas didácticas, 12 seguidas, sin audio · 1080x1080 · 59.5 s · ruta `motion-graphics` · motor EffectCraft 0.27.0 (guion y render por consola) · proyecto `banco-pruebas-videos-diseno`
+- **Mensaje:** Cada principio de animación, con y sin él, en 4 a 6 segundos
+- **Aprobado por usuario:** «los 12 fundamentos quedaron geniales»
+- **Aprobado explícitamente:** las 12 pruebas juntas, vistas en un solo video
+- **Sin decidir (no usar como preferencia):** opinión sobre cada principio por separado; cuánto rebote usar en piezas de marca; EffectCraft frente a HyperFrames en una pieza real
+- **Estructura:** una prueba por principio, cada una con su título, fondo de color propio y comparación sin/con
+- **Receta:** 24 fps; formas simples con cara; mismo recorrido y mismos cuadros a los dos lados, cambia solo el principio; valores y claves en references/principios-animacion.md
+- **Medido:** 1428 cuadros a 24 fps; revisado por fotogramas, sin verlo en tiempo real
+
+**Lo bueno (repetir)**
+- La comparación sin/con en el mismo cuadro deja ver el principio sin explicarlo
+- Un guion por prueba y una librería común: cada una se rehace con una orden
+
+**Lo malo (evitar)**
+- El QA posterior halló 4 diferencias con los videos de origen: en arcos el segundo salto cae de cabeza; el aplauso lento va a 26 cuadros y no a 35; la carrera era una caminata; faltaba la cadena del brazo. Se corrigieron en una versión aparte y la aprobada no se tocó
+
+Etiquetas: effectcraft, principios-animacion, personajes, didactico

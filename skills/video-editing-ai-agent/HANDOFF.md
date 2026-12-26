@@ -80,6 +80,7 @@ Relación con otras skills:
 | 2026-11-08 | Todo valor numérico tomado de esas fuentes (umbrales, offsets, duraciones) es **punto de partida sin calibrar**: se dice cuál se usó. Los conflictos con `motion-doctrine.md` (movimiento ocioso, deriva de cámara) **se dejan sin resolver** hasta una pieza real (`references/motion-recetas-y-camara.md` §9) | Pendiente de Guille | Las fuentes miden su propio gusto (p. ej. 13 videos de un autor); aquí no se midió nuestro material |
 | 2026-11-08 | Voz local (Kokoro, ~400 MB) y earshot (1.1 GB opcionales) quedan como **candidatos que requieren aprobación explícita** | Pendiente de Guille | Peso, calidad de las voces en español sin escuchar, y que hoy la voz de marca va por ElevenLabs |
 | 2026-11-09 | **Kokoro instalado** (voz local, entorno fuera del repo) y se resuelven los pendientes de v1.5 que dependían de Guille: leer lemo-opuscar y mg-styles-15, copiar la biblioteca CC0 de efectos, escribir `glitch_scan.py`, probar el alfa de HyperFrames. **earshot no se instala** (lo útil ya está reimplementado sin modelos) | Guille («haz todo lo apruebo e instalar kokoro») | Voz local gratis para borradores y tiempos; la voz de marca sigue en ElevenLabs hasta que Guille escuche una muestra |
+| 2026-12-26 | Los **12 principios de animación** pasan a regla (`references/principios-animacion.md`); sus cifras quedan como valores de partida de un solo autor. El conflicto con la regla de rebote queda anotado, con una propuesta por género. **Ningún motor se retira** por EffectCraft hasta una prueba revisada en una pieza real | Guille («los 12 fundamentos quedaron geniales»); el reparto por género es propuesta | Vio las 12 pruebas hechas en EffectCraft; su meta es pasar a la suite Craft |
 
 ## 4. Registro de trabajos
 
@@ -249,6 +250,14 @@ Relación con otras skills:
 - **Regla candidata:** Cuando el usuario pide animación más profesional, rehacer solo las primeras escenas como muestra de estilo y esperar aprobación antes del video completo (candidata: una sola pieza)
 - **Herramientas:** HyperFrames 0.8.162, ffmpeg (Shotcut), sfx-cc0, motion_energy.py, verify_entrega.py, faster-whisper
 
+### 2026-12-26 · banco-pruebas-videos-diseno · guille
+
+- **Qué se hizo:** QA fotograma a fotograma de 12 análisis de videos de animación y de sus 12 pruebas en EffectCraft; referencia nueva principios-animacion.md, EffectCraft documentado en engines-future.md y video guardado como V016
+- **Salió bien:** Volver al video ampliando la línea de tiempo del autor destapó errores que el análisis y la prueba compartían; la comparación sin/con gustó al usuario
+- **Salió mal / incidencia:** 5 de 12 análisis tenían un error u omisión de fondo y 4 de 12 pruebas los heredaron; no se oyó ni se vio en tiempo real Incidencia: El usuario aprobó las pruebas mientras se corregían: se restauró la versión aprobada (igual por hash) y lo corregido quedó aparte
+- **Regla candidata:** Antes de corregir una pieza ya entregada, releer el encargo por si fue aprobada; la corrección va en carpeta aparte y nunca encima
+- **Herramientas:** Claude Code, ffmpeg, EffectCraft 0.27.0 (CLI)
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -279,3 +288,4 @@ Relación con otras skills:
 | en tutoriales de screen recording vertical, la captura debe ocupar ~90 % del ancho aunque los subtitulos invadan la zona de interfaz (1 caso) | caso-reel-03 | candidata |
 | Con un diseño ya aprobado, la versión principal respeta sus posiciones; la de zona segura se ofrece como alternativa explicando qué tapa la interfaz. Mostrar el video al usuario antes de lanzar más rondas de QA o arreglos | caso-grupo-agro-01 | candidata |
 | Cuando el usuario pide animación más profesional, rehacer solo las primeras escenas como muestra de estilo y esperar aprobación antes del video completo (candidata: una sola pieza) | caso-reel-04 | candidata |
+| Antes de corregir una pieza ya entregada, releer el encargo por si fue aprobada; la corrección va en carpeta aparte y nunca encima | banco-pruebas-videos-diseno | candidata |

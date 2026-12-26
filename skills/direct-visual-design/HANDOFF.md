@@ -42,6 +42,7 @@ Contenido de la carpeta:
 | 2026-10-13 | `web-go-high-level-ia` es sub-skill propia y OBLIGATORIA para webs hechas en el constructor de IA de GoHighLevel (también sub-skill de `seo-content-system`) | Guillermo Quintero | Caso `caso-web-universidad-01` |
 | 2026-10-15 | `rea-reverse-engineer` se llama **por porción, no entera**, para entender referencias y benchmarks; si la referencia se entiende a simple vista, no se llama | Guillermo Quintero | "Entender, no copiar" |
 | 2026-10-16 | La memoria primaria pasa al repo (HANDOFF/HANDSHAKE + `memoria/` + `proyectos/`); Obsidian queda como capa opcional (`~/.gui-skills/config.json`) | Guillermo Quintero | Poder compartir la skill con otras personas |
+| 2026-12-26 | El lenguaje v2 en movimiento (objeto protagonista continuo, 3D y vidrio, degradados con grano, movimiento desde el primer fotograma) y los 12 principios de animación son **preferencia general aprobada**; el detalle técnico vive en `video-editing-ai-agent` y aquí solo se enlaza | Guille («ahora si queda como un prooooo»; «los 12 fundamentos quedaron geniales») | Una sola fuente por tema, sin duplicar recetas |
 
 **Caso `caso-landing-industrial-01`** (solo proyecto, no es regla general; detalle en `proyectos/caso-landing-industrial-01.md`): footer de la página agrupadora en **HTML real, sin la imagen**; las imágenes de un bloque de UI aportadas por el usuario son **referencia visual, no entregable**; paint style `Surface` `#F1F1F1` creado en su Figma (dato del coordinador, no comprobado por esta skill); **fills duplicados** en ese Figma: `primary`, `Secondary`, `Primary 2`, `Typography`, `grayscale#5` ×2.
 
@@ -299,6 +300,14 @@ Contenido de la carpeta:
 - **Salió mal / incidencia:** El ejecutor no pudo ver el panel dibujado; las pruebas revisan la estructura, no el aspecto.
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Team CLI, pruebas del motor de extensiones
+
+### 2026-12-26 · banco-pruebas-videos-diseno · guille
+
+- **Qué se hizo:** Se registraron como preferencia aprobada el lenguaje v2 en movimiento (caso-reel-04) y los 12 principios de animación; control de criterio para motion y prueba de silueta para personajes
+- **Salió bien:** Enlazar a la skill de video en lugar de copiar cifras deja una sola fuente
+- **Salió mal / incidencia:** Los 12 videos son de un solo autor y de personajes: a diseño gráfico y web le aportan poco
+- **Regla candidata:** ninguna
+- **Herramientas:** Claude Code, ffmpeg, EffectCraft 0.27.0 (CLI)
 
 <!-- registro:fin -->
 

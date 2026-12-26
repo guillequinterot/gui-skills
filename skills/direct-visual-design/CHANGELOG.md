@@ -1,5 +1,12 @@
 # CHANGELOG — direct-visual-design
 
+## 2026-12-26 — Movimiento: preferencias aprobadas y control de criterio
+
+- `memoria/preferencias-generales-aprobadas.md`: el lenguaje v2 en movimiento (`caso-reel-04`) y los 12 principios de animación.
+- `references/channels-and-production.md` §6: seis preguntas de control y enlace a `video-editing-ai-agent`.
+- `references/art-direction-and-imagery.md` §4: personajes (forma dominante, color propio, prueba de silueta).
+- `SKILL.md`: solo el enlace en la fila de motion.
+
 ## 2026-10-09 (4) — Enlace con la sub-skill propia `canva-design`
 
 - `SKILL.md`: fila **«Cualquier trabajo en Canva → `canva-design`»** en la tabla (ii) y precondición en la regla 3 (obligatoria, proceso completo; manda sobre otras secundarias cuando se pide Canva). Descripción del frontmatter **sin cambios** (887 caracteres).

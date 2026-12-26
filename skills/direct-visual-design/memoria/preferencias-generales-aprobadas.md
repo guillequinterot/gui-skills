@@ -2,7 +2,7 @@
 title: Preferencias generales aprobadas
 scope: global
 status: approved
-updated: 2026-10-09
+updated: 2026-12-26
 ---
 
 # Preferencias generales aprobadas
@@ -72,3 +72,19 @@ Evidencia: el usuario mandó 7 referencias y dijo qué quería («en vez de cír
 - Sin personas con gesto negativo o de preocupación: usar un objeto 3D, una ilustración o una persona con gesto neutro o positivo.
 - Alternar fondos oscuro, de acento y claro; el color de acento no se usa como texto sobre fondos claros (contraste): ahí la palabra clave va en negro y más gruesa.
 
+## Nueva — el lenguaje v2 en movimiento (aprobado explícitamente por el usuario, 2026-12-26)
+
+Evidencia: rechazó un reel por genérico y pidió algo más profesional; aprobó la muestra nueva («ahora si queda como un prooooo») y luego el video completo («UUFFF ahora siii jajaja»). Caso `caso-reel-04`. Amplía el lenguaje v2 de arriba, no lo cambia.
+
+Lo que separa la versión aprobada de la básica:
+
+- **Una idea continua con un objeto protagonista** que no sale de cuadro y se transforma; no una plantilla repetida con dibujo arriba y frase al centro.
+- **Profundidad:** objeto en 3D con vidrio, capas a distinta distancia, sombra y brillo; no dibujos de línea sobre fondo plano.
+- **Degradados con grano** que cambian de ambiente entre ideas.
+- **Movimiento desde el primer fotograma**, que ya se entiende solo, y sin tramos muertos.
+
+Colores, tipografía y logo salen de cada marca; si la marca prohíbe degradados o vidrio, se pregunta antes. Medidas, sonido, muestra previa y QA: `video-editing-ai-agent/references/estilo-motion-preferido.md`.
+
+## Nueva — principios de animación (aprobado explícitamente por el usuario, 2026-12-26)
+
+Evidencia: vio las 12 pruebas y dijo «los 12 fundamentos quedaron geniales». Los 12 principios son criterio de diseño para todo lo que se mueve; las cifras son valores de partida. Detalle y conflicto con la regla de rebote: `video-editing-ai-agent/references/principios-animacion.md`.

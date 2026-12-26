@@ -10,6 +10,8 @@
 
 Si choca con `motion-doctrine.md` §1 o `motion-recetas-y-camara.md` §9 (quietud, sin deriva ni movimiento ambiente),
 en las piezas de este usuario manda este estilo: la pieza aprobada tiene cámara y fondo en movimiento continuo.
+También choca con `motion-recetas-y-camara.md` §10 («nunca sobreimpulso en texto»): el titular aprobado entra con sobrepaso
+**moderado**. Cómo mover cada elemento (curva, desfase, arco, anticipación): `principios-animacion.md`, aprobado el mismo día.
 
 ## 1. Qué rechazó
 

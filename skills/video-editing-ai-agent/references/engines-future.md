@@ -1,8 +1,14 @@
 # Motores futuros (stubs, NO verificados)
 
-Estado de todos: **`not_configured`**. No prometas capacidades. Para activar uno: (1) cumplir su checklist, (2) probarlo en un proyecto real, (3) registrar `engine-verify` con evidencia en el log y cambiar su estado aquí y en `scripts/handshake.py`.
+Estado de todos: **`not_configured`**, salvo EffectCraft (abajo). No prometas capacidades. Para activar uno: (1) cumplir su checklist, (2) probarlo en un proyecto real, (3) registrar `engine-verify` con evidencia en el log y cambiar su estado aquí y en `scripts/handshake.py`.
 
 Contrato común: todo motor recibe el **EDL neutro** (`assets/edl-schema.json`) y devuelve artefactos + `RESULT`. Traducir el EDL → formato del motor; nunca perder el copy oficial ni las reglas de marca.
+
+## EffectCraft (ArtCraft): probado en pruebas cortas, no activo por defecto
+- **Qué es:** motion graphics por claves, parecido a After Effects. Versión probada: 0.27.0 (**alfa**), Windows. Meta del usuario: pasar sus videos a la suite Craft; **ningún motor actual se retira** hasta que una prueba revisada lo demuestre.
+- **Probado (2026-12-26, sin ventana):** los 12 principios de animación a 1080×1080 y 24 fps, con `effectcraft-cli script guion.jsx --empty` y `render --format h264`. Formas, trazados animados, curvas por influencia, emparentado, mates, *trim*, *roving*, Eco, Ondulación, CC Bend It y Abombar. Receta y trampas: `principios-animacion.md` §3.
+- **Sin probar:** una pieza real 9:16 con voz, música y 3D; el estilo de `estilo-motion-preferido.md` (vidrio, cámara, grano, desenfoque por velocidad); audio; subtítulos; editor de gráficos, pluma y papel cebolla de la ventana.
+- **Para activarlo:** rehacer 10–12 s de una pieza ya aprobada en HyperFrames, comparar lado a lado (aspecto, tiempo de trabajo, tiempo de render, `verify_entrega.py`) y que el usuario elija.
 
 ## CapCut
 - Vía conocida: `pyJianYingDraft` genera borradores (visto en video-shotcraft, `jianying-export.md`): pistas de video por plano, BGM/SFX separados y pistas de texto; exporta una "plate" sin subtítulos/SFX y monta tablas de planos/subtítulos/SFX.
