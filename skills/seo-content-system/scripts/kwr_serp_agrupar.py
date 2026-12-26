@@ -32,14 +32,14 @@ def leer_volumenes(ruta: str) -> tuple[dict[str, float], dict[str, str]]:
     if not col_kw:
         raise c.ErrorKwr(f"{ruta}: falta la columna keyword")
     col_prov = c.columna(campos, "proveedor", "volume_provider")
+    unicas = c.fusionar_duplicados(ruta, filas, col_kw, col_vol, col_prov)
     if col_prov and col_vol and len({c.clave(f.get(col_prov, "")) for f in filas if f.get(col_vol)} - {""}) > 1:
         raise c.ErrorKwr(f"{ruta}: mezcla fuentes de volumen; límpialo antes con kwr_limpiar.py --proveedor")
     volumen, nombres = {}, {}
-    for f in filas:
-        k = c.clave(f.get(col_kw, ""))
-        if not k:
-            continue
+    for k, f in unicas.items():
         nombres[k] = c.normalizar(f[col_kw])
+        if f.get("conflicto"):
+            c.aviso(f"AVISO_CONFLICTO: «{nombres[k]}»: {f['conflicto']}. Revisa el pilar de su grupo.")
         n = c.numero(f.get(col_vol, "")) if col_vol else None
         if n is not None:
             volumen[k] = n
@@ -58,11 +58,10 @@ def agrupar(serp, volumen=None, nombres=None, forzados=(), unir_desde=3, separar
     pares = []
     for a, b in itertools.combinations(sorted(k for k in urls if urls[k]), 2):
         comunes = urls[a] & urls[b]
-        if comunes:
-            n = len(comunes)
-            decision = "unir" if n >= unir_desde else "separar" if n <= separar_hasta else "revisar"
-            pares.append({"keyword_a": nombre[a], "keyword_b": nombre[b], "urls_comunes": n,
-                          "decision": decision, "urls": " ".join(sorted(comunes))})
+        n = len(comunes)
+        decision = "unir" if n >= unir_desde else "separar" if n <= separar_hasta else "revisar"
+        pares.append({"keyword_a": nombre[a], "keyword_b": nombre[b], "urls_comunes": n,
+                      "decision": decision, "urls": " ".join(sorted(comunes))})
     pares.sort(key=lambda p: (-p["urls_comunes"], p["keyword_a"], p["keyword_b"]))
 
     forzados = [c.clave(x) for x in forzados]
@@ -116,6 +115,11 @@ def main(argv=None) -> int:
     try:
         serp = c.leer_serp(a.serp, a.pais)
         volumen, nombres = leer_volumenes(a.volumenes) if a.volumenes else ({}, {})
+        incompletas = [v["keyword"] for v in serp.values()
+                       if v["filas"] and not set(range(1, a.top + 1)) <= {f["posicion"] for f in v["filas"]}]
+        if incompletas:
+            c.aviso(f"AVISO_SERP_INCOMPLETA: {len(incompletas)} keyword(s) sin las posiciones 1 a {a.top} "
+                    f"({', '.join(incompletas)}): un «separar» puede deberse a lo que falta.")
         pares, grupos = agrupar(serp, volumen, nombres, c.leer_lista(a.pilares) if a.pilares else [],
                                 a.unir_desde, a.separar_hasta, a.top)
         c.escribir_csv(a.grupos, CAMPOS_GRUPOS, grupos)

@@ -93,7 +93,7 @@ ok(g["alfa beta"]["decision"] == "unir" and g["alfa beta"]["pilar"] == "alfa", "
 ok(g["alfa beta gama"]["cluster"] != g["alfa"]["cluster"], "A~B y B~C sin A~C no se unen solas")
 ok(g["delta dos"]["decision"] == "pilar" and g["delta dos"]["revisar_con"] == "delta" and g["delta dos"]["urls_comunes_revisar"] == 2, "2 URL comunes: lo decide una persona")
 ok("misma SERP" in g["alfa beta"]["nota"], "se avisa la falsa long tail")
-ok({p["decision"] for p in pares} == {"unir", "revisar"}, "los pares traen su decisión")
+ok({p["decision"] for p in pares} == {"unir", "revisar", "separar"}, "los pares traen su decisión")
 _, grupos = ag.agrupar(s, forzados=["alfa beta"])
 ok({x["keyword"]: x for x in grupos}["alfa"]["pilar"] == "alfa beta", "el pilar que decide una persona manda")
 _, grupos = ag.agrupar(serp_de({"uno": []}), nombres={"dos": "dos"})
@@ -117,7 +117,8 @@ r = ve.juzgar(res(ed, [70] * 6 + [5] * 4), None, P)
 ok(r["veredicto"] == "quiza" and "sin hueco" in r["razon"], "quiza: el débil solo está fuera de la ventana")
 ok("navegacional" in ve.juzgar(res(ed, marcas=range(1, 8)), None, P)["razon"], "saltar: SERP de marca")
 ok("medios grandes" in ve.juzgar(res(["medio"] * 7 + ["editorial"] * 3), None, P)["razon"], "saltar: dominan medios o agregadores")
-ok("nada editorial" in ve.juzgar(res(["referencia"] * 10), None, P)["razon"], "saltar: no posiciona nada editorial")
+r = ve.juzgar(res(["referencia"] * 10), None, {**P, "saltar_sin_editorial": True})
+ok(r["veredicto"] == "saltar" and "nada editorial" in r["razon"], "saltar: no posiciona nada editorial (si se configura)")
 r = ve.juzgar(res(["producto"] * 7 + ["editorial"] * 3), None, P)
 ok(r["veredicto"] == "saltar" and "transaccional" in r["razon"], "saltar: SERP transaccional")
 ok("comunidades" in ve.juzgar(res(["comunidad"] * 7 + ["editorial"] * 3), None, P)["razon"], "saltar: dominan comunidades")
@@ -141,7 +142,101 @@ ok(r["veredicto"] == "quiza" and "incompleta" in r["razon"], "con 2 resultados c
 ok(ve.juzgar(res(ed, [10] * 10, marcas=(1,)), None, P)["razon"].startswith("resultado débil en la posición 2"), "una página de marca no cuenta como hueco")
 ok(error(lambda: ve.leer_parametros(None, {"tipo_sitio": "contenido", "autoridad_max_debil": "30"})), "umbral de autoridad sin métrica se rechaza")
 ok(error(lambda: ve.leer_parametros(None, {})), "tipo_sitio es obligatorio")
+# Alta 1: nada se descarta sin un parámetro configurado
+sin_config = ve.leer_parametros(None, {"tipo_sitio": "contenido"})
+for n in (5, 10):
+    r = ve.juzgar(res(["producto"] * n), 1, sin_config)
+    ok(r["veredicto"] == "quiza", f"parámetros vacíos no descartan ({n} resultados)")
+r = ve.juzgar(res(["producto"] * 10), None, sin_config)
+ok("señal sin filtrar: no posiciona nada editorial" in r["razon"], "la ausencia editorial sin configurar es solo una señal")
+ok(ve.leer_parametros(None, {"tipo_sitio": "contenido", "saltar_sin_editorial": "no"})["saltar_sin_editorial"] is False
+   and error(lambda: ve.leer_parametros(None, {"tipo_sitio": "contenido", "saltar_sin_editorial": "quizá"})), "saltar_sin_editorial es si o no")
+
+# Alta 2: sin las posiciones 1-10 y 1-N no se afirma dominancia, ausencia ni hueco
+todo = {**P, "saltar_sin_editorial": True}
+cola = [{**x, "posicion": x["posicion"] + 5} for x in res(["producto"] * 5, [90] * 5)]
+r = ve.juzgar(cola, None, todo)
+ok(r["veredicto"] == "quiza" and "faltan las posiciones 1, 2, 3, 4, 5" in r["razon"] and r["formato"] == ""
+   and "transaccional" not in r["razon"] and "nada editorial" not in r["razon"], "solo las posiciones 6-10: quiza y dice qué falta")
+r = ve.juzgar(res(["editorial"] * 5, [10] * 5), None, todo)
+ok(r["veredicto"] == "quiza" and "débil en la posición 1" in r["razon"] and "datos parciales" in r["razon"], "con datos parciales no pasa de quiza aunque vea un débil")
+ok(ve.juzgar(res(["editorial"] * 5, [10] * 5), None, {k: v for k, v in P.items() if k != "proporcion_domina"})["veredicto"] == "ir", "sin reglas sobre el top 10 basta la ventana 1-N completa")
+r = ve.juzgar(res(["editorial"] * 10, [10] * 10)[1:], None, {k: v for k, v in P.items() if k != "proporcion_domina"})
+ok(r["veredicto"] == "quiza" and "capturar las posiciones 1" in r["razon"], "un hueco en la ventana 1-N no permite «ir»")
+r = ve.juzgar(res(["producto"] * 9 + [""]), None, todo)
+ok(r["veredicto"] == "quiza" and "clasificar las posiciones 10" in r["razon"], "sin clasificar no se descarta")
+ok(ve.juzgar(res(ed, [10] * 10), None, {**P, "volumen_min": 50})["veredicto"] == "quiza", "con mínimo de volumen y sin volumen no pasa de quiza")
+ok(error(lambda: ve.juzgar(res(ed) + res(ed)[:1], None, P)), "juzgar rechaza posiciones repetidas")
+ok(error(lambda: ve.leer_parametros(None, {"tipo_sitio": "tienda", "top_n_debil": "20"})), "la ventana no pasa del top 10")
+r = ve.juzgar(res(ed, [10] * 10), 5, {**P, "volumen_min": 50}, "5", "5 frente a 90")
+ok(r["veredicto"] == "quiza" and "conflicto" in r["razon"], "un volumen en conflicto no filtra ni permite «ir»")
+
 ok(error(lambda: ve.evaluar({}, {**P, "volumen_min": 5}, {"a": {"keyword": "a", "volumen": "9", "proveedor": "x"}, "b": {"keyword": "b", "volumen": "9", "proveedor": "y"}})), "volumen_min con dos fuentes se rechaza")
+
+print("--- entradas mal formadas o contradictorias")
+with tempfile.TemporaryDirectory() as tmp:
+    a = lambda texto, n="x.csv": escribir(os.path.join(tmp, n), texto)
+
+    def mensaje(fn):
+        try:
+            fn()
+        except c.ErrorKwr as exc:
+            return str(exc)
+        return ""
+
+    # Alta 3: duplicados contradictorios, también en --grupos y --volumenes
+    for leer in (ve.leer_tabla, ag.leer_volumenes):
+        nombre = leer.__name__
+        ok("línea 3" in mensaje(lambda: leer(a("keyword,volumen,proveedor\ncafe,100,A\nCAFE,900,B\n"))), f"{nombre}: otro volumen y proveedor se rechaza con la línea")
+        ok("línea 3" in mensaje(lambda: leer(a("keyword,volumen\ncafe,100\ncafé,900\n"))), f"{nombre}: otro volumen se rechaza")
+        ok("línea 3" in mensaje(lambda: leer(a("keyword,volumen,proveedor\ncafe,100,A\ncafe,100,B\n"))), f"{nombre}: otro proveedor se rechaza")
+    ok("línea 3" in mensaje(lambda: ve.leer_tabla(a("keyword,cluster,pilar\ncafe,1,cafe\nCafé,2,otro\n"))), "--grupos con dos mapeos distintos se rechaza")
+    t = ve.leer_tabla(a("keyword,volumen,proveedor,intencion\ncafe,,B,\nCafe,100,,informativa\n"))["cafe"]
+    ok((t["volumen"], t["proveedor"], t["intencion"]) == ("100", "", "informativa"), "completa huecos sin atribuir el volumen a otro proveedor")
+    cd = ["keyword", "volumen", "proveedor"]
+    par = [{"keyword": "Cafe", "volumen": "100", "proveedor": "A"}, {"keyword": "café", "volumen": "900", "proveedor": "B"}]
+    ok("proveedores distintos" in mensaje(lambda: lim.limpiar(cd, par)), "limpiar no elige entre dos proveedores")
+    ok(lim.limpiar(cd, par, proveedor="A")[1][0]["volumen"] == "100", "limpiar con --proveedor resuelve el caso")
+    _, limpias, fuera = lim.limpiar(cd, [par[0], {**par[1], "proveedor": "A"}])
+    ok("900 de A" in limpias[0]["conflicto"] and "distinto" in fuera[0]["motivo"], "limpiar marca las cifras distintas para que decida una persona")
+
+    # Media: la posición es un entero positivo y única
+    for malo in ("1.9", "0", "-1", "1,0", "uno", ""):
+        ok("línea 2" in mensaje(lambda: c.leer_serp(a(f'keyword,posicion,url\na,"{malo}",https://x.test/a\n'))), f"posición {malo!r} se rechaza con la línea")
+    ok("línea 3" in mensaje(lambda: c.leer_serp(a("keyword,posicion,url\na,1,https://x.test/a\nA,1,https://x.test/b\n"))), "posición repetida se rechaza con la línea")
+    s_ = c.leer_serp(a("keyword,posicion,url\na,2,https://x.test/a\na,1,https://www.x.test/a/\n"))["a"]["filas"]
+    ok([x["posicion"] for x in s_] == [1, 2], "una URL en dos posiciones conserva las dos (no deja un hueco falso)")
+
+    # Media: CSV mal formado
+    for texto, linea, caso in (("keyword,volumen\nuno,10,perdido\n", 2, "columna de más"),
+                               ("keyword,volumen\ndos,1\nuno\n", 3, "columna de menos"),
+                               ('keyword,volumen\n"uno,10\ndos,20\n', 2, "comillas sin cerrar"),
+                               ('keyword,volumen\n"uno"x,10\n', 2, "comillas mal puestas"),
+                               ("keyword,volumen,Volumen\nuno,10,20\n", 1, "cabecera repetida")):
+        ok(f"línea {linea}" in mensaje(lambda: c.leer_csv(a(texto))), f"{caso}: falla con la línea {linea}")
+    ok(c.leer_csv(a('keyword,nota\n"a, b","dos\nlíneas"\npantalla 5",x,\n'))[1][1] == {"keyword": 'pantalla 5"', "nota": "x"}, "comillas válidas, pulgadas y coma final siguen leyéndose")
+
+    # Una salida revisada que ya no se puede leer no se pisa
+    ruta = a("keyword,revisado_por\nx,alguien,de más\n", "v.csv")
+    ok(error(lambda: ve.tiene_revision(ruta)), "una salida ilegible no se sobrescribe sin --forzar")
+
+    # Media: las parejas sin URL comunes también salen
+    pares_, _ = ag.agrupar(c.leer_serp(a("keyword,posicion,url\na,1,https://x.test/a\nb,1,https://z.test/a\n")))
+    ok(len(pares_) == 1 and pares_[0]["urls_comunes"] == 0 and pares_[0]["decision"] == "separar", "0 URL comunes aparece como separar")
+
+    # Baja: fórmulas tras salto de línea o espacios
+    for x in ("\n=1+1", "\r\n+1", "  =1+1", " \t@x", "\u00a0=1+1", "\ufeff=1", " -cmd", "\ntexto"):
+        ok(c.celda_segura(x) == "'" + x, f"queda como texto: {x!r}")
+    ok(c.celda_segura("  -5") == "  -5" and c.celda_segura(" hola =") == " hola =", "los números y el texto normal no cambian")
+    c.escribir_csv(os.path.join(tmp, "h.csv"), ["keyword", "=x"], [])
+    ok(c.leer_csv(os.path.join(tmp, "h.csv"))[0] == ["keyword", "'=x"], "las cabeceras ajenas también se protegen")
+
+print("--- conexión documentada")
+with open(os.path.join(AQUI, "..", "references", "keyword-research-free-tools.md"), encoding="utf-8") as doc:
+    texto = doc.read()
+ok(all(x in texto for x in ("codex mcp add gsc -- npx -y mcp-server-gsc", "-- uvx mcp-search-console",
+                            "codex mcp add serpapi --url https://mcp.serpapi.com/mcp --bearer-token-env-var SERPAPI_API_KEY",
+                            "codex mcp list")), "GSC y SerpApi tienen pasos para Codex")
 
 print("--- fuentes gratis (sin red)")
 rss = ('<?xml version="1.0"?><rss xmlns:ht="https://trends.google.com/trending/rss" version="2.0"><channel><item>'

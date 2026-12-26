@@ -159,7 +159,7 @@ Antes de investigar keywords, comprobar capacidades reales de la sesión.
 - Si la ejecución ocurre en ChatGPT.com, Claude.ai u otro entorno alojado sin acceso al equipo, leer [keyword-research-ia-web-hosted.md](references/keyword-research-ia-web-hosted.md).
 - Si las capacidades son mixtas, usar la ruta local solo para recursos comprobados y aplicar la ruta web como fallback para lo demás.
 - No afirmar acceso a una herramienta, cuenta, archivo, API, CMS, Sheet, bóveda o rastreador hasta comprobarlo.
-- Para minar competidores, limpiar la lista, leer la SERP, dar veredicto por keyword y decidir una o dos páginas, leer [keyword-research-serp-and-competitors.md](references/keyword-research-serp-and-competitors.md) (scripts `scripts/kwr_*.py`, pruebas en `scripts/test_kwr.py`).
+- Para minar competidores, limpiar la lista, leer la SERP, dar veredicto por keyword y decidir una o dos páginas, leer [keyword-research-serp-and-competitors.md](references/keyword-research-serp-and-competitors.md) (scripts `scripts/kwr_*.py`, pruebas en `scripts/test_kwr.py`). Ningún descarte sale de un parámetro sin configurar y, con datos parciales (SERP sin las posiciones necesarias, resultados sin clasificar o volumen en conflicto), el veredicto no pasa de `quiza`.
 - Sin presupuesto de herramientas, leer [keyword-research-free-tools.md](references/keyword-research-free-tools.md): qué se puede conectar, límites con fecha y qué no se automatiza.
 - Para la frecuencia con la que repetir cada tipo de keyword research y qué eventos deben adelantar una revisión, leer [keyword-research-cadence-and-triggers.md](references/keyword-research-cadence-and-triggers.md).
 

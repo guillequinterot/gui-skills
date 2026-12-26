@@ -43,14 +43,15 @@ Contrastado el 2026-12-26 a partir de siete videos. Se citan como `V3 12:10` (vi
 
 ## Parámetros del proyecto
 
-Se guardan en la configuración del proyecto (JSON para `scripts/kwr_veredicto.py`). **Un parámetro vacío no filtra.** La columna «partida» es solo un punto para discutir con el responsable; las cifras de los videos se contradicen entre sí.
+Se guardan en la configuración del proyecto (JSON para `scripts/kwr_veredicto.py`). **Un parámetro vacío no filtra ni descarta.** La columna «partida» es solo un punto para discutir con el responsable; las cifras de los videos se contradicen entre sí.
 
 | Parámetro | Para qué | Partida y origen |
 |---|---|---|
 | `tipo_sitio` | contenido, tienda o servicios | obligatorio |
 | `autoridad_max_debil` + `metrica` | decidir si hay un hueco ganable | la del propio sitio; topes vistos: DR 30 (V2 10:55), DR 15 (V1 31:44), DA 40 (V4 03:42) |
-| `top_n_debil` | cuántas posiciones mirar buscando el débil | 5 |
+| `top_n_debil` | cuántas posiciones mirar buscando el débil (1 a 10) | 5 |
 | `proporcion_domina` | parte del top 10 con la que un tipo «domina» | **[Propuesta]** 0,6 |
+| `saltar_sin_editorial` | si/no: saltar cuando no posiciona nada editorial (sitio de contenido) | vacío; el criterio es de V3 12:10 |
 | `urls_comunes_unir` | desde cuántas URL comunes es una sola página | 3 (la skill usa 3 o 4) |
 | `urls_comunes_separar` | hasta cuántas son dos páginas | **[Propuesta]** 1 |
 | `volumen_min` | descartar demanda muy baja (opcional) | vacío; los videos usan 100 y 500 |
@@ -94,9 +95,10 @@ DR y DA son métricas de proveedores distintos: no se comparan ni se convierten.
 2. Juzgar **la relevancia keyword por keyword** para quitar homónimos y fuera de tema, **guardando lo descartado y el motivo** (V3 14:46–16:24). Un filtro de IA que borra en silencio no vale.
 3. Quitar marcas de competidores (V2 04:52).
 4. **Una sola fuente de volumen por estudio** (V1 16:23–16:54). Las otras se anotan aparte; no se mezclan al ordenar.
-5. **No sumar variantes.** La ayuda de Google Ads define el promedio de búsquedas de Keyword Planner como el de la keyword **y sus variantes cercanas** ([ayuda 3022575](https://support.google.com/google-ads/answer/3022575), comprobado el 2026-12-26): sumarlas puede contar doble.
+5. **Duplicados que se contradicen.** Si la misma keyword llega con volumen de proveedores distintos, `kwr_limpiar.py` se detiene; con el mismo proveedor y cifras distintas, la marca en la columna `conflicto` para que alguien decida. Los demás scripts rechazan con su número de línea una entrada que repite la keyword con datos distintos.
+6. **No sumar variantes.** La ayuda de Google Ads define el promedio de búsquedas de Keyword Planner como el de la keyword **y sus variantes cercanas** ([ayuda 3022575](https://support.google.com/google-ads/answer/3022575), comprobado el 2026-12-26): sumarlas puede contar doble.
 
-`scripts/kwr_limpiar.py` aplica 1, 3, 4 y 5, y guarda el juicio del punto 2 (`--descartes`).
+`scripts/kwr_limpiar.py` aplica 1, 3, 4, 5 y 6, y guarda el juicio del punto 2 (`--descartes`).
 
 ## 6. Leer la SERP
 
@@ -115,11 +117,15 @@ Cuatro estados, siempre con la razón escrita (V3 10:58, 15:50):
 | Veredicto | Cuándo |
 |---|---|
 | `ir` | hay al menos un resultado débil en las primeras posiciones y ninguna razón para saltar |
-| `quiza` | no hay razón para saltar, pero tampoco hueco claro o faltan datos |
+| `quiza` | no hay razón para saltar, pero tampoco hueco claro, o faltan datos (la razón dice cuáles) |
 | `saltar` | se cumple una razón de la lista |
 | `sin_serp` | no se capturaron resultados: no se juzga |
 
 Razones para saltar en un **sitio de contenido** (V3 12:10): SERP de marca o navegacional; dominan grandes medios o agregadores; no posiciona nada editorial; SERP transaccional; dominan Reddit o Quora. **[Propuesta]** En tienda o servicios, «transaccional» y «sin editorial» no descartan.
+
+Cada razón se aplica solo si su parámetro está configurado: `proporcion_domina` (dominancias), `saltar_sin_editorial` (ausencia editorial) y `volumen_min`. Sin él, el script la deja como «señal sin filtrar».
+
+**[Propuesta] Con datos parciales el veredicto no pasa de `quiza`** y la razón dice qué falta. Para afirmar que un tipo domina o que no hay nada editorial hacen falta las posiciones 1 a 10 clasificadas; para `ir`, las posiciones 1 a `top_n_debil` (y las diez, si hay reglas sobre el top 10); con `volumen_min`, un volumen sin conflicto. El descarte por volumen bajo el mínimo no depende de la SERP. Si Google muestra menos de diez resultados, decide una persona.
 
 - La ganancia rápida se decide mirando la SERP (quién está y qué tan bueno es), no solo la dificultad que da una herramienta (V3 12:30).
 - **[Propuesta]** Sin umbral de autoridad configurado, o sin el dato, el resultado es `quiza`, nunca `ir`. Una página de marca no cuenta como resultado débil.
@@ -135,7 +141,7 @@ Plantilla: `assets/templates/keyword-veredicto.csv` (columna `revisado_por`). Sc
 4. Pilar: la de más volumen **entre las más genéricas**; la IA puede nombrar el grupo, pero no elegir por largo ni por volumen solo (V3 12:06–12:30).
 5. **[Propuesta]** Comparar cada keyword contra el pilar y no en cadena: si A se parece a B y B a C, pero A y C no, no van juntas. El script toma como más genérico el término con menos palabras con significado y, a igualdad, el de más volumen; `--pilares` impone los que decida una persona.
 
-Script: `scripts/kwr_serp_agrupar.py`.
+Script: `scripts/kwr_serp_agrupar.py`. El archivo `--pares` trae todas las parejas, también las de 0 URL comunes. Con una SERP incompleta avisa: un «separar» puede deberse a lo que no se capturó.
 
 ## 9. Priorizar
 
@@ -175,4 +181,4 @@ python scripts/kwr_serp_agrupar.py keyword-serp.csv --volumenes limpio.csv --gru
 python scripts/kwr_veredicto.py keyword-serp.csv --config proyecto.json --keywords limpio.csv --grupos grupos.csv --salida keyword-veredicto.csv
 ```
 
-Los CSV de entrada van en UTF-8 con la cabecera en la primera línea; una exportación con líneas previas u otra codificación hay que volver a guardarla. Antes de usar los veredictos en un proyecto, compararlos con los de una persona sobre una muestra pequeña: **no se han probado todavía con un proyecto real**.
+Los CSV de entrada van en UTF-8 con la cabecera en la primera línea; una exportación con líneas previas u otra codificación hay que volver a guardarla. Se detienen con el número de línea las filas con columnas de más o de menos, las comillas mal cerradas, las cabeceras repetidas y, en la SERP, una posición repetida o que no sea un entero desde 1. Antes de usar los veredictos en un proyecto, compararlos con los de una persona sobre una muestra pequeña: **no se han probado todavía con un proyecto real**.

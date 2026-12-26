@@ -12,7 +12,11 @@ Parámetros del proyecto (JSON o línea de comandos; la línea de comandos manda
   metrica               nombre de la métrica de esa autoridad (DR, DA…); obligatoria si hay umbral
   top_n_debil           cuántas posiciones mirar buscando el débil (ventana, 5 por defecto)
   proporcion_domina     0 a 1: parte del top 10 a partir de la cual un tipo «domina» y se salta
+  saltar_sin_editorial  si | no: en un sitio de contenido, saltar cuando no posiciona nada editorial
   volumen_min           volumen mínimo, con una sola fuente de volumen
+
+Con datos parciales (posiciones sin capturar o sin clasificar, o sin volumen cuando hay mínimo) el veredicto no pasa de
+quiza y dice qué falta. Las afirmaciones sobre el top 10 exigen las posiciones 1 a 10; el hueco, de la 1 a top_n_debil.
 """
 from __future__ import annotations
 
@@ -31,7 +35,8 @@ TIPOS_RESULTADO = ("editorial", "categoria", "producto", "fabricante", "video", 
                    "medio", "agregador", "herramienta", "otro")
 CAMPOS = ["keyword", "volumen", "proveedor", "intencion", "formato", "veredicto", "razon", "cluster", "pilar",
           "url_destino", "revisado_por", "tipos_serp", "autoridad_mas_debil", "metrica"]
-PARAMETROS = ("tipo_sitio", "autoridad_max_debil", "metrica", "top_n_debil", "proporcion_domina", "volumen_min")
+PARAMETROS = ("tipo_sitio", "autoridad_max_debil", "metrica", "top_n_debil", "proporcion_domina",
+              "saltar_sin_editorial", "volumen_min")
 
 
 def leer_parametros(ruta: str | None, por_linea: dict) -> dict:
@@ -55,7 +60,15 @@ def leer_parametros(ruta: str | None, por_linea: dict) -> dict:
             if n is None:
                 raise c.ErrorKwr(f"{k} debe ser un número, no {p[k]!r}")
             p[k] = n
-    p["top_n_debil"] = int(p.get("top_n_debil") or 5)
+    top = p.get("top_n_debil")
+    if top is not None and (top != int(top) or not 1 <= top <= 10):
+        raise c.ErrorKwr("top_n_debil es un entero de 1 a 10")
+    p["top_n_debil"] = int(top or 5)
+    if p.get("saltar_sin_editorial") is not None:
+        texto = c.clave(str(p["saltar_sin_editorial"]))
+        if texto not in ("si", "s", "1", "true", "yes", "x", "no", "n", "0", "false"):
+            raise c.ErrorKwr("saltar_sin_editorial es si o no")
+        p["saltar_sin_editorial"] = c.es_si(texto)
     if p.get("autoridad_max_debil") is not None and not p.get("metrica"):
         raise c.ErrorKwr("con autoridad_max_debil hay que decir la metrica (DR, DA…): no son comparables entre sí")
     if p.get("proporcion_domina") is not None and not 0 < p["proporcion_domina"] <= 1:
@@ -63,54 +76,87 @@ def leer_parametros(ruta: str | None, por_linea: dict) -> dict:
     return p
 
 
-def juzgar(filas: list[dict], volumen: float | None, p: dict, volumen_texto: str = "") -> dict:
+def faltantes(posiciones: set, hasta: int) -> list[int]:
+    return [i for i in range(1, hasta + 1) if i not in posiciones]
+
+
+def enumerar(numeros: list[int]) -> str:
+    return ", ".join(map(str, numeros))
+
+
+def juzgar(filas: list[dict], volumen: float | None, p: dict, volumen_texto: str = "", conflicto: str = "") -> dict:
     """filas: resultados capturados de una keyword (kwr_comun.leer_serp)."""
+    posiciones = [f["posicion"] for f in filas]
+    if any(type(x) is not int or x < 1 for x in posiciones) or len(set(posiciones)) != len(posiciones):
+        raise c.ErrorKwr(f"posiciones de la SERP repetidas o que no son enteros desde 1: {posiciones}")
+    if conflicto:
+        volumen = None
     bajo_minimo = p.get("volumen_min") is not None and volumen is not None and volumen < p["volumen_min"]
     texto_volumen = f"volumen {c.fmt(volumen)} por debajo del mínimo del proyecto ({c.fmt(p.get('volumen_min'))})"
-    top10 = [f for f in filas if f["posicion"] <= 10]
+    top10 = sorted((f for f in filas if f["posicion"] <= 10), key=lambda f: f["posicion"])
     res = {"formato": "", "tipos_serp": "", "autoridad_mas_debil": "", "metrica": p.get("metrica") or ""}
     if not top10:
         razon = "sin datos de SERP: no se juzga" + (f"; además, {texto_volumen}" if bajo_minimo else "")
         return {**res, "veredicto": "sin_serp", "razon": razon}
 
+    ventana = p["top_n_debil"]
+    capturadas = {f["posicion"] for f in top10}
+    faltan_top, faltan_ventana = faltantes(capturadas, 10), faltantes(capturadas, ventana)
     tipos = [c.clave(f.get("tipo_resultado", "")) for f in top10]
+    sin_clasificar = [f["posicion"] for f, t in zip(top10, tipos) if not t]
+    top_completo = not faltan_top
     conteo = collections.Counter(t for t in tipos if t)
     res["tipos_serp"] = " ".join(f"{t}:{n}" for t, n in sorted(conteo.items(), key=lambda x: (-x[1], x[0])))
-    if conteo:
+    if conteo and top_completo and not sin_clasificar:
         maximo = max(conteo.values())
         res["formato"] = "/".join(sorted(t for t, n in conteo.items() if n == maximo))
+
     notas = []
-    if p.get("volumen_min") is not None and volumen is None and volumen_texto:
+    if p.get("volumen_min") is not None and conflicto:
+        notas.append(f"volumen en conflicto ({conflicto}): no se filtró")
+    elif p.get("volumen_min") is not None and volumen is None and volumen_texto:
         notas.append(f"volumen «{volumen_texto}» no es un número: no se filtró")
     raros = sorted(set(conteo) - set(TIPOS_RESULTADO))
     if raros:
         notas.append("tipos fuera de la lista: " + ", ".join(raros))
-    ventana = p["top_n_debil"]
-    completa = len(top10) >= ventana
-    clasificada = all(tipos)
-    if not completa:
-        notas.append(f"SERP incompleta ({len(top10)} resultado(s))")
-    if not clasificada:
+    if faltan_top:
+        notas.append(f"SERP incompleta: faltan las posiciones {enumerar(faltan_top)} del top 10")
+    if sin_clasificar:
         notas.append("hay resultados sin clasificar")
 
-    # --- razones para saltar
-    saltar = []
-    if bajo_minimo:
-        saltar.append(f"{texto_volumen}")
+    # --- datos que una regla configurada necesita y no están: el veredicto no pasa de quiza
+    regla_editorial = p["tipo_sitio"] == "contenido" and bool(p.get("saltar_sin_editorial"))
+    reglas_top = p.get("proporcion_domina") is not None or regla_editorial
+    falta = []
+    if reglas_top and faltan_top:
+        falta.append(f"capturar las posiciones {enumerar(faltan_top)}")
+    elif p.get("autoridad_max_debil") is not None and faltan_ventana:
+        falta.append(f"capturar las posiciones {enumerar(faltan_ventana)}")
+    if reglas_top and sin_clasificar:
+        falta.append(f"clasificar las posiciones {enumerar(sin_clasificar)}")
+    if p.get("volumen_min") is not None and volumen is None:
+        falta.append("un volumen comparable para aplicar el mínimo")
+
+    # --- razones para saltar: solo de parámetros configurados y con la evidencia completa
+    saltar = [texto_volumen] if bajo_minimo else []
+    evidencia = top_completo and not sin_clasificar
     grupos = [("SERP de marca o navegacional", [f for f in top10 if c.es_si(f.get("es_marca"))]),
               ("dominan medios grandes o agregadores", [t for t in tipos if t in ("medio", "agregador")]),
               ("dominan comunidades (Reddit, Quora y similares)", [t for t in tipos if t == "comunidad"])]
     if p["tipo_sitio"] == "contenido":
         grupos.append(("SERP transaccional", [t for t in tipos if t in ("producto", "categoria", "fabricante")]))
-        if completa and clasificada and not conteo.get("editorial"):
-            saltar.append("no posiciona nada editorial")
     for texto, miembros in grupos:
-        parte = len(miembros) / len(top10)
+        parte = len(miembros) / 10
         if p.get("proporcion_domina") is not None:
-            if completa and parte >= p["proporcion_domina"]:
-                saltar.append(f"{texto} ({len(miembros)} de {len(top10)})")
-        elif parte > 0.5:
-            notas.append(f"señal sin filtrar: {texto} ({len(miembros)} de {len(top10)})")
+            if evidencia and parte >= p["proporcion_domina"]:
+                saltar.append(f"{texto} ({len(miembros)} de 10)")
+        elif top_completo and parte > 0.5:
+            notas.append(f"señal sin filtrar: {texto} ({len(miembros)} de 10)")
+    if p["tipo_sitio"] == "contenido" and evidencia and not conteo.get("editorial"):
+        if regla_editorial:
+            saltar.append("no posiciona nada editorial")
+        else:
+            notas.append("señal sin filtrar: no posiciona nada editorial")
 
     # --- hueco ganable
     cabeza = [f for f in top10 if f["posicion"] <= ventana]
@@ -132,22 +178,26 @@ def juzgar(filas: list[dict], volumen: float | None, p: dict, volumen_texto: str
     if medidos and p.get("metrica"):
         res["autoridad_mas_debil"] = c.fmt(min(medidos))
 
+    hueco = ""
+    if debiles:
+        pos, aut = debiles[0]
+        hueco = (f"resultado débil en la posición {pos} ({p['metrica']} {c.fmt(aut)} <= "
+                 f"{c.fmt(p['autoridad_max_debil'])})")
     if saltar:
         veredicto, razones = "saltar", saltar
     elif p.get("autoridad_max_debil") is None:
         veredicto, razones = "quiza", ["sin umbral de autoridad configurado: decide una persona"]
-    elif debiles:
-        pos, aut = debiles[0]
-        veredicto = "ir"
-        razones = [f"resultado débil en la posición {pos} ({p['metrica']} {c.fmt(aut)} <= "
-                   f"{c.fmt(p['autoridad_max_debil'])})"]
+    elif hueco:
+        veredicto, razones = ("quiza" if falta else "ir"), [hueco]
     elif sin_dato:
         veredicto = "quiza"
-        razones = [f"falta autoridad comparable en la(s) posición(es) {', '.join(map(str, sin_dato))}"]
-    elif not completa:
+        razones = [f"falta autoridad comparable en la(s) posición(es) {enumerar(sin_dato)}"]
+    elif faltan_ventana:
         veredicto, razones = "quiza", ["no hay capturas suficientes para afirmar que no existe hueco"]
     else:
         veredicto, razones = "quiza", [f"sin hueco ganable: ningún resultado débil en el top {ventana}"]
+    if veredicto == "quiza" and falta:
+        razones.append("datos parciales, falta " + "; ".join(falta))
     return {**res, "veredicto": veredicto, "razon": "; ".join(razones + notas)}
 
 
@@ -161,7 +211,8 @@ def evaluar(serp: dict, p: dict, keywords: dict | None = None, grupos: dict | No
     for k in list(keywords) + [k for k in serp if k not in keywords]:
         info = keywords.get(k, {})
         capturada = serp.get(k)
-        fila = juzgar(capturada["filas"] if capturada else [], c.numero(info.get("volumen")), p, info.get("volumen", ""))
+        fila = juzgar(capturada["filas"] if capturada else [], c.numero(info.get("volumen")), p,
+                      info.get("volumen", ""), info.get("conflicto", ""))
         fila.update(keyword=info.get("keyword") or capturada["keyword"], volumen=info.get("volumen", ""),
                     proveedor=info.get("proveedor", ""), intencion=info.get("intencion", ""),
                     url_destino=info.get("url_destino", ""), revisado_por="",
@@ -177,23 +228,23 @@ def leer_tabla(ruta: str) -> dict[str, dict]:
         raise c.ErrorKwr(f"{ruta}: falta la columna keyword")
     col_vol = c.columna(campos, "volumen", "search_volume", "volume")
     col_prov = c.columna(campos, "proveedor", "volume_provider")
-    tabla = {}
-    for f in filas:
-        k = c.clave(f.get(col_kw, ""))
-        if k:
-            tabla[k] = {**f, "keyword": c.normalizar(f[col_kw]),
-                        "volumen": f.get(col_vol, "") if col_vol else "",
-                        "proveedor": f.get(col_prov, "") if col_prov else ""}
-    return tabla
+    otras = tuple(x for x in ("intencion", "url_destino", "cluster", "pilar") if x in campos)
+    unicas = c.fusionar_duplicados(ruta, filas, col_kw, col_vol, col_prov, otras)
+    return {k: {**f, "keyword": c.normalizar(f[col_kw]),
+                "volumen": f.get(col_vol, "") if col_vol else "",
+                "proveedor": f.get(col_prov, "") if col_prov else ""}
+            for k, f in unicas.items()}
 
 
 def tiene_revision(ruta: str) -> bool:
-    if ruta == "-" or not os.path.isfile(ruta):
+    """Si la salida existe y no se puede leer, no se sabe si alguien la revisó: tampoco se pisa."""
+    if ruta == "-" or not os.path.isfile(ruta) or os.path.getsize(ruta) == 0:
         return False
     try:
         _, filas = c.leer_csv(ruta)
-    except c.ErrorKwr:
-        return False
+    except c.ErrorKwr as exc:
+        raise c.ErrorKwr(f"no puedo comprobar si la salida ya tiene revisión ({exc}); "
+                         "elige otra salida o usa --forzar") from exc
     return any(f.get("revisado_por") for f in filas)
 
 
@@ -207,6 +258,7 @@ def main(argv=None) -> int:
     ap.add_argument("--metrica")
     ap.add_argument("--top-debil", dest="top_n_debil")
     ap.add_argument("--proporcion-domina")
+    ap.add_argument("--saltar-sin-editorial", choices=("si", "no"))
     ap.add_argument("--volumen-min")
     ap.add_argument("--keywords", help="CSV de candidatas (keyword, volumen, proveedor, intencion, url_destino)")
     ap.add_argument("--grupos", help="salida de kwr_serp_agrupar.py")
@@ -216,7 +268,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         p = leer_parametros(a.config, {k: getattr(a, k) for k in PARAMETROS})
-        if tiene_revision(a.salida) and not a.forzar:
+        if not a.forzar and tiene_revision(a.salida):
             raise c.ErrorKwr(f"{a.salida} tiene filas en revisado_por; elige otra salida o usa --forzar")
         filas = evaluar(c.leer_serp(a.serp, a.pais), p,
                         leer_tabla(a.keywords) if a.keywords else None,

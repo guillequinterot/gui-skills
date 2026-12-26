@@ -18,4 +18,5 @@ python scripts/kwr_veredicto.py $E/keyword-serp.csv --config $E/proyecto.json \
 ```
 
 Resultado esperado: «huerta en casa» es pilar y se une con dos variantes; la hidropónica queda para decidir a mano;
-las de compra y de marca se saltan; la compostera queda `sin_serp`.
+las de compra y de marca se saltan; la compostera queda `sin_serp`. La limpieza marca «huerta en casa» en la columna
+`conflicto` (llega repetida con 480 y 470) para que una persona elija la cifra.

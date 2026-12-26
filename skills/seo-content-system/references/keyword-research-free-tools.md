@@ -69,7 +69,11 @@ Comandos para que **el dueño** los ejecute o apruebe. Los de instalación salen
 claude mcp add --transport http keywordtool-guest https://mcp.keywordtool.io/guest
 ```
 
-Codex: en sus ajustes de MCP, servidor «Streamable HTTP» con la misma URL. Pedir con `country="Colombia"` y `language="Spanish"`. La parte `google-trends` de este servidor es solo en inglés según la revisión del 2026-12-26 (**NO VERIFICADO** por nosotros).
+```bash
+codex mcp add keywordtool-guest --url https://mcp.keywordtool.io/guest
+```
+
+Pedir con `country="Colombia"` y `language="Spanish"`. La parte `google-trends` de este servidor es solo en inglés según la revisión del 2026-12-26 (**NO VERIFICADO** por nosotros).
 
 **Search Console** (crear proyecto, habilitar la API y credenciales OAuth «Desktop app» o cuenta de servicio con permiso restringido en la propiedad). Dos conectores de terceros, ambos de solo lectura por defecto; revisar el código antes de darles acceso:
 
@@ -82,7 +86,23 @@ claude mcp add --transport stdio gsc -- npx -y mcp-server-gsc
 claude mcp add --env GSC_OAUTH_CLIENT_SECRETS_FILE=<ruta-fuera-del-repo>/client_secrets.json --transport stdio gsc -- uvx mcp-search-console
 ```
 
-No activar `GSC_ALLOW_WRITE` para investigar.
+En **Codex**, los mismos dos conectores (elegir uno). La configuración queda en `~/.codex/config.toml`:
+
+```bash
+# ahonn/mcp-server-gsc: con el «auth login» de arriba ya hecho
+codex mcp add gsc -- npx -y mcp-server-gsc
+# AminForou/mcp-gsc: abre el navegador para entrar en Google la primera vez
+codex mcp add gsc --env GSC_OAUTH_CLIENT_SECRETS_FILE=<ruta-fuera-del-repo>/client_secrets.json -- uvx mcp-search-console
+```
+
+Con **cuenta de servicio** en lugar de OAuth (agregar su correo como usuario restringido de la propiedad; el archivo de clave queda fuera del repo), las variables van en `--env` (Codex) o `claude mcp add --env`:
+
+| Conector | Variables |
+|---|---|
+| `mcp-server-gsc` | `GOOGLE_APPLICATION_CREDENTIALS=<ruta>/cuenta-de-servicio.json` |
+| `mcp-search-console` | `GSC_CREDENTIALS_PATH=<ruta>/cuenta-de-servicio.json` y `GSC_SKIP_OAUTH=true` |
+
+Comprobar: `codex mcp list` (o `claude mcp list`), `/mcp` dentro de la sesión y pedir la lista de propiedades. Con `mcp-server-gsc`, `npx mcp-server-gsc auth status` dice si hay sesión. Si en Windows Codex no encuentra `uvx`, usar su ruta completa (`Get-Command uvx`). No activar `GSC_ALLOW_WRITE` para investigar. Pasos de cada fabricante, leídos el 2026-12-26: [mcp-server-gsc](https://github.com/ahonn/mcp-server-gsc), [mcp-gsc](https://github.com/AminForou/mcp-gsc) y [MCP en Codex](https://learn.chatgpt.com/docs/extend/mcp).
 
 **Trends RSS y Pageviews** (sin instalar nada más que Python):
 
@@ -97,6 +117,12 @@ El script usa un `User-Agent` genérico sin datos personales y, al pedir varios 
 
 ```bash
 claude mcp add --transport http serpapi https://mcp.serpapi.com/mcp --header 'Authorization: Bearer ${SERPAPI_API_KEY}'
+```
+
+En **Codex** la variable se pasa por nombre y Codex lee la clave del entorno al conectar ([SerpApi](https://serpapi.com/integrations/mcp)):
+
+```bash
+codex mcp add serpapi --url https://mcp.serpapi.com/mcp --bearer-token-env-var SERPAPI_API_KEY
 ```
 
 **HasData:** MCP remoto `https://mcp.hasdata.com/mcp?apis=google_trends` con cabecera `x-api-key` ([repositorio](https://github.com/HasData/google-trends-mcp)).

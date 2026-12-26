@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import io
 import re
 import sys
 import unicodedata
@@ -65,8 +66,16 @@ def es_si(valor) -> bool:
     return clave(str(valor or "")) in {"si", "s", "1", "true", "yes", "x"}
 
 
-def leer_csv(ruta: str) -> tuple[list[str], list[dict]]:
-    """CSV o TSV en UTF-8 (con o sin BOM). El separador (, ; o tabulador) sale de la cabecera."""
+class Fila(dict):
+    """Fila de un CSV que recuerda en qué línea del archivo empieza."""
+
+    linea = 0
+
+
+def leer_csv(ruta: str) -> tuple[list[str], list[Fila]]:
+    """CSV o TSV en UTF-8 (con o sin BOM). El separador (, ; o tabulador) sale de la cabecera.
+    Comillas mal cerradas, columnas de más o de menos y cabeceras repetidas detienen la lectura con su línea:
+    seguir perdería o desplazaría datos sin avisar."""
     try:
         with open(ruta, "r", encoding="utf-8-sig", newline="") as f:
             texto = f.read()
@@ -78,24 +87,84 @@ def leer_csv(ruta: str) -> tuple[list[str], list[dict]]:
         raise ErrorKwr(f"{ruta}: está vacío")
     cabecera = texto.lstrip().splitlines()[0]
     sep = max((",", ";", "\t"), key=cabecera.count)
-    lector = csv.DictReader(texto.splitlines(keepends=True), delimiter=sep)
-    campos = [(c or "").strip().lower() for c in (lector.fieldnames or [])]
-    filas = []
-    for fila in lector:
-        limpia = {(k or "").strip().lower(): (v or "").strip() for k, v in fila.items() if k is not None}
-        if any(limpia.values()):
-            filas.append(limpia)
-    return campos, filas
+    lector = csv.reader(io.StringIO(texto, newline=""), delimiter=sep, strict=True)
+    campos: list[str] | None = None
+    filas: list[Fila] = []
+    linea = 1
+    try:
+        for celdas in lector:
+            inicio, linea = linea, lector.line_num + 1
+            celdas = [v.strip() for v in celdas]
+            if not any(celdas):
+                continue
+            if campos is None:
+                campos = [v.lower() for v in celdas]
+                repetidas = sorted({v for v in campos if v and campos.count(v) > 1})
+                if repetidas:
+                    raise ErrorKwr(f"{ruta}: línea {inicio}: cabecera con columnas repetidas: {', '.join(repetidas)}")
+                continue
+            sobran_vacias = len(celdas) > len(campos) and not any(celdas[len(campos):])
+            if len(celdas) != len(campos) and not sobran_vacias:
+                raise ErrorKwr(f"{ruta}: línea {inicio}: tiene {len(celdas)} columnas y la cabecera {len(campos)} "
+                               "(revisa separadores y comillas)")
+            if sum(1 for n, v in zip(campos, celdas) if not n and v) > 1:
+                raise ErrorKwr(f"{ruta}: línea {inicio}: hay datos en varias columnas sin nombre")
+            fila = Fila(zip(campos, celdas))
+            fila.linea = inicio
+            filas.append(fila)
+    except csv.Error as exc:
+        raise ErrorKwr(f"{ruta}: línea {linea}: CSV mal formado, revisa las comillas ({exc})") from exc
+    return campos or [], filas
 
 
 def columna(campos: list[str], *nombres: str) -> str | None:
     return next((n for n in nombres if n in campos), None)
 
 
+def fusionar_duplicados(ruta: str, filas: list[Fila], col_kw: str, col_vol: str | None = None,
+                        col_prov: str | None = None, otras: tuple = ()) -> dict[str, dict]:
+    """{clave: fila}. Repetir una keyword solo vale si las filas no se contradicen: los huecos se completan y un
+    dato distinto detiene la lectura. Volumen y proveedor viajan juntos para no atribuir una cifra a otra fuente."""
+    tabla: dict[str, dict] = {}
+    vistos: dict[str, dict] = {}
+    for f in filas:
+        k = clave(f.get(col_kw, ""))
+        if not k:
+            continue
+        datos = {}
+        if col_vol and f.get(col_vol):
+            n = numero(f[col_vol])
+            datos["volumen o proveedor"] = (n if n is not None else normalizar(f[col_vol]),
+                                            clave(f.get(col_prov, "")) if col_prov else "")
+        for col in otras:
+            if f.get(col):
+                datos[col] = f[col] if col == "url_destino" else normalizar(f[col])
+        previos = vistos.setdefault(k, {})
+        for nombre, valor in datos.items():
+            if nombre in previos and previos[nombre][0] != valor:
+                raise ErrorKwr(f"{ruta}: línea {f.linea}: «{f.get(col_kw)}» repite la keyword de la línea "
+                               f"{previos[nombre][1]} con otro {nombre}; deja una sola fila y vuelve a ejecutar")
+            previos.setdefault(nombre, (valor, f.linea))
+        if k not in tabla:
+            tabla[k] = dict(f)
+            continue
+        actual = tabla[k]
+        if col_vol and f.get(col_vol) and not actual.get(col_vol):
+            actual[col_vol] = f[col_vol]
+            if col_prov:
+                actual[col_prov] = f.get(col_prov, "")
+        for col, valor in f.items():
+            if col not in (col_vol, col_prov) and valor and not actual.get(col):
+                actual[col] = valor
+    return tabla
+
+
 def celda_segura(valor) -> str:
     """Evita que un texto externo se ejecute como fórmula al abrir el CSV en una hoja de cálculo."""
     s = "" if valor is None else str(valor)
-    if s[:1] in ("=", "+", "@", "\t", "\r") or (s[:1] == "-" and numero(s[1:]) is None):
+    visible = re.sub(r"^[\s\x00-\x20\x7f-\x9f\u200b\ufeff]+", "", s)  # lo que queda tras espacios y controles
+    if (s[:1] in ("\t", "\r", "\n") or visible[:1] in ("=", "+", "@")
+            or (visible[:1] == "-" and numero(visible[1:]) is None)):
         return "'" + s
     return s
 
@@ -104,7 +173,7 @@ def escribir_csv(ruta: str | None, campos: list[str], filas: list[dict]) -> None
     """Sin ruta o con «-», escribe en la salida estándar."""
     def volcar(f):
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(campos)
+        w.writerow([celda_segura(c) for c in campos])
         for fila in filas:
             w.writerow([celda_segura(fila.get(c, "")) for c in campos])
 
@@ -143,7 +212,8 @@ def normalizar_url(url: str) -> str:
 
 def leer_serp(ruta: str, pais: str | None = None) -> dict[str, dict]:
     """keyword-serp.csv -> {clave: {keyword, pais, fecha, filas}}. Una fila sin url ni posición declara «sin resultados».
-    Mezclar países no tiene sentido (la SERP cambia): se exige --pais. Con varias fechas se usa la más reciente."""
+    Mezclar países no tiene sentido (la SERP cambia): se exige --pais. Con varias fechas se usa la más reciente.
+    La posición es un entero desde 1 y no se repite dentro de una captura."""
     campos, filas = leer_csv(ruta)
     faltan = [c for c in ("keyword", "posicion", "url") if c not in campos]
     if faltan:
@@ -166,16 +236,22 @@ def leer_serp(ruta: str, pais: str | None = None) -> dict[str, dict]:
         if len(fechas) > 1:
             aviso(f"AVISO_FECHAS: «{fs[0]['keyword']}» tiene capturas de varias fechas; se usa {fechas[-1] or '(sin fecha)'}")
             fs = [f for f in fs if f.get("fecha", "") == fechas[-1]]
-        utiles, vistas = [], set()
-        for f in sorted((x for x in fs if x.get("url") or x.get("posicion")),
-                        key=lambda x: numero(x.get("posicion")) or 10 ** 9):
-            pos = numero(f.get("posicion"))
-            if pos is None or pos < 1 or not f.get("url"):
-                raise ErrorKwr(f"{ruta}: fila sin posición válida o sin url en «{f.get('keyword')}»")
-            u = normalizar_url(f["url"])
-            if u not in vistas:
-                vistas.add(u)
-                utiles.append({**f, "posicion": int(pos), "url_norm": u})
+        utiles, lineas = [], {}
+        for f in fs:
+            texto_pos, url = f.get("posicion", ""), f.get("url", "")
+            if not texto_pos and not url:
+                continue
+            donde = f"{ruta}: línea {f.linea}: «{f.get('keyword')}»"
+            if not re.fullmatch(r"[0-9]+", texto_pos) or int(texto_pos) < 1:
+                raise ErrorKwr(f"{donde}: posición {texto_pos!r} no válida (entero desde 1)")
+            if not url:
+                raise ErrorKwr(f"{donde}: la posición {texto_pos} no trae url")
+            pos = int(texto_pos)
+            if pos in lineas:
+                raise ErrorKwr(f"{donde}: posición {pos} repetida (ya está en la línea {lineas[pos]})")
+            lineas[pos] = f.linea
+            utiles.append({**f, "posicion": pos, "url_norm": normalizar_url(url)})
+        utiles.sort(key=lambda x: x["posicion"])
         serp[k] = {"keyword": normalizar(fs[0]["keyword"]), "pais": fs[0].get("pais", ""),
                    "fecha": fs[0].get("fecha", ""), "filas": utiles}
     return serp
