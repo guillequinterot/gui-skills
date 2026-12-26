@@ -293,3 +293,28 @@ Etiquetas: reel, tutorial, screen-recording, alfa, voz, musica-ia
 - La variante principal movía textos para esquivar la interfaz de Instagram y no fue la elegida
 
 Etiquetas: canva, reel, capas, hyperframes, zona-segura
+
+## V015 · Reel caso-reel-04 · motion con un objeto protagonista (estilo preferido) · 2026-12-26
+
+- **Pieza:** Reel educativo 9:16 (v2) con voz y música · 1080x1920 · 37.7 s · ruta `motion-graphics` · motor hyperframes 0.8.162 + ffmpeg · proyecto `<carpeta-del-proyecto>/caso-reel-04`
+- **Mensaje:** Antes de diseñar un sitio web, escribe en una frase quién llega y qué acción debe hacer; esa acción ordena todo lo demás
+- **Aprobado por Guille:** «UUFFF ahora siii jajaja // Ve anotando en la skill de videos que asi quiero los videos»
+- **Aprobado explícitamente:** el estilo de motion como preferencia para los próximos videos (references/estilo-motion-preferido.md); la muestra de 12 s, antes del video completo («ahora si queda como un prooooo completa los 37 segundos»); el video completo de 37,7 s
+- **Sin decidir (no usar como preferencia):** gusto de los efectos y la música, y la bajada de música: no se pronunció por separado; zonas seguras y compresión de la red: sin probar en un teléfono
+- **Estructura:** gancho con plantillas que pasan > campo en blanco > frase que se escribe > persona y acción se desprenden > botón y chat > la acción ordena la página > 5 preguntas > palabras del cliente > pregunta sin respuesta = página nueva > titulares > cierre que remite al blog
+- **Receta:** Ventana 3D de vidrio siempre en cuadro (perspective 2100 px, rotateY -21 a +10 grados); cámara 1.00-1.075 con Hermite monótona; luces de fondo y formas de vidrio con paralaje, grano; titulares peso 300 + palabra clave 700 en color, palabra por palabra con máscara (0.5 s, escalonado 0.07 s); desenfoque SVG direccional solo en lo rápido; tiempos anclados a las palabras de la voz; efectos CC0; voz+sfx -14 LUFS y música -27.5 LUFS
+- **Medido:** 37.700 s; 1080x1920 30 fps BT.709; -14.3 LUFS, pico -1.4 dBFS; voz sobre fondo 13.6 dB (mediana), 3.8 (p10); 0/1130 casi inmóviles
+
+**Lo bueno (repetir)**
+- Muestra de ~12 s aprobada antes de producir los 37 s: el resto salió sin rehacer el estilo
+- Una sola ventana que continúa: 0 fotogramas casi inmóviles de 1130 (la versión anterior: 80 de 359 en sus primeros 12 s)
+- Verificación sobre el MP4 final: verify_entrega, motion_energy, hyperframes check 0 errores, contraste 49/49 y transcripción 99/100 palabras
+
+**Lo malo (evitar)**
+- La versión anterior se rechazó por genérica: dibujo arriba y frase al centro en las 10 escenas, fondos planos y sin cámara (se rehízo entera)
+- 240 fps + tmix para desenfoque dejó copias fantasma del texto: descartado
+- Titular final visible sobre los primeros 11.5 s, texto de botón diminuto, una pregunta fuera de su tarjeta y música tapando la voz desde los 21 s: corregidos con re-renders de ~9 min
+
+**Archivos:** `<carpeta-del-proyecto>/caso-reel-04/reel-v2_completo_1080x1920.mp4`; `<carpeta-del-proyecto>/caso-reel-04/portada-reel-v2.png`; `<carpeta-del-proyecto>/caso-reel-04/reel-v2_completo_es.srt`; `<carpeta-del-proyecto>/caso-reel-04/produccion-completo/`
+
+Etiquetas: estilo-preferido, reel, vertical, voz, musica, sfx, motion-graphics, 3d, vidrio, hyperframes
