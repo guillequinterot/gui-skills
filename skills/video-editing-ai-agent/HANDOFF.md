@@ -233,6 +233,14 @@ Relación con otras skills:
 - **Regla candidata:** Con un diseño ya aprobado, la versión principal respeta sus posiciones; la de zona segura se ofrece como alternativa explicando qué tapa la interfaz. Mostrar el video al usuario antes de lanzar más rondas de QA o arreglos
 - **Herramientas:** Canva MCP (lectura y exportación), HyperFrames, ffmpeg, Pillow
 
+### 2026-12-26 · banco-pruebas-effectcraft · guille
+
+- **Qué se hizo:** Animacion de prueba de 5 s (1080x1080, formas, texto y keyframes) creada por MCP en EffectCraft, exportada a H.264 con su CLI y abierta en la ventana de la app.
+- **Salió bien:** El MCP crea composicion, capas y keyframes sin interfaz; el CLI exporta a MP4; verify_entrega confirmo duracion, BT.709 y color. Aprobada por el usuario como prueba.
+- **Salió mal / incidencia:** El ritmo no se valido en tiempo real. EffectCraft es alfa y no se comparo con HyperFrames en una pieza real. No sirve para cortar ni subtitular: es de motion graphics. Incidencia: Para trabajar en la ventana: la opcion AI-MCP de las apps Craft viene apagada (flags.toml) y sin ella el lanzador no muestra el interruptor de agentes. verify_entrega.py necesita numpy: se corrio con el Python del entorno de Kokoro. La exportacion dejo una carpeta temporal vacia .effectcraft-cleanup-*.
+- **Regla candidata:** ninguna
+- **Herramientas:** EffectCraft 0.27.0 (MCP), ffprobe, verify_entrega.py
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
