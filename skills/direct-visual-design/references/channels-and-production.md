@@ -68,6 +68,17 @@ Mantener RGB durante edición cuando convenga y convertir según el flujo acorda
 
 Definir función de cada movimiento: orientar, dar feedback, establecer jerarquía, continuidad o carácter. Aplicar timing, easing, anticipación, seguimiento y ritmo con moderación.
 
+El cómo (cifras, curvas, motores) vive en la skill `video-editing-ai-agent`: `references/estilo-motion-preferido.md` y `references/principios-animacion.md` (12 principios aprobados por el usuario, 2026-12-26). Aquí se revisa el criterio:
+
+- ¿la curva dice el peso correcto y lo lineal es a propósito?
+- si algo se deforma, ¿conserva el volumen y el material lo justifica?
+- ¿las partes unidas llegan una después de otra?
+- ¿la acción secundaria apoya a la principal o compite con ella?
+- ¿hay una pausa que deje leer el golpe?
+- ¿la pose se entiende en silueta?
+
+*Candidato* para piezas explicativas (V1, V11 y V12, un solo autor): un sistema por capítulo (color de fondo, título en posición fija, punto actual resaltado) y mostrar «sin» y «con» en el mismo cuadro.
+
 Para UI:
 
 - respetar reduced motion;

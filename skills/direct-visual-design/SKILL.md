@@ -237,7 +237,7 @@ Leer únicamente lo necesario:
 | Componentes, tokens, Atomic Design y gobernanza | [design-systems.md](references/design-systems.md) |
 | Dirección de arte, fotografía, ilustración, 3D e imágenes IA | [art-direction-and-imagery.md](references/art-direction-and-imagery.md) |
 | Logos, identidad y presentación de marca | [branding-and-logos.md](references/branding-and-logos.md) |
-| Social, editorial, print, packaging, señalización, motion y formatos | [channels-and-production.md](references/channels-and-production.md) |
+| Social, editorial, print, packaging, señalización, motion y formatos | [channels-and-production.md](references/channels-and-production.md); si se mueve, también `estilo-motion-preferido.md` y `principios-animacion.md`, en `video-editing-ai-agent/references/` |
 | Crítica, priorización y listas de QA | [critique-and-qa.md](references/critique-and-qa.md) |
 | Preferencias y aprendizaje por marca/proyecto | [learning-and-memory.md](references/learning-and-memory.md) y [personal-design-profile.md](references/personal-design-profile.md) |
 | Fuentes primarias y actualización | [sources.md](references/sources.md) |

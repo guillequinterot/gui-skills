@@ -58,6 +58,13 @@ Usar high-key o low-key como decisiones narrativas, no como sinónimos universal
 
 Para ilustración, definir lenguaje de forma, línea, textura, perspectiva, paleta, proporción, personajes, continuidad y licencia. Separar semejanza estilística general de imitación de un artista vivo.
 
+Para personajes (principio de «atractivo», aprobado el 2026-12-26; fuente: V11 en `video-editing-ai-agent/references/fuentes-analizadas.md`, 0:33 y 1:04):
+
+- una forma dominante distinta y un color propio por personaje; atractivo no significa bonito;
+- jugar con las proporciones y quitar lo que sobra;
+- prueba de silueta: rellenar todo de negro y comprobar que cada uno se reconoce;
+- orden: formas → gesto → miniaturas → silueta → expresiones → color → final.
+
 Para 3D, validar:
 
 - escala y proporciones;
