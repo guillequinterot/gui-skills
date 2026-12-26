@@ -38,6 +38,8 @@ def escribir(ruta, texto, codificacion="utf-8"):
     return ruta
 
 
+PROC = {"motor": "google", "metodo": "manual_incognito", "localizacion_verificada": "si", "pais": "CO"}
+
 print("--- comunes")
 ok(c.clave("¿Diseño  Web?") == "diseño web" and c.clave("cómo") == c.clave("como"), "la clave ignora tildes y signos")
 ok(c.clave("año") != c.clave("ano"), "la clave conserva la ñ")
@@ -51,9 +53,23 @@ f = ex.expandir(["Decoración de Interiores", "decoracion de interiores", "dise�
 consultas = [x["consulta"] for x in f]
 ok(consultas[:2] == ["decoración de interiores", "diseño de interiores"], "semillas con y sin tilde no se duplican")
 ok(len({c.clave(x) for x in consultas}) == len(consultas), "no hay consultas repetidas")
-ok("qué es diseño de interiores" in consultas and "diseño de interiores precio" in consultas and "diseño de interiores ñ" in consultas, "modificadores antes, después y alfabeto con ñ")
+ok("qué es diseño de interiores" in consultas and "diseño de interiores precio" in consultas, "modificadores antes y después")
 ok(all("sin volumen" in x["fuente"] for x in f), "todo sale marcado como hipótesis sin volumen")
-ok(len(ex.expandir(["x"], alfabeto=False)) == 10, "--sin-alfabeto deja semilla + 9 modificadores")
+ok(len(ex.expandir(["x"], alfabeto=False)) == 7, "por defecto: semilla + 6 frases completas")
+cortadas = ("cómo landing page", "landing page para", "landing page vs", "landing page a")
+for idioma in ("es", "en"):
+    filas_ = ex.expandir(["landing page", "rediseño web"], idioma)
+    ok(all(x["uso"] == "consulta" for x in filas_)
+       and not any(x["consulta"] in cortadas or x["consulta"].split()[-1] in ex.ABIERTAS for x in filas_),
+       f"sin frases cortadas por defecto ({idioma})")
+con_prefijos = ex.expandir(["landing page"], prefijos=True)
+uso = {x["consulta"]: x["uso"] for x in con_prefijos}
+ok(all(uso.get(x) == "prefijo" for x in cortadas) and "landing page ñ" in uso and uso["precio de landing page"] == "consulta",
+   "--prefijos añade las abiertas y el alfabeto, marcados como prefijo")
+ok(not any(x["tipo"] == "alfabeto" for x in ex.expandir(["x"], prefijos=True, alfabeto=False)), "--sin-alfabeto con prefijos")
+propias = ex.expandir(["x"], mods={"antes": [], "despues": ["para"], "plantilla": ["cómo elegir {semilla}"]})
+ok({p["consulta"]: p["uso"] for p in propias} == {"x": "consulta", "x para": "prefijo", "cómo elegir x": "consulta"},
+   "las plantillas propias se completan y lo que acaba abierto queda como prefijo")
 
 print("--- limpiar")
 campos = ["keyword", "volumen", "proveedor"]
@@ -76,12 +92,52 @@ ok(len(limpias) + len(fuera) == len(filas), "ninguna fila desaparece en silencio
 ok(error(lambda: lim.limpiar(["otra"], [{"otra": "x"}])), "sin columna keyword se detiene")
 ok(error(lambda: lim.limpiar(["keyword", "volumen"], [{"keyword": "x", "volumen": "5"}], proveedor="planner")), "--proveedor sin columna de proveedor no vacía volúmenes en silencio")
 
+print("--- limpiar con métricas de Search Console")
+cg = ["keyword", "impresiones", "clics", "ctr", "posicion"]
+var = [{"keyword": "página web", "impresiones": "10", "clics": "2", "ctr": "0.2000", "posicion": "5"},
+       {"keyword": "pagina web", "impresiones": "20", "clics": "1", "ctr": "0.0500", "posicion": "15"}]
+_, lg, fg_ = lim.limpiar(cg, var)
+ok(sorted(x["impresiones"] for x in lg) == ["10", "20"] and not fg_ and all("sin sumar" in x["gsc_nota"] for x in lg),
+   "sin saber el origen no se suma ni se pierde ninguna fila")
+_, lg, fg_ = lim.limpiar(cg, var, misma_exportacion=True)
+ok(len(lg) == 1 and (lg[0]["impresiones"], lg[0]["clics"], lg[0]["ctr"], lg[0]["posicion"]) == ("30", "3", "0.1000", "11.67"),
+   "variantes disjuntas: suma clics e impresiones, recalcula CTR y posición ponderada")
+ok(len(fg_) == 1 and fg_[0]["impresiones"] == "20" and lg[0]["gsc_nota"] == "suma de 2 filas (líneas 2, 3)", "queda rastro de lo sumado")
+origen = {"propiedad": "sc-domain:ejemplo.example", "desde": "2026-01-01", "hasta": "2026-03-31", "pais": "col"}
+con_o = [{**x, **origen} for x in var]
+_, lg, _f = lim.limpiar(cg + list(origen), con_o)
+ok(len(lg) == 1 and lg[0]["impresiones"] == "30", "con propiedad y periodo en columnas no hace falta declararlo")
+for campo, otro in (("pais", "esp"), ("hasta", "2026-06-30"), ("propiedad", "sc-domain:otra.example")):
+    _, lg, _f = lim.limpiar(cg + list(origen), [con_o[0], {**con_o[1], campo: otro}], misma_exportacion=True)
+    ok(len(lg) == 2 and sum(int(x["impresiones"]) for x in lg) == 30 and all(x["gsc_nota"] for x in lg),
+       f"distinto {campo}: no se une")
+_, lg, _f = lim.limpiar(cg, [var[0], {**var[0], "impresiones": "7"}], misma_exportacion=True)
+ok(len(lg) == 2 and all("solapadas" in x["gsc_nota"] for x in lg), "la misma consulta repetida es solapamiento: decide una persona")
+_, lg, _f = lim.limpiar(cg, [var[0], {**var[1], "posicion": ""}], misma_exportacion=True)
+ok(len(lg) == 2 and all("faltan métricas" in x["gsc_nota"] for x in lg), "con una métrica ausente no se suma a medias")
+_, lg, _f = lim.limpiar(["query", "impressions", "clicks", "ctr", "position"],
+                        [{"query": "diseño gráfico", "impressions": "1.200", "clicks": "40", "ctr": "3,33%", "position": "2,5"},
+                         {"query": "diseño grafico", "impressions": "300", "clicks": "5", "ctr": "1,67%", "position": "12,345"}],
+                        misma_exportacion=True)
+ok((lg[0]["impressions"], lg[0]["clicks"], lg[0]["ctr"], lg[0]["position"]) == ("1500", "45", "3.00%", "4.47"),
+   "cabeceras en inglés, miles, CTR en porcentaje y decimales de tres cifras")
+ok(lim.decimal("0.033") == 0.033 and lim.entero("1.200") == 1200 and lim.entero("3.5") is None, "un decimal no se lee como miles")
+_, lg, fg_ = lim.limpiar(cg + ["volumen", "proveedor"],
+                         [{**var[0], "volumen": "", "proveedor": ""},
+                          {"keyword": "pagina web", "impresiones": "", "clics": "", "ctr": "", "posicion": "",
+                           "volumen": "500", "proveedor": "planner"}])
+ok(len(lg) == 1 and (lg[0]["impresiones"], lg[0]["volumen"], lg[0]["proveedor"]) == ("10", "500", "planner") and len(fg_) == 1,
+   "una fila sin métricas no bloquea y su volumen no se pierde")
+_, lg, _f = lim.limpiar(cg + ["sospechosa"], [{**var[0], "sospechosa": ""}, {**var[1], "sospechosa": "sospechosa, sin confirmar"}],
+                        misma_exportacion=True)
+ok(len(lg) == 1 and lg[0]["sospechosa"] == "sospechosa, sin confirmar", "la marca de sospechosa no separa ni se pierde al sumar")
+
 print("--- agrupar")
 
 
 def serp_de(mapa, **extra):
     return {c.clave(k): {"keyword": k, "pais": "CO", "fecha": "2026-01-01",
-                         "filas": [{"posicion": i, "url_norm": u, **extra} for i, u in enumerate(v, 1)]}
+                         "filas": [{"posicion": i, "url_norm": u, **PROC, **extra} for i, u in enumerate(v, 1)]}
             for k, v in mapa.items()}
 
 
@@ -99,6 +155,12 @@ ok({x["keyword"]: x for x in grupos}["alfa"]["pilar"] == "alfa beta", "el pilar 
 _, grupos = ag.agrupar(serp_de({"uno": []}), nombres={"dos": "dos"})
 ok(all(x["decision"] == "sin_serp" for x in grupos) and len(grupos) == 2, "sin SERP no se agrupa nada")
 ok(error(lambda: ag.agrupar(s, unir_desde=2, separar_hasta=2)), "umbrales incoherentes se rechazan")
+for caso, cambio in (("sin motor", {"motor": ""}), ("otro buscador", {"motor": "bing"}), ("sin método", {"metodo": ""}),
+                     ("sin verificar", {"localizacion_verificada": "no"}), ("sin país", {"pais": ""})):
+    pares_, grupos = ag.agrupar(serp_de({"uno": list("abcde"), "uno dos": list("abcde")}, **cambio))
+    ok(all(x["decision"] == "sin_verificar" and x["cluster"] == "" for x in grupos)
+       and pares_[0]["decision"] == "pista_sin_verificar" and pares_[0]["urls_comunes"] == 5, f"SERP {caso}: no agrupa, queda pista")
+ok(error(lambda: ag.agrupar(serp_de({"uno": ["a"]}, motor=""), forzados=["uno"])), "no se fuerza un pilar sin verificar")
 
 print("--- veredicto")
 
@@ -106,7 +168,7 @@ print("--- veredicto")
 def res(tipos, autoridades=None, marcas=(), metrica="DR"):
     autoridades = autoridades or [70] * len(tipos)
     return [{"posicion": i, "url_norm": f"u{i}", "tipo_resultado": t, "autoridad": str(a), "metrica": metrica,
-             "es_marca": "si" if i in marcas else "no"} for i, (t, a) in enumerate(zip(tipos, autoridades), 1)]
+             "es_marca": "si" if i in marcas else "no", **PROC} for i, (t, a) in enumerate(zip(tipos, autoridades), 1)]
 
 
 P = {"tipo_sitio": "contenido", "autoridad_max_debil": 30, "metrica": "DR", "top_n_debil": 5, "proporcion_domina": 0.6}
@@ -173,6 +235,33 @@ ok(r["veredicto"] == "quiza" and "conflicto" in r["razon"], "un volumen en confl
 
 ok(error(lambda: ve.evaluar({}, {**P, "volumen_min": 5}, {"a": {"keyword": "a", "volumen": "9", "proveedor": "x"}, "b": {"keyword": "b", "volumen": "9", "proveedor": "y"}})), "volumen_min con dos fuentes se rechaza")
 
+# SERP sin procedencia: pista, nunca ranking
+proxy = [{**x, "motor": "websearch", "localizacion_verificada": "no"} for x in res(ed, [10] * 10)]
+r = ve.juzgar(proxy, None, P)
+ok(r["veredicto"] == "quiza" and r["serp_calidad"] == "no_verificada" and "pista" in r["razon"]
+   and "posición" not in r["razon"] and r["formato"] == "" and r["autoridad_mas_debil"] == "", "una SERP aproximada no da ir, ranking ni formato")
+r = ve.juzgar([{**x, "localizacion_verificada": ""} for x in res(["producto"] * 10)], None, {**P, "saltar_sin_editorial": True})
+ok(r["veredicto"] == "quiza", "una SERP sin verificar tampoco descarta")
+ok(ve.juzgar(proxy, 5, {**P, "volumen_min": 50})["veredicto"] == "saltar", "el mínimo de volumen no depende de la SERP")
+ok(ve.juzgar(res(ed, [10] * 10), None, P)["serp_calidad"] == "verificada", "con motor, método, país y localización: verificada")
+ok(ve.juzgar([{**x, "motor": "bing"} for x in res(ed, [10] * 10)], None, {**P, "motor": "bing"})["veredicto"] == "ir", "motor es parámetro del proyecto")
+
+# tipo servicio
+r = ve.juzgar(res(["servicio"] * 10), None, P)
+ok("fuera de la lista" not in r["razon"] and r["tipos_serp"] == "servicio:10" and r["formato"] == "servicio", "«servicio» es un tipo admitido")
+
+# lectura provisional, evidencia y limitaciones
+sv = {"alfa": {"keyword": "alfa", "pais": "CO", "fecha": "2026-01-01", "filas": res(ed)}}
+kws = {"alfa": {"keyword": "alfa", "lectura_provisional": "parece informativa", "evidencia": "dos fuentes"}}
+f_ = ve.evaluar(sv, {"tipo_sitio": "contenido", "top_n_debil": 5}, kws)[0]
+ok(f_["lectura_provisional"] == "parece informativa" and f_["veredicto"] == "quiza" and f_["revisado_por"] == "",
+   "la lectura provisional se conserva y no se vuelve «ir»")
+ok("dos fuentes" in f_["evidencia"] and "google/manual_incognito" in f_["evidencia"] and f_["serp_fuente"] == "google/manual_incognito",
+   "la evidencia dice fuente y método")
+ok("sin umbral de autoridad" in f_["limitaciones"] and "sin volumen" in f_["limitaciones"], "las limitaciones quedan escritas")
+otra_vez = ve.evaluar(sv, {"tipo_sitio": "contenido", "top_n_debil": 5}, {"alfa": f_})[0]
+ok((otra_vez["evidencia"], otra_vez["limitaciones"]) == (f_["evidencia"], f_["limitaciones"]), "reusar la salida no acumula textos")
+
 print("--- entradas mal formadas o contradictorias")
 with tempfile.TemporaryDirectory() as tmp:
     a = lambda texto, n="x.csv": escribir(os.path.join(tmp, n), texto)
@@ -220,8 +309,13 @@ with tempfile.TemporaryDirectory() as tmp:
     ruta = a("keyword,revisado_por\nx,alguien,de más\n", "v.csv")
     ok(error(lambda: ve.tiene_revision(ruta)), "una salida ilegible no se sobrescribe sin --forzar")
 
+    # una lectura escrita a mano en la salida no se pisa
+    ruta = a("keyword,lectura_provisional\nx,mirada a mano\n", "l.csv")
+    ok(ve.tiene_revision(ruta) and not ve.tiene_revision(ruta, {"x": "mirada a mano"}), "la lectura provisional escrita a mano cuenta como revisión")
+
     # Media: las parejas sin URL comunes también salen
-    pares_, _ = ag.agrupar(c.leer_serp(a("keyword,posicion,url\na,1,https://x.test/a\nb,1,https://z.test/a\n")))
+    cab = "keyword,pais,motor,metodo,localizacion_verificada,posicion,url\n"
+    pares_, _ = ag.agrupar(c.leer_serp(a(cab + "a,CO,google,manual,si,1,https://x.test/a\nb,CO,google,manual,si,1,https://z.test/a\n")))
     ok(len(pares_) == 1 and pares_[0]["urls_comunes"] == 0 and pares_[0]["decision"] == "separar", "0 URL comunes aparece como separar")
 
     # Baja: fórmulas tras salto de línea o espacios

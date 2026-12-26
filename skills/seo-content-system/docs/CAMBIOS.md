@@ -1,3 +1,16 @@
+# CAMBIOS v1.9.0 → v1.10.0 (2026-12-26)
+
+Origen: una revisión de uso real de la 1.9.0 (ocho hallazgos) y una exploración de keywords repartida en tres ejecutores, cuyo método se resume sin datos del caso.
+
+- **Modo exploración:** nueva `references/keyword-research-exploration.md`. Ante un pedido sin alcance claro se declara y ofrece diagnóstico, descubrimiento o ambos. El descubrimiento excluye lo conocido, recorre siete ángulos, mina competidores de la misma liga, cruza en temas, los agrupa (atacar pronto, probar, descartar), dice quién busca y deja al dueño los servicios nuevos. Entrega resumen y hoja (`assets/templates/keyword-exploracion-temas.csv`). Principios 29 y 30.
+- **`kwr_limpiar.py`:** ya no pierde métricas de Search Console al deduplicar. Suma solo filas disjuntas de la misma propiedad, periodo, país y dimensiones (por columnas o con `--misma-exportacion`) y recalcula CTR y posición ponderada; si no consta o se solapan, quedan todas con el motivo en `gsc_nota`.
+- **SERP con procedencia (cambia el comportamiento):** columnas `motor`, `metodo` y `localizacion_verificada`. Sin ellas (o sin país, o con otro motor) `kwr_veredicto.py` deja `quiza` sin ranking, formato ni autoridad, y `kwr_serp_agrupar.py` no agrupa (`sin_verificar`). **Un `keyword-serp.csv` de 1.9.0 hay que completarlo** para que vuelva a dar veredictos.
+- **`kwr_veredicto.py`:** tipo `servicio` (no cuenta como transaccional); parámetro `motor`; columnas `lectura_provisional`, `serp_calidad`, `serp_fuente`, `evidencia` y `limitaciones`. Una lectura escrita a mano no se pisa sin `--forzar` ni se vuelve `ir`.
+- **`kwr_expandir.py` (cambia el comportamiento):** por defecto solo frases completas; las abiertas y semilla + letra salen con `--prefijos` y `uso=prefijo`. Admite `plantilla:` con `{semilla}`.
+- **Nuevo `scripts/gsc_solo_lectura.mjs`** (Node 18+, sin dependencias, permiso de solo lectura) con `test_gsc_solo_lectura.mjs`: propiedad, fechas y credencial por argumento, paginación, cobertura frente al total y marca «sospechosa, sin confirmar». Probado contra la API real.
+- **Entrega:** cada prioridad con país, periodo, fuente y unidad; observado, hipótesis y decisión pendiente por separado.
+- **Sin probar:** el modo exploración como lo describe la referencia en un proyecto nuevo.
+
 # CAMBIOS v1.8.0 → v1.9.0 (2026-12-26)
 
 Origen: un contraste de siete videos de keyword research (citados por URL y minuto) y una revisión de herramientas sin pago. Se resumen los métodos, no se copian textos. **Aún sin probar en un proyecto real.**
