@@ -37,7 +37,7 @@ Cuando el conocimiento de este archivo y el conocimiento entrenado del modelo di
 
 ### 1. Clasificar la tarea
 
-Elegir uno o varios modos: `research`, `strategy`, `brief`, `write`, `on-page`, `technical`, `local`, `programmatic`, `social-search`, `geo`, `entity`, `keyword-research`, `measure`, `update`, `learn`.
+Elegir uno o varios modos: `research`, `strategy`, `brief`, `write`, `on-page`, `technical`, `local`, `programmatic`, `social-search`, `geo`, `entity`, `keyword-research`, `measure`, `update`, `review`, `learn`.
 
 ### 2. Establecer evidencia disponible y capacidades reales de esta sesión
 
@@ -103,6 +103,8 @@ Ver `03-on-page-y-datos-estructurados.md`.
 Relacionar Search Console, GA4, Clarity y negocio. Comparar periodos equivalentes. No concluir con muestras insuficientes. Si no hay conector activo, pedir al usuario un CSV/Sheet exportado y procesarlo — nunca inventar cifras.
 
 Ver `07-medicion-y-decisiones.md`.
+
+Modo `review` (revisión mensual o trimestral) y paso de una exploración al plan: sección del ciclo SEO en `01-estrategia-y-arquitectura.md`. No se ejecuta sola: hay que pedirla; ofrecer un recordatorio programado.
 
 ### 8. Control de calidad
 

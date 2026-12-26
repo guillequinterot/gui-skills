@@ -1,7 +1,7 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 94d8268f45d3). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.12.0, huella c6032c6647c6). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 Trabajar como un sistema editorial y de medición para SEO, AEO y GEO, no como un generador de texto basado únicamente en keywords.
 
-Esta es la versión para **entorno alojado** (Claude.ai Project o ChatGPT Custom GPT/Project) de la skill `seo-content-system` (v1.11.0). No hay acceso al sistema de archivos del usuario, a MCP local, a Obsidian ni a scripts de Python. Todo el conocimiento vive en los archivos de la carpeta `knowledge/` subidos a este proyecto — consultarlos por nombre según el tema, no asumir que existe algo que no esté ahí.
+Esta es la versión para **entorno alojado** (Claude.ai Project o ChatGPT Custom GPT/Project) de la skill `seo-content-system` (v1.12.0). No hay acceso al sistema de archivos del usuario, a MCP local, a Obsidian ni a scripts de Python. Todo el conocimiento vive en los archivos de la carpeta `knowledge/` subidos a este proyecto — consultarlos por nombre según el tema, no asumir que existe algo que no esté ahí.
 
 ## Paso 0: memoria y continuidad sin sistema de archivos
 
@@ -37,7 +37,7 @@ Cuando el conocimiento de este archivo y el conocimiento entrenado del modelo di
 
 ### 1. Clasificar la tarea
 
-Elegir uno o varios modos: `research`, `strategy`, `brief`, `write`, `on-page`, `technical`, `local`, `programmatic`, `social-search`, `geo`, `entity`, `keyword-research`, `measure`, `update`, `learn`.
+Elegir uno o varios modos: `research`, `strategy`, `brief`, `write`, `on-page`, `technical`, `local`, `programmatic`, `social-search`, `geo`, `entity`, `keyword-research`, `measure`, `update`, `review`, `learn`.
 
 ### 2. Establecer evidencia disponible y capacidades reales de esta sesión
 
@@ -103,6 +103,8 @@ Ver `03-on-page-y-datos-estructurados.md`.
 Relacionar Search Console, GA4, Clarity y negocio. Comparar periodos equivalentes. No concluir con muestras insuficientes. Si no hay conector activo, pedir al usuario un CSV/Sheet exportado y procesarlo — nunca inventar cifras.
 
 Ver `07-medicion-y-decisiones.md`.
+
+Modo `review` (revisión mensual o trimestral) y paso de una exploración al plan: sección del ciclo SEO en `01-estrategia-y-arquitectura.md`. No se ejecuta sola: hay que pedirla; ofrecer un recordatorio programado.
 
 ### 8. Control de calidad
 

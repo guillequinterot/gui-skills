@@ -21,6 +21,8 @@ tags:
 
 "Hacer keyword research" no es un evento único ni una tarea de calendario fijo idéntica para todos los proyectos: la frecuencia correcta depende de qué tipo de investigación es, de la velocidad de publicación del sitio, de la volatilidad del sector y de señales concretas de rendimiento — no de un número universal de meses. Este archivo cierra ese hueco: aplica tanto en la ruta local ([keyword-research-ia-local-desktop.md](keyword-research-ia-local-desktop.md)) como en la ruta alojada ([keyword-research-ia-web-hosted.md](keyword-research-ia-web-hosted.md)).
 
+Qué se mira y qué se decide en la revisión mensual y en la trimestral, y cómo entra al plan lo que se encuentra: [seo-strategy-and-maintenance-cycle.md](seo-strategy-and-maintenance-cycle.md). El roadmap y los OKR de partida salen del [onboarding](onboarding-and-initial-audit.md). La skill no se ejecuta sola: cada revisión hay que pedirla, y se puede pedir un recordatorio programado.
+
 ## Estado de la evidencia
 
 Los rangos de cadencia de este archivo son **heurística de consultoría razonable**, no una cifra medida ni una regla de Google. Se construyen sobre dos piezas ya presentes en la skill que sí tienen justificación propia: la recomendación de revisar el mapa temático cada 3-6 meses (`topical-map-and-content-architecture.md`) y la revisión mensual de logs/consultas ya sugerida para flujos de IA (`ai-assisted-search-console-workflow.md`, `ai-crawler-access-and-llms-txt.md`). Tratar como candidata a ajustar con evidencia propia del proyecto, no como calendario fijo.
@@ -35,12 +37,14 @@ Construir o reconstruir el mapa temático completo del sitio (`topical-map-and-c
 
 - **Cuándo:** al arrancar un proyecto nuevo, o cuando el negocio cambia de forma material (nueva línea de producto, nuevo mercado/país, rebranding, fusión de sitios).
 - **No tiene cadencia de calendario fija** — es event-driven, no periódica. Repetirla completa sin que el negocio haya cambiado es desperdiciar el trabajo ya hecho.
+- Si no se conoce la demanda, uno de sus insumos es la [exploración de descubrimiento](keyword-research-exploration.md).
 
 ### 2. Revisión y expansión del mapa existente
 
 Revisar el mapa ya construido para detectar huecos nuevos, consolidar duplicados y ajustar prioridades — no reconstruirlo desde cero.
 
 - **Cadencia orientativa:** cada 3-6 meses (ya establecida en `topical-map-and-content-architecture.md`). Sitios con publicación intensa o sectores volátiles, hacia el extremo de 3 meses; sitios estables con publicación baja, hacia 6 meses.
+- Los huecos nuevos se buscan con la [exploración de descubrimiento](keyword-research-exploration.md), excluyendo los temas ya vistos o descartados.
 
 ### 3. Minería de keywords de oportunidad (mantenimiento continuo)
 
@@ -82,6 +86,7 @@ No cada disparador exige repetir la investigación fundacional completa:
 ¿Cambió el algoritmo o la SERP de forma amplia?      → revisión del mapa + validación SERP de clusters afectados
 ¿Hay una anomalía en una URL o clúster puntual?      → minería de oportunidad focalizada en esa URL/clúster
 ¿Pasó el tiempo del ciclo normal sin eventos?        → revisión de mapa según la cadencia de la tabla
+¿Se buscan temas que todavía no se conocen?          → exploración de descubrimiento, sin lo ya visto
 ```
 
 ## Registro de cadencia por proyecto
@@ -95,9 +100,20 @@ Cadencia de minería de oportunidad: (meses)
 Última investigación fundacional: (fecha)
 Última revisión de mapa: (fecha)
 Última minería de oportunidad: (fecha)
+Última exploración de descubrimiento: (fecha)
+Última revisión corta (mensual): (fecha) · próxima: (fecha)
+Última revisión a fondo (trimestral): (fecha) · próxima: (fecha)
 Próxima revisión programada: (fecha)
+Recordatorio programado: (sí, dónde / no)
 Disparadores activados desde la última revisión:
+Lista de temas vistos: (ruta de temas-vistos.csv en la carpeta del proyecto)
+Decisiones pendientes del dueño:
 ```
+
+Debajo, una fila por revisión; no se sobrescribe:
+
+| Fecha | Tipo | Periodo y fuente mirados | Qué se decidió | Responsable | Próxima |
+|---|---|---|---|---|---|
 
 ## Errores frecuentes
 

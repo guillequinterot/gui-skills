@@ -39,6 +39,8 @@ Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md`
 - Pasar los objetivos de negocio a **OKR** (objetivo + 2–4 resultados medibles). Los KPI son **parámetros de gestión, no garantías**: se dice así en el entregable.
 - Hacer el roadmap de la fase inicial: SEO técnico, contenidos, programático, local y posicionamiento en IA. Después, el cronograma de tareas (ver `agency-operating-methodology.md`).
 - Priorizar las ganancias tempranas (principio 16).
+- Los temas que salgan de una [exploración](keyword-research-exploration.md) entran a los OKR y al roadmap por el [ciclo](seo-strategy-and-maintenance-cycle.md): antes, decisión del dueño, SERP y URL.
+- Al cerrar la fase inicial, dejar fijadas y registradas las fechas de la revisión mensual y de la trimestral ([cadencia](keyword-research-cadence-and-triggers.md)). La skill no se ejecuta sola: ofrecer un recordatorio programado.
 
 ## Matriz de insumos y plan [Sheets]
 - La matriz de insumos tiene tres partes: índice de enlaces, accesos con casilla sí/no **sin credenciales** y matriz de productos con bloques por responsable. Ver `references/sheets-workbook-templates.md` §7.

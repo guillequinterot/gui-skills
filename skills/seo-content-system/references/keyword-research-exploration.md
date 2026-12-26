@@ -27,7 +27,7 @@ El error que evita: en descubrimiento, **no partir de los servicios del sitio ni
 
 ### 1. Excluir lo conocido
 
-Reunir las keywords, URLs y estudios previos y usarlos **solo para excluir o marcar**. Con ellos se arma un CSV `keyword,motivo` («ya conocida») para `kwr_limpiar.py --descartes`. El script solo reconoce la misma frase; las variantes triviales se descartan a juicio y se anotan.
+Reunir las keywords, URLs y estudios previos, incluida la [lista de temas vistos](seo-strategy-and-maintenance-cycle.md#lista-de-temas-vistos) (`temas-vistos.csv`) si existe, y usarlos **solo para excluir o marcar**. Con ellos se arma un CSV `keyword,motivo` («ya conocida») para `kwr_limpiar.py --descartes`. El script solo reconoce la misma frase; las variantes triviales se descartan a juicio y se anotan.
 
 ### 2. Recorrer los ángulos
 
@@ -94,4 +94,6 @@ En cada prioridad van **país, periodo, fuente y unidad**, y se separa lo observ
 
 ## Después del descubrimiento
 
-Los temas aprobados entran al flujo normal: SERP verificada, veredicto, una o dos páginas y brief ([keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)). Si el pedido fue «ambos», aquí se cruza con lo que ya posiciona.
+La exploración no termina en los tres grupos. Cada grupo pasa al plan según [seo-strategy-and-maintenance-cycle.md](seo-strategy-and-maintenance-cycle.md): decisión del dueño, SERP y volumen, URL, mapa temático, OKR, roadmap y calendario, y la lista de temas vistos para no repetirlos. Los temas aprobados entran al flujo normal: SERP verificada, veredicto, una o dos páginas y brief ([keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)). Si el pedido fue «ambos», aquí se cruza con lo que ya posiciona.
+
+Cuándo repetirla: [cadencia y disparadores](keyword-research-cadence-and-triggers.md). En un proyecto que empieza, los OKR y el roadmap salen del [onboarding](onboarding-and-initial-audit.md).
