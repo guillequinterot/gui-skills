@@ -91,6 +91,14 @@ una forma de reutilizar contenido ajeno (análisis y referencia, no copia).
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-keyword-research · guille
+
+- **Qué se hizo:** Lote de 7 tutoriales de YouTube (modo contenido) convertido en procedimientos para otra skill
+- **Salió bien:** Subtítulos más muestreo de fotogramas bastaron para fichas con minuto y tipo de evidencia, sin transcribir con Whisper
+- **Salió mal / incidencia:** La primera descarga de video se cortó a los 10 minutos con 3 de 7 y hubo que relanzar el resto
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

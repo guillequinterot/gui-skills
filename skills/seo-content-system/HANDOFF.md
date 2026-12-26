@@ -246,6 +246,14 @@ Relación con otras skills del repo:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-keyword-research · guille
+
+- **Qué se hizo:** 1.9.0: keyword research avanzado a partir de 7 tutoriales y de una revisión de herramientas gratuitas; referencias nuevas de SERP y competidores y de herramientas sin coste; scripts kwr_* con pruebas y plantillas CSV
+- **Salió bien:** Repartir aprendizaje, herramientas e integración entre IA distintas y revisar la integración con otra IA: la segunda revisión halló 8 fallos reales que las pruebas propias no veían
+- **Salió mal / incidencia:** La primera versión descartaba keywords sin parámetro configurado y con SERP incompleta; corregido. Sin probar todavía en un proyecto real ni con conectores MCP
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
