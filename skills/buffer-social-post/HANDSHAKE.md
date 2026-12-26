@@ -5,11 +5,11 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.2.0 (0.1.0 publicada el 2026-10-28, PR #24; 0.2.0 el 2026-11-08: video en cuatro canales, Facebook y TikTok, marca de IA, comando `limites`) |
-| Última actualización | 2026-11-08 por guille |
+| Versión | 0.3.0 (2026-12-26: exige el registro de la puerta `contenido-sin-slop`; el script no cambió) (antes: 0.1.0 publicada el 2026-10-28, PR #24; 0.2.0 el 2026-11-08: video en cuatro canales, Facebook y TikTok, marca de IA, comando `limites`) |
+| Última actualización | 2026-12-26 por guille |
 | Skill principal / padre | ninguna (herramienta de publicación) |
-| Llama a | ninguna (cliente propio sin dependencias) |
-| La llaman | `seo-content-system` y `video-editing-ai-agent` (cuando preparan el post de redes de un artículo o un video); y cualquier flujo de blog |
+| Llama a | `contenido-sin-slop` (obligatoria, antes del borrador y de programar), `social-content-system` (si faltan texto o estrategia) |
+| La llaman | `social-content-system`, `seo-content-system` y `video-editing-ai-agent` (cuando preparan el post de redes de un artículo o un video); y cualquier flujo de blog |
 
 ## Herramientas y su estado verificado
 
@@ -46,4 +46,5 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 1. Probar, con publicaciones autorizadas por el dueño: documento PDF (carrusel de LinkedIn), video y programar para una hora futura (la imagen ya está probada).
 2. Implementar en el script los metadatos por red (`--primer-comentario` de LinkedIn, tipo de Instagram, opciones de YouTube): los tipos ya están confirmados.
 3. Decidir si el post de LinkedIn de cada artículo queda en borrador o se programa con orden permanente (decisión del dueño).
-4. ~~Publicar la skill en GitHub~~ — hecho el 2026-10-28 (PR #24). Nota: el administrador de credenciales de Git del equipo del mantenedor rechazaba GitHub; se publicó con el token del repo pasado solo por variables de entorno (fallback documentado). Quien instale la skill necesita su propio token de gui-skills y su propia clave de Buffer.
+4. Probar la regla del registro en una tanda real; decidir si `buffer_api.py` debe pedir la huella para `programar`, `cola` y `ahora` (hoy la comprueba el agente).
+5. ~~Publicar la skill en GitHub~~ — hecho el 2026-10-28 (PR #24). Nota: el administrador de credenciales de Git del equipo del mantenedor rechazaba GitHub; se publicó con el token del repo pasado solo por variables de entorno (fallback documentado). Quien instale la skill necesita su propio token de gui-skills y su propia clave de Buffer.

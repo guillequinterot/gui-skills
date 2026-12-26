@@ -24,6 +24,7 @@ publicación automática. Es transversal: la llaman `seo-content-system`, `direc
 
 | 2026-10-26 | Se añade un **semáforo por párrafo** (modo revisión) con cinco preguntas y reglas por tipo de párrafo; el detector da la luz provisional y quien revisa fija la final | el mantenedor (lo pidió, aportó las fuentes) | Las ocho fuentes coinciden en que el slop es falta de novedad, especificidad, respaldo y voz propia, no una apariencia; un criterio por párrafo permite decir qué falta en cada uno |
 | 2026-10-26 | Se rechaza el consejo de reescribir un blog ajeno con IA «para que se parezca menos al original» (video de YouTube, fuente 6): se marca rojo (spinning) | el mantenedor (pidió analizar las fuentes; decisión tomada al diseñar la rúbrica, pendiente de su visto bueno final) | Es contenido ajeno disimulado, sin nada propio |
+| 2026-12-26 | Todo contenido de redes pasa por esta puerta y deja una fila con la huella del archivo revisado (`references/04-integracion.md`, sección 5) | el mantenedor (pidió que todo pase por aquí); el formato del registro es propuesta | Sin evidencia, «ya lo revisé» no se puede comprobar |
 
 ## 4. Registro de trabajos
 

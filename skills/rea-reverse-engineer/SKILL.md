@@ -92,6 +92,7 @@ Casi toda referencia de diseño/SEO/video se resuelve en **N0–N1**. N2 es para
 - **direct-visual-design:** referencias y benchmarks → esta skill entrega la ficha; la principal aplica *mantener/adaptar/evitar* y construye. Cuando la referencia ya está en N0 (imagen), no se llama.
 - **seo-content-system:** competidores/SERP → estructura, schema, rendered vs crudo, enlazado, tecnología.
 - **video-editing-ai-agent:** apps y webs animadas de referencia (movimiento, easing, secuencia); el video como tal lo analiza su propio flujo.
+- **social-content-system:** embudo o web pública de una cuenta de referencia. Conexiones con SEO y redes: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md).
 - **Resto** (`web-go-high-level-ia`, `canva-design`, `design-illustrator`, Odoo, Astro, desarrollo de plugins): misma ficha, receta en [03](references/03-recetas-por-consumidor.md).
 - **Memoria:** el repo (`HANDOFF.md`/`HANDSHAKE.md` de esta skill) es la memoria principal; si el usuario usa Obsidian, además la nota del proyecto (continuidad) y su registro de herramientas.
 

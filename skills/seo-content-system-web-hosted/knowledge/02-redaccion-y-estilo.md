@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 4db1fb959912). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 0f0ae542aa68). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Redacción, estilo y calidad editorial
 
@@ -759,7 +759,7 @@ Un artículo nuevo al mes sin autorización extra; las redirecciones 301 y las d
 - **PDF de apoyo:** 3 páginas, solo contenido del artículo, casillas, aviso de riesgo.
 - **Carrusel:** 8 láminas 1080×1350 (portada, 5 o 6 ideas, aviso de riesgo, cierre con una sola llamada a la acción), con control automático de solapes.
 - **Video:** guion → voz → palabras con tiempos → composición → revisión. **Horizontal 16:9** para YouTube y **vertical 1080×1920 recompuesto** (no un recorte del horizontal) para Shorts, Reels y TikTok, con la misma voz y música. Zona segura vertical: contenido entre y=250 y y=1300, subtítulos en 1330–1480. Volumen −16…−14 LUFS con pico ≤ −1 dBTP (normalizar si el render sale más bajo). Marca de contenido hecho con IA si hay voz sintética.
-- **Redes:** un texto propio por red, aviso de riesgo, una sola llamada a la acción; Instagram y TikTok no enlazan («enlace en la bio»). Publicar con `buffer-social-post`: un video por día en cada canal, sin solapar lo ya programado (listar la cola antes de programar), medios temporales borrados después de `sent`.
+- **Redes:** entregar el paquete para redes ([social-search-and-copywriting.md](social-search-and-copywriting.md)) a `social-content-system`, que saca varias piezas con pregunta y gancho propios y dice dónde se puede enlazar en cada red. Un texto propio por red, aviso de riesgo, una sola llamada a la acción. Cada pieza pasa por `contenido-sin-slop` con su fila en el registro. Publicar con `buffer-social-post`: un video por día en cada canal, sin solapar lo ya programado (listar la cola antes de programar), medios temporales borrados después de `sent`.
 
 ## 9. Lo que no se hace
 

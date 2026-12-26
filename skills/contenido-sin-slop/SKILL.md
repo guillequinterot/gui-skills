@@ -1,6 +1,6 @@
 ---
 name: contenido-sin-slop
-description: Puerta de calidad contra el «slop» (contenido de baja calidad hecho con IA, en cantidad y sin revisión). Usar SIEMPRE antes de publicar o entregar contenido hecho o asistido con IA (artículos, posts, carruseles, guiones y videos, PDFs, correos, imágenes) y al revisar contenido ya hecho, también cuando otra skill (seo-content-system, direct-visual-design, video-editing-ai-agent, video-aprender) va a producirlo. Evalúa propósito, sustancia, procedencia y revisión humana, y usa un detector de síntomas solo como ayuda. Con modo revisión: semáforo 🔴🟡🟢 párrafo por párrafo (novedad, especificidad, respaldo, lo propio, función) para decir qué párrafos son slop y qué les falta. Arregla la causa (falta de algo propio que decir) y no los síntomas (palabras de moda, estructura repetida).
+description: Puerta de calidad contra el «slop» (contenido de baja calidad hecho con IA, en cantidad y sin revisión). Usar SIEMPRE antes de publicar o entregar contenido hecho o asistido con IA (artículos, posts, carruseles, guiones y videos, PDFs, correos, imágenes) y al revisar contenido ya hecho, también cuando otra skill (seo-content-system, social-content-system, direct-visual-design, video-editing-ai-agent, video-aprender) va a producirlo. Evalúa propósito, sustancia, procedencia y revisión humana, y usa un detector de síntomas solo como ayuda. Con modo revisión: semáforo 🔴🟡🟢 párrafo por párrafo (novedad, especificidad, respaldo, lo propio, función) para decir qué párrafos son slop y qué les falta. Arregla la causa (falta de algo propio que decir) y no los síntomas (palabras de moda, estructura repetida).
 ---
 
 # Contenido sin slop
@@ -154,10 +154,15 @@ Los puntos de corte son iniciales y la detección automática de las familias nu
 ## Cuándo se llama desde otras skills
 
 - `seo-content-system` (modos `write`, `brief`, `on-page`, `programmatic`): antes de entregar el paquete SEO.
+- `social-content-system` y `buffer-social-post`: **toda pieza de redes, sin excepción**, sobre el texto y sobre la pieza final, con una fila de
+  evidencia en el registro ([`references/04-integracion.md`](references/04-integracion.md), sección 5). Sin fila no se entrega ni se programa.
+  Si falta sustancia, se devuelve a `social-content-system` para rehacer la ficha del tema.
 - `direct-visual-design` y `canva-design`: antes de entregar imágenes y piezas que irán a redes o blog.
 - `video-editing-ai-agent` y `video-aprender`: antes de publicar un video o un resumen hecho con IA.
 - Flujos automáticos (calendarios de blog, publicación programada): la puerta es **obligatoria** antes de cada
   publicación y puede bloquearla. Cómo conectarla: [`references/04-integracion.md`](references/04-integracion.md).
+
+Quién llama a quién, qué se pasa y qué conexiones faltan por escribir: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md).
 
 ## Lo que esta skill NO hace
 

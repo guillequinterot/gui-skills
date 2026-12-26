@@ -16,6 +16,7 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 | 2026-10-28 | Todo es borrador por defecto; publicar exige `--confirmo` y orden explícita del dueño | Guille (prueba «con mesura») | Publicar es una acción externa y visible |
 | 2026-10-28 | Tope de 8 solicitudes por ejecución | Claude Code | Cuota compartida por cuenta (plan gratuito: 150/15 min, 600/24 h, hasta 3.000/30 días) |
 | 2026-10-28 | Medios solo por URL pública https directa (la API no sube archivos) | Documentación de Buffer | Buffer descarga al publicar |
+| 2026-12-26 | Sin fila en el registro de `contenido-sin-slop` no se crea borrador ni se programa | el mantenedor (pidió que todo contenido de redes pase por la puerta) | Es el último punto donde se puede frenar una pieza |
 
 ## 4. Registro de trabajos
 

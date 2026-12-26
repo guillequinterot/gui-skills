@@ -119,7 +119,7 @@ No existe `capture_learning.py` en este entorno. Cuando surja una observación r
 ## Fuentes, technical SEO y GEO
 
 - SEO técnico y bots de IA: `04-seo-tecnico.md`
-- Local, programático y social search: `06-local-programatico-social.md`
+- Local, programático y paquete para redes: `06-local-programatico-social.md` (el método de redes está en otra skill, `social-content-system`, que este entorno no incluye)
 - Evidencia y gobernanza: `08-fuentes-y-gobernanza.md`
 - Plantillas: `11-plantillas.md`
 

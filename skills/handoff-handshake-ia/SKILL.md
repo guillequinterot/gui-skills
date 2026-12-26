@@ -35,4 +35,6 @@ Esta skill vive en el repo **gui-skills** y sigue [`shared/protocolo-skill.md`](
 - **migrar:** solo al retomar y según el umbral provisional; en copia y sin borrar; [migración](references/06-migracion.md).
 - **verificar:** ejecutar `python scripts/verificar.py PROYECTO` desde esta skill; opciones `--tope N`, `--rutas`, `--json`, `--combinado ARCHIVO`. Revisar avisos manualmente.
 
+**Conexiones con SEO y redes:** [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md). Al retomar contenido, cargar la skill dueña del siguiente paso y pedir el registro de la puerta.
+
 QA: [dos pasadas](references/05-qa-dos-pasadas.md). Evidencia y límites: [fuentes](references/07-evidencia-y-limites.md). Resultados y re-prueba: [pilotos](references/08-pilotos.md).

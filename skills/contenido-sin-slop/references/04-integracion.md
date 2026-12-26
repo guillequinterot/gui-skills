@@ -5,6 +5,7 @@
 | Skill que produce | Momento | Qué se aplica |
 |---|---|---|
 | `seo-content-system` | Modos `write`, `brief`, `on-page`, `programmatic`, `update`, justo antes de «Entregar el paquete SEO» | Pasos 1 a 3 de la puerta; el detector sobre el texto final. En `programmatic`, la puerta es **por plantilla y por página**: cada página debe tener datos propios (ver «unicidad» de esa skill) |
+| `social-content-system`, `buffer-social-post` | Sobre el texto, sobre la pieza final y antes de crear un borrador o programar | Puerta completa y registro por pieza (sección 5) |
 | `direct-visual-design`, `canva-design` | Antes de entregar imágenes y piezas para redes o blog | Sección «Imagen» y «Redes» de `03-…` |
 | `video-editing-ai-agent`, `video-aprender` | Antes de publicar un video o un resumen hecho con IA | Sección «Video» de `03-…`; guion revisado contra las fuentes |
 | Cualquier flujo automático | Antes de **cada** publicación | La puerta completa y la decisión «publicar / reescribir / descartar» |
@@ -52,3 +53,35 @@ Decisión: publicar | reescribir | descartar
 En el HANDOFF de la skill que produjo la pieza, anotar: qué falló en la puerta, de qué prompt o fuente vino, qué
 se añadió y cuántas piezas se descartaron. Una **regla candidata** solo pasa a regla cuando se repite en dos o más
 casos o la aprueba la persona responsable (protocolo gui-skills).
+
+## 5. Redes: registro por pieza (obligatorio)
+
+Toda pieza de redes (guion, caption, carrusel, post, historia o correo de una secuencia) deja una fila **por pasada** en
+`registro-puerta.csv`, en la carpeta del proyecto, nunca en el repo. Encabezados: [`../templates/registro-puerta.csv`](../templates/registro-puerta.csv).
+
+| Columna | Qué se escribe |
+|---|---|
+| `fecha`, `pieza`, `tipo`, `archivo` | qué pieza es y qué archivo exacto se revisó |
+| `huella` | primeros 12 caracteres del SHA-256 de ese archivo |
+| `pasada` | `texto` (antes de producir) o `final` (pieza terminada) |
+| `para_quien_y_que_resuelve` | una frase; si no sale, no pasa |
+| `lo_propio` | caso, dato, prueba o criterio de la marca, y de dónde sale |
+| `fuentes_abiertas` | enlaces de los datos y fecha en que se abrieron; `sin datos` si no afirma ninguno |
+| `detector` | restos / síntomas (`0/2`), o `no aplica` si no hay texto |
+| `que_se_corrigio` | qué cambió y por qué; `nada` también es respuesta |
+| `reviso_ia`, `reviso_persona` | quién hizo cada revisión; la persona, con su fecha |
+| `decision` | `publicar`, `reescribir` o `descartar` |
+
+Huella (la misma orden sirve para comprobarla después):
+
+```
+python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()[:12])" texto.txt
+```
+
+1. **Una fila describe un archivo exacto.** Si la huella cambia, la fila ya no vale y se repite la pasada.
+2. **La IA puede correr la puerta y proponer la decisión, no hacer de persona.** `reviso_persona` queda vacío hasta que alguien
+   lea la pieza; la aprobación escrita del dueño sobre ese archivo cuenta. Sin ese dato puede existir un borrador para revisar,
+   pero no se programa ni se publica.
+3. **Las piezas de una tanda se leen juntas:** el mismo inicio, cierre o ejemplo repetido se corrige aunque cada una pase sola.
+4. **Gancho y contenido coinciden:** lo prometido en la portada o en la primera frase está dentro de la pieza.
+5. Las descartadas también quedan anotadas, con el motivo.

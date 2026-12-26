@@ -85,5 +85,6 @@ Reparto: `direct-visual-design` decide **cómo se ve** (HTML aprobado, kit, marc
 
 ## Dónde mirar
 
+- **Conexiones con SEO y redes:** [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md). Si una página en vivo sale a redes, se pasa a `social-content-system`.
 - Proceso: [01](references/01-proceso-completo.md) · partes: [02](references/02-partes-para-el-constructor.md) · AGENTS/README: [03](references/03-agents-md-y-readme-vivos.md) · transferencia: [04](references/04-transferencia-editor-portapapeles.md) · imágenes: [05](references/05-imagenes-medios-cdn.md) · SEO: [06](references/06-seo-en-ghl-ai-studio.md) · **incidencias: [07](references/07-incidencias-y-soluciones.md)** · caso: [08](references/08-caso-web-universidad-01.md).
 - Estado, decisiones y registro de trabajos: `HANDOFF.md` · preflight, herramientas verificadas y límites: `HANDSHAKE.md` · historial: `CHANGELOG.md` · patrones de código sanitizados: `ejemplos/caso-web-universidad-01/`.

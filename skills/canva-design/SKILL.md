@@ -126,6 +126,8 @@ Antes de trabajar para una marca: leer `proyectos/INDICE.md` y su ficha. Aprendi
 - Accesos y publicación: el hosting temporal usa el acceso SSH por llave del usuario (variables `CANVA_TMP_*` o `~/.gui-skills/config.json`; ver `references/03`). Stock/IA: servidor Magnific/Freepik (`stock_search`, `stock_download`; revisar `account_balance`) o skill `freepik-imagegen`. Análisis de manuales: `scripts/pdf_pages.py`.
 - Dirección de arte, tipografía, color y QA estratégico: `direct-visual-design` y sus referencias. Si el entregable termina en Illustrator: `design-illustrator`.
 
+- **Conexiones con SEO y redes:** [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md). Una pieza que va a redes o blog pasa por `contenido-sin-slop` antes de entregarse.
+
 ## Estado y portabilidad
 
 **v1.1.0 (2026-10-09, núcleo; 1.1.2 solo cambia el ejemplo de serie).** Instalada en Claude Code por enlace desde el repo (`~/.claude/skills/canva-design`). Codex/Antigravity/VS Code: **no instalada ni verificada** (el conector Canva es de la sesión de Claude). Estado vivo y siguientes pasos: `HANDOFF.md` y `HANDSHAKE.md`.

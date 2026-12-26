@@ -15,6 +15,8 @@ Relación con otras skills del repo:
   GoHighLevel (esta skill decide qué se escribe y se indexa; aquella, cómo se construye y se transfiere).
 - **`rea-reverse-engineer`** es skill de apoyo: entiende cómo está construida una página de referencia o de un
   competidor (HTML crudo frente a renderizado, schema, outline). Se llama por porción.
+- **`social-content-system`** es su hermana para redes: sirven por separado o unidas (artículo → redes → artículo).
+  Esta skill decide intención, keywords y páginas; aquella, ganchos, comunidad y calendario.
 - **`direct-visual-design`** fija la dirección visual; esta skill, lo que se escribe y se indexa en cada página.
 - **`seo-content-system-web-hosted`** es una **versión generada** de esta skill para Claude.ai / ChatGPT sin
   sistema de archivos (`tools/build_hosted.py`); nunca se edita a mano.
@@ -53,6 +55,7 @@ Relación con otras skills del repo:
 | 2026-10-13 | `web-go-high-level-ia` es sub-skill de esta skill para el SEO dentro del constructor de IA de GoHighLevel | guille | Separar qué se escribe/indexa de cómo se construye y transfiere |
 | 2026-10-15 | `rea-reverse-engineer` es skill de apoyo (llamada por porción, nivel N1 por defecto) para entender competidores y referencias; una correlación con una página no se convierte en regla | guille | Ver cómo está construido un competidor sin copiarlo |
 | 2026-10-16 | El repo gui-skills es la fuente canónica; Obsidian pasa a ser opcional (Paso 0 lee HANDOFF/HANDSHAKE y `memoria/`; los scripts caen a `memoria/` si no hay bóveda); `install.py` ya no refresca desde la bóveda; `screaming-frog-seo` pasa a ser skill opcional no incluida | guille | Compartir la skill con personas que no usan Obsidian y eliminar copias desfasadas |
+| 2026-12-26 | Tres modos con `social-content-system` (solo SEO, solo redes, unidas); los ganchos y las llamadas a la acción de redes salen de esta skill, que conserva el paquete que entrega y lo que vuelve | el mantenedor (pidió que sirvan por separado y unidas) | Evitar dos métodos distintos para lo mismo |
 
 ## 4. Registro de trabajos
 

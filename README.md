@@ -15,7 +15,8 @@ todos. Los datos de clientes nunca entran: ver [PRIVACY.md](PRIVACY.md).
 | `design-illustrator` | Lleva un diseño HTML a Adobe Illustrator como archivo limpio y editable (`.ai`, PDF editable). | Sub-skill de `direct-visual-design`. |
 | `design-logo-vector` | Crea, rediseña, critica y entrega logos, y vectoriza logos raster a SVG limpio y suave (brief → conceptos → checkpoint → kit; escalera de complejidad y verificación con semáforo). | Sub-skill de `direct-visual-design`. |
 | `web-go-high-level-ia` | Construye y mantiene un sitio dentro del constructor de IA de GoHighLevel (AI Studio). | Sub-skill de `direct-visual-design` **y** de `seo-content-system`. |
-| `seo-content-system` | Investiga, planifica, redacta, audita y mide contenido para SEO, AEO y GEO. | Llama a `web-go-high-level-ia` cuando el sitio vive en GoHighLevel. |
+| `seo-content-system` | Investiga, planifica, redacta, audita y mide contenido para SEO, AEO y GEO. | Llama a `web-go-high-level-ia` cuando el sitio vive en GoHighLevel. Hermana de `social-content-system`: sirven solas o unidas. |
+| `social-content-system` | Contenido para redes que crea comunidad y puede llegar a la venta: estrategia, temas, ganchos, calendario, artículo → videos → artículo y medición. **0.1.0, sin probar.** | Hermana de `seo-content-system`. Toda pieza pasa por `contenido-sin-slop`; publica con `buffer-social-post`. |
 | `seo-content-system-web-hosted` | Versión de `seo-content-system` para entornos sin archivos (proyectos de Claude.ai, GPT personalizados de ChatGPT). | **Generada**: se produce con `tools/build_hosted.py`; **no se edita a mano**. |
 | `video-editing-ai-agent` | Edición de video con IA: cortes por transcripción, motion graphics, subtítulos, color, audio, exportación. | Skill principal de video (llama a sus sub-skills). Sus scripts viven en `video-editing-ai-agent/scripts/`. |
 | `video-aprender` | Aprender de un video, clase o reunión con evidencia (cita y marca de tiempo); propone un plan, no lo ejecuta solo. | Sub-skill de `video-editing-ai-agent`; sus scripts están en `video-editing-ai-agent/scripts/`, así que **se instalan juntas**. |
@@ -23,7 +24,11 @@ todos. Los datos de clientes nunca entran: ver [PRIVACY.md](PRIVACY.md).
 | `video-musica` | Música original (ACE-Step en local y compuesta con código), revisión de silencios y nivel, memoria de lo aprobado. | Sub-skill de `video-editing-ai-agent`; la llama sola. Se instalan juntas. |
 | `video-efectos` | Efectos de sonido de la biblioteca CC0 local, colocados sobre los cues y medidos. | Sub-skill de `video-editing-ai-agent`; la llama sola. Se instalan juntas. |
 | `rea-reverse-engineer` | Entender cómo está construido un sitio, app o paquete antes de hacer algo parecido (entiende, no copia). | Skill de apoyo: la llaman *por porción* `direct-visual-design`, `seo-content-system`, `video-editing-ai-agent` u otra tarea. |
-| `contenido-sin-slop` | Puerta de calidad contra el «slop» (contenido de baja calidad hecho con IA, en cantidad y sin revisión): propósito, sustancia, procedencia y revisión humana, con un detector de síntomas como ayuda. | La llaman `seo-content-system`, `direct-visual-design`, `video-editing-ai-agent` y `video-aprender` antes de entregar o publicar; obligatoria en flujos de publicación automática. |
+| `contenido-sin-slop` | Puerta de calidad contra el «slop» (contenido de baja calidad hecho con IA, en cantidad y sin revisión): propósito, sustancia, procedencia y revisión humana, con un detector de síntomas como ayuda. | La llaman las skills que producen contenido antes de entregar o publicar; **obligatoria para todo contenido de redes**, con registro, y en flujos de publicación automática. |
+| `buffer-social-post` | Crea borradores, programa y publica posts con la API de Buffer; por defecto, borrador. | Exige el registro de `contenido-sin-slop`. La llaman `social-content-system` y `seo-content-system`. |
+| `handoff-handshake-ia` | Traspasos y estado vivo de un proyecto entre IA y personas. | Transversal. |
+
+Qué skill llama a cuál, cuándo y qué se pasan (SEO y redes): [`shared/conexiones-skills.md`](shared/conexiones-skills.md).
 
 Cada skill tiene `SKILL.md` (qué hace y cómo), `HANDOFF.md` (instalación, decisiones y registro de
 trabajos) y `HANDSHAKE.md` (estado vivo: versión, herramientas verificadas, pendientes).
