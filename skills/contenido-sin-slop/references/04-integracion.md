@@ -10,7 +10,7 @@
 | `canva-design` | Antes de entregar una pieza que va a redes o blog | textos e imágenes de la pieza | decisión y fila en el registro | Sección «Imagen» y «Redes» de `03-…`; sección 5 |
 | `video-aprender` | Antes de publicar un resumen o guion sacado de un video | texto y marcas de tiempo | decisión y fila en el registro | Sección «Video» de `03-…`; guion revisado contra las fuentes; sección 5 |
 | `direct-visual-design` | Antes de entregar imágenes para redes o blog | textos en pantalla, imágenes y procedencia | decisión y registro | Sección «Imagen» y «Redes» de `03-…` |
-| `video-editing-ai-agent` (su skill aún no lo dice) | Antes de publicar un video | guion, subtítulos y texto en pantalla | decisión y registro | Sección «Video» de `03-…` |
+| `video-editing-ai-agent` | Antes de publicar un video | guion, subtítulos y texto en pantalla | decisión y registro | Sección «Video» de `03-…` |
 | Cualquier flujo automático | Antes de **cada** publicación | todos los componentes | publicar, reescribir o descartar | La puerta completa |
 
 La skill que llama sigue mandando en su propio formato; esta solo agrega la puerta y puede decir **«no pasa»**.

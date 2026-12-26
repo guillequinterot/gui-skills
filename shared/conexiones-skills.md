@@ -30,7 +30,7 @@
 | 11 | Un diseño de Canva va a redes o blog | `canva-design` | `contenido-sin-slop` | textos e imágenes de la pieza | decisión y registro | **obligatoria** | hecha |
 | 12 | Un resumen o guion sacado de un video se va a publicar | `video-aprender` | `contenido-sin-slop` | texto y marcas de tiempo | decisión y registro | **obligatoria** | hecha |
 | 13 | Una pieza visual va a redes o blog | `direct-visual-design` | `contenido-sin-slop` | textos en pantalla, imágenes, procedencia | decisión y registro | **obligatoria** | hecha |
-| 14 | Un video se va a publicar | `video-editing-ai-agent` | `contenido-sin-slop` | guion, subtítulos, texto en pantalla | decisión y registro | **obligatoria** | pendiente |
+| 14 | Un video se va a publicar | `video-editing-ai-agent` | `contenido-sin-slop` | guion, subtítulos, texto en pantalla | decisión y registro | **obligatoria** | pendiente (el video ya exige la puerta; falta que anote el registro) |
 
 ## 3. Producción
 
