@@ -10,13 +10,15 @@ con el guion (`align_script.py`) para sacar tiempos por palabra y un `matchRate`
 Instalación (una vez; ver references/narracion-y-demos.md §4): un entorno propio FUERA del repo en ~/.gui-skills/kokoro con
 `kokoro-onnx` (MIT) y los modelos `kokoro-v1.0.onnx` (310 MB) y `voices-v1.0.bin` (26 MB) de la release oficial. Este script se
 ejecuta con el python de ESE entorno (Kokoro) y llama al python base (faster-whisper) para la alineación:
-  ~/.gui-skills/kokoro/venv/Scripts/python scripts/voz_local.py guion.txt -o salida/ [--voice ef_dora] [--speed 0.95] [--align] [--lang es]
+  ~/.gui-skills/kokoro/venv/Scripts/python scripts/voz_local.py guion.txt -o salida/ [--voice ef_dora] [--speed 0.95] [--align] [--lang es-419]
   ~/.gui-skills/kokoro/venv/Scripts/python scripts/voz_local.py --doctor
 
 Sintaxis del guion: la misma de align_script.py: [#marca], [pause 0.6], {mostrado|hablado}, líneas `> nota`; una línea en blanco = párrafo.
 Salida: voz.wav (24 kHz mono), voz-chunks.json (frases con inicio/fin, hash), y con --align: voz-words.json (transcripción) y guion-words.json.
 Caché por hash de (frase hablada, voz, velocidad, idioma, tamaño del modelo): solo se regenera lo que cambió.
-Voces en español: ef_dora (femenina), em_alex y em_santa (masculinas). NO se puede oír desde aquí: el control es el `matchRate` de Whisper
+Voces aprobadas: ef_dora (femenina) y em_alex (masculina). Acento latino (`es-419`) por defecto; Whisper solo entiende `es` y el script se
+lo pasa así. Kokoro es el grupo 3 del orden de voces: el orden completo y los demás motores están en `voz.py` y en la sub-skill `video-voz`.
+NO se puede oír desde aquí: el control es el `matchRate` de Whisper
 sobre la propia voz (si Whisper entiende el guion, la dicción es al menos inteligible); la decisión de la voz de marca es de una persona que escucha.
 Palabras en inglés dentro de un texto en español pueden pronunciarse raro («bot»): escríbelas con {bot|bót} o como se pronunciarían.
 """
@@ -99,15 +101,43 @@ def doctor():
     return 0 if ok else 1
 
 
-def main():
+def whisper_lang(lang):
+    """Whisper usa codigos sin region: es-419 -> es."""
+    return (lang or "es").split("-")[0].lower()
+
+
+def cmd_transcribir(py, wav, lang, salida):
+    return [py, os.path.join(HERE, "transcribe_words.py"), wav, "--lang", whisper_lang(lang), "--out", salida]
+
+
+def alinear(guion, wav, outdir, lang):
+    """Re-transcribe la voz con Whisper local y la alinea con el guion. Devuelve el codigo de salida de align_script."""
+    base = os.path.join(sys.base_prefix, "python.exe")
+    py = base if os.path.exists(base) else sys.executable
+    words = os.path.join(outdir, "voz-words.json")
+    r = subprocess.run(cmd_transcribir(py, wav, lang, words), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        sys.exit("ERROR al transcribir: " + (r.stderr or r.stdout)[-300:])
+    r = subprocess.run([py, os.path.join(HERE, "align_script.py"), guion, words, "--key", os.path.basename(wav), "-o", os.path.join(outdir, "guion-words.json"),
+                        "--srt", os.path.join(outdir, "guion.srt")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print(r.stdout.strip())
+    return r.returncode
+
+
+def build_parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("guion", nargs="?")
     ap.add_argument("-o", "--out", default="voz-local")
     ap.add_argument("--voice", default="ef_dora")
     ap.add_argument("--speed", type=float, default=0.95)
-    ap.add_argument("--lang", default="es")
+    ap.add_argument("--lang", default="es-419")
     ap.add_argument("--align", action="store_true", help="re-transcribir con Whisper local y alinear con el guion")
     ap.add_argument("--doctor", action="store_true")
+    return ap
+
+
+def main():
+    ap = build_parser()
     a = ap.parse_args()
     if a.doctor:
         sys.exit(doctor())
@@ -151,15 +181,7 @@ def main():
     nuevos = sum(1 for m in meta if m["origen"] == "nuevo")
     print(f"voz.wav {t:.1f} s, {len(meta)} frases ({nuevos} generadas, {len(meta) - nuevos} de caché) -> {wav}")
     if a.align:
-        py = os.path.join(sys.base_prefix, "python.exe")
-        words = os.path.join(a.out, "voz-words.json")
-        r = subprocess.run([py, os.path.join(HERE, "transcribe_words.py"), wav, "--lang", a.lang, "--out", words], capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.exit("ERROR al transcribir: " + (r.stderr or r.stdout)[-300:])
-        r = subprocess.run([py, os.path.join(HERE, "align_script.py"), a.guion, words, "--key", "voz.wav", "-o", os.path.join(a.out, "guion-words.json"),
-                            "--srt", os.path.join(a.out, "guion.srt")], capture_output=True, text=True, encoding="utf-8", errors="replace")
-        print(r.stdout.strip())
-        sys.exit(r.returncode)
+        sys.exit(alinear(a.guion, wav, a.out, a.lang))
 
 
 if __name__ == "__main__":

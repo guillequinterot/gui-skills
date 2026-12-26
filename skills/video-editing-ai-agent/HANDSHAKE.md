@@ -8,10 +8,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 1.6.0 (`scripts/handshake.py` → `skill_version`) |
-| Última actualización | 2026-12-26 por guille (**EffectCraft, motor prioritario para motion graphics**; FilmCraft probado en piezas cortas; `references/gramatica-cortes.md`). El mismo día: (**12 principios de animación aprobados**: `references/principios-animacion.md`, V016; EffectCraft probado en 12 pruebas cortas). El mismo día: (**estilo de motion preferido del usuario**: `references/estilo-motion-preferido.md`, V015; se lee por defecto al crear un video). Antes: v1.6, 2026-11-14 (dirección y revisión por lentes, verify_entrega.py, music_edit.py) |
-| Skill principal / padre | ninguna (es la skill única de video) |
-| Llama a | `rea-reverse-engineer` (por porción, para entender una web/app de referencia); `video-aprender` (sub-skill: aprender de un link/archivo) |
+| Versión | 1.7.0 (`scripts/handshake.py` → `skill_version`) |
+| Última actualización | 2026-12-26 por guille (**v1.7: sub-skills de audio** `video-voz`, `video-musica`, `video-efectos`, llamadas solas; voz en latino; `contenido-sin-slop` obligatorio antes de entregar). El mismo día: (**EffectCraft, motor prioritario para motion graphics**; FilmCraft probado en piezas cortas; `references/gramatica-cortes.md`). El mismo día: (**12 principios de animación aprobados**: `references/principios-animacion.md`, V016; EffectCraft probado en 12 pruebas cortas). El mismo día: (**estilo de motion preferido del usuario**: `references/estilo-motion-preferido.md`, V015; se lee por defecto al crear un video). Antes: v1.6, 2026-11-14 (dirección y revisión por lentes, verify_entrega.py, music_edit.py) |
+| Skill principal / padre | ninguna (es la skill principal de video) |
+| Llama a | `rea-reverse-engineer` (por porción, para entender una web/app de referencia); `video-aprender` (sub-skill: aprender de un link/archivo); `video-voz`, `video-musica`, `video-efectos` (audio); `contenido-sin-slop` (antes de entregar) |
 | La llaman | `video-aprender` (usa sus scripts); `direct-visual-design` y `seo-content-system` cuando el entregable es video |
 
 ## Herramientas y su estado verificado
@@ -41,6 +41,7 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 | earshot, reanimate, argo, huashu-motion y demás herramientas de las fuentes | **no instaladas** | 2026-11-09 | earshot: lo útil ya está reimplementado sin modelos; reanimate y argo no corren en Windows tal cual |
 | EffectCraft 0.27.0 (alfa), CLI sin ventana | **parcial** | 2026-12-26 | 12 principios probados y revisados por fotogramas (1080×1080, 24 fps); curvas iguales a `cubic-bezier`. Sin probar en una pieza real, con audio ni con 3D. Trampas en `references/principios-animacion.md` §3 |
 | FilmCraft 0.21.1 (alfa), CLI sin ventana | **parcial** | 2026-12-26 | 16 piezas cortas revisadas por fotogramas y medidas de audio. No transcribe, no abre `.mlt` y exporta 2–3 veces más lento que ffmpeg. Sin probar en una pieza real, a oído ni en la ventana (`references/engines-future.md`) |
+| `voz.py`, `musica.py`, `musica_claude.py`, `efectos.py` (v1.7) | **parcial** | 2026-12-26 | Probados sin generar audio: `voz.py --doctor/--dry-run`, `musica.py ace --dry-run`, `revisar` sobre una pieza real, `efectos.py elegir`, 6 pruebas de audio del selftest. **Sin probar:** generar voz o música, `--corregir`, el trabajador de Chatterbox. El selftest completo **no** se corrió en v1.7 (crea audio) |
 | CapCut / Canva / Premiere Pro / After Effects | sin probar | — | Stubs `not_configured` (`references/engines-future.md`); no prometer capacidades |
 | macOS / Linux | sin probar | — | Nada de la skill se ha ejecutado fuera de Windows; las rutas de `handshake.py` y el instalador `.ps1` son de Windows |
 
@@ -56,12 +57,15 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 
 ## Pendientes abiertos
 
+- [ ] **v1.7:** correr `selftest.py --voz` completo; primera pieza real con voz, música y efectos de las sub-skills; escuchar.
+- [ ] **v1.7:** enlazar las tres sub-skills en `~/.claude/skills` (`tools/install.ps1`) tras publicar.
+- [ ] **v1.7:** decidir la muestra de 10 efectos de `wyzowl/sfx-kit`.
 - [ ] **v1.6, probar con una pieza real** el plan de tiempo con porcentajes, el tratamiento (prueba del competidor, acción central), las lentes y el **refutador**; anotar en el HANDOFF cuál lente sirvió y cuál sobró, y calibrar el «estándar con números» (`direccion-y-revision.md` §3, umbrales de cinetic sin calibrar).
 - [ ] **v1.6, decisiones de Guille:** objetivo de volumen por destino (**−14** que usa cinetic para feed frente a **~−16** nuestro); si el «estándar con números» pasa a ser regla tras una pieza; **oír** un empalme de `music_edit.py cut` y confirmar que no corta una nota.
 - [ ] **v1.6:** leer las ~28 referencias de cinetic que no se leyeron (`sound.md`, `copy-and-type.md`, `transitions.md`, `camera.md`, `imagery.md`…) si una pieza real lo pide; probar si una demo HTML «función pura de `t`» (`narracion-y-demos.md` §7) se renderiza a MP4 con HyperFrames; evaluar si `create-svg-skill` de buildfast sirve a `design-logo-vector` (no se evaluó).
 
 - [ ] **v1.5, probar con una pieza real** `storyboard_lint.py`, `sync_audit.py`, `frame_compare.py` y `align_script.py` y **calibrar los umbrales** con material de Guille; añadir lo aprendido al HANDOFF.
-- [ ] **v1.5.1, decisiones de Guille:** resolver los conflictos de `references/motion-recetas-y-camara.md` §9 (movimiento ocioso, deriva de cámara) con una pieza; **escuchar una muestra de Kokoro** (`voz_local.py`, voces `ef_dora`/`em_alex`/`em_santa`) y decidir para qué piezas sirve; confirmar la licencia del modelo Kokoro.
+- [ ] **v1.5.1, decisiones de Guille:** resolver los conflictos de `references/motion-recetas-y-camara.md` §9 (movimiento ocioso, deriva de cámara) con una pieza; (resuelto el 2026-12-26: las muestras se oyeron y hay orden de voces, sin Santa); confirmar la licencia del modelo Kokoro.
 - [ ] **v1.5:** el **hilo de Reddit** no se pudo leer (bloqueado): si Guille pega el texto, revisarlo y añadir sus hallazgos; leer `mexicat/pdoom-video` y `JohnHeibel/ClaudeAnimationBase` (MIT).
 - [ ] **v1.5.1:** probar los criterios de `glitch_scan.py` con material real. (El motion blur por 240 fps + `tmix` se probó el 2026-12-26: copias fantasma del texto, descartado.)
 - [ ] **EffectCraft, primera pieza real:** el usuario ya lo eligió como prioritario para motion graphics; falta hacer 10–12 s de una pieza real y compararlos con HyperFrames. No se retira ningún motor.

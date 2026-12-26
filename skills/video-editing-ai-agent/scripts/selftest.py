@@ -70,6 +70,82 @@ def build_media(tmp):
     return base, gap, short, r.returncode == 0 and os.path.exists(base)
 
 
+# ---------------- audio (sub-skills video-voz, video-musica, video-efectos): ninguna de estas pruebas genera audio
+
+def t_voz_idioma():
+    vl = importlib.import_module("voz_local")
+    lang = vl.build_parser().parse_args(["g.txt"]).lang
+    cmd = vl.cmd_transcribir("py", "voz.wav", lang, "w.json")
+    pasado = cmd[cmd.index("--lang") + 1]
+    return lang == "es-419" and pasado == "es" and vl.whisper_lang("es") == "es", f"Kokoro {lang}; Whisper recibe {pasado}"
+
+
+def t_voz_orden():
+    v = importlib.import_module("voz")
+    orden = [x["clave"] for x in v.VOCES]
+    ryan, narr = v.elegir("ryan"), v.elegir()
+    cmd_r, cmd_n = v.cmd_qwen(ryan, "hola", "a.wav", 7), v.cmd_qwen(narr, "hola", "b.wav", 7)
+    ok = (narr["clave"] == "narradora" and v.elegir(genero="mujer")["clave"] == "narradora" and v.elegir(genero="hombre")["clave"] == "ryan"
+          and orden.index("chatterbox-serena") < orden.index("dora") < orden.index("elevenlabs") and not any("santa" in x or "piper" in x for x in orden)
+          and ryan["atempo"] == 1.3 and cmd_r[cmd_r.index("--speaker") + 1] == "Ryan" and "--seed" in cmd_r
+          and cmd_n[cmd_n.index("--task") + 1] == "vdes" and "--instruct" in cmd_n)
+    return ok, f"sin genero {narr['clave']}; hombre {v.elegir(genero='hombre')['clave']}; {len(orden)} voces"
+
+
+def t_voz_bloques():
+    v = importlib.import_module("voz")
+    chunks = v.voz_local.spoken_text("Uno. Dos.\n\nTres.\n")
+    n = {k: len(v.bloques(v.elegir(k), chunks)) for k in ("narradora", "ryan", "chatterbox-serena")}
+    return n == {"narradora": 1, "ryan": 2, "chatterbox-serena": 3}, f"bloques {n} (diseñada: una sola llamada)"
+
+
+def t_musica_revision():
+    m = importlib.import_module("musica")
+    err = ("  Duration: 00:00:20.00, bitrate: 1\n[x] silence_start: 15.596\n[x] silence_end: 20 | silence_duration: 4.404\n"
+           "[x] Summary:\n\n    I:         -13.9 LUFS\n    Peak:        0.2 dBFS\n")
+    ini, fin, prob = m.diagnostico(m.interpretar(err), 20.0)
+    ok = ini == 0.0 and abs(fin - 15.596) < 0.01 and any("cola muda" in p for p in prob) and any("pico" in p for p in prob) and any("utiles" in p for p in prob)
+    return ok, f"util {ini}-{fin:.1f} s; {len(prob)} problemas (caso real de ACE-Step)"
+
+
+def t_musica_memoria():
+    m = importlib.import_module("musica")
+    tmp = tempfile.mkdtemp(prefix="vea_mem_")
+    previo = os.environ.get("VEA_MEMORY_DIR")
+    os.environ["VEA_MEMORY_DIR"] = tmp
+    try:
+        args = ["recordar", "--motor", "claude", "--pieza", "p", "--estado", "aprobada", "--cita"]
+        try:
+            m.recordar(m.build_parser().parse_args(args + [" "]))
+            sin_cita = False
+        except SystemExit:
+            sin_cita = True
+        m.recordar(m.build_parser().parse_args(args + ["me gusta"]))
+        filas = m.leer_memoria("claude")
+    finally:
+        os.environ.pop("VEA_MEMORY_DIR") if previo is None else os.environ.__setitem__("VEA_MEMORY_DIR", previo)
+        shutil.rmtree(tmp, ignore_errors=True)
+    return sin_cita and len(filas) == 1 and filas[0]["cita"] == "me gusta", "sin cita no se guarda; con cita queda 1 pieza"
+
+
+def t_efectos():
+    e = importlib.import_module("efectos")
+    el, sin = e.elegir([{"t": i, "type": "appear"} for i in range(6)] + [{"t": 9, "type": "cursor"}])
+    archivos = [x["archivo"] for x in el]
+    ok = len(el) == 6 and len(sin) == 1 and all(a != b for a, b in zip(archivos, archivos[1:])) and all(x["licencia"].startswith("CC0") for x in el)
+    return ok, f"{len(set(archivos))} tomas distintas en 6 cues; 'cursor' sin sonido"
+
+
+AUDIO_TESTS = [
+    ("voz_local: latino por defecto y Whisper recibe 'es'", t_voz_idioma),
+    ("voz: respeta el orden de voces, el genero y las muestras aprobadas", t_voz_orden),
+    ("voz: la voz disenada se genera en una sola llamada", t_voz_bloques),
+    ("musica revisar: detecta cola muda, pico y falta de duracion", t_musica_revision),
+    ("musica recordar: exige la cita del usuario", t_musica_memoria),
+    ("efectos: varia la toma y no sonoriza lo que no toca", t_efectos),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--speech", action="store_true"); ap.add_argument("--whisper", action="store_true")
@@ -461,6 +537,8 @@ def main():
         ok = (textos == ["Hola, mundo.", "Segunda frase con veinte cosas.", "Otro parrafo."] and gaps == [0.0, 0.3, 1.05])
         return ok, f"frases {textos}; pausas {gaps} (usa la forma hablada, sin marcadores ni notas)"
     check("voz_local: el guion se trocea en frases con la forma hablada, sin marcadores ni notas", voz_texto_ok)
+    for nombre, prueba in AUDIO_TESTS:
+        check(nombre, prueba)
 
     def entrega_ok():
         # fondo #0a0a0a bien etiquetado (BT.709/TV), el mismo sin etiquetas, y un bucle que salta
@@ -513,7 +591,7 @@ def main():
         d = json.loads(r.stdout)
         pr = d.get("production", {})
         hf = d.get("engines", {}).get("hyperframes", {})
-        ok = all(pr.get("scripts", {}).get(n) for n in ("beat_grid.py", "motion_energy.py", "save_approved.py", "storyboard_lint.py", "frame_compare.py", "sync_audit.py", "align_script.py", "glitch_scan.py", "voz_local.py", "verify_entrega.py", "music_edit.py")) and pr.get("preflight") and "status" in hf and "env_block_git_bash" in hf
+        ok = all(pr.get("scripts", {}).get(n) for n in ("beat_grid.py", "motion_energy.py", "save_approved.py", "storyboard_lint.py", "frame_compare.py", "sync_audit.py", "align_script.py", "glitch_scan.py", "voz_local.py", "verify_entrega.py", "music_edit.py", "voz.py", "musica.py", "musica_claude.py", "efectos.py")) and pr.get("preflight") and "status" in hf and "env_block_git_bash" in hf
         return ok, f"production.scripts ok, preflight={pr.get('preflight')}, hyperframes.status={hf.get('status')}, videos aprobados={pr.get('approved_videos', {}).get('count')}"
     check("handshake v1.5: bloque production, scripts nuevos y HyperFrames con variables de entorno", hs_prod)
 

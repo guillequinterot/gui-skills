@@ -80,14 +80,14 @@ El orden entre etapas independientes es libre (el audio se genera mientras se co
 | Etapa | Necesita | Produce |
 |---|---|---|
 | Recursos | el plan aprobado | bloques/recursos instalados **una vez, antes de cualquier trabajo en paralelo**; recursos del usuario preparados; logos e imágenes resueltos |
-| Audio | texto de narración; el estado de ánimo de la música | voz + **tiempos por palabra** + música + efectos; **si hay música bajo una voz, se hace el carve** (`audio-mix.md`) antes de verificar: un duck solo no es una mezcla terminada |
+| Audio | texto de narración; el estado de ánimo de la música | voz (`video-voz`) + **tiempos por palabra** + música (`video-musica`) + efectos (`video-efectos`); **si hay música bajo una voz, se hace el carve** (`audio-mix.md`) antes de verificar: un duck solo no es una mezcla terminada |
 | Escenas | especificación de diseño + el plan (+ el boceto confirmado) | cada escena como archivo propio, marcada `animated` en el storyboard al aterrizar |
 | Sincronía de duración | tiempos por palabra + escenas | duraciones ajustadas al largo **real** de la voz (lo real gana; las escenas mudas conservan su estimación) |
 | Ensamblaje | escenas | la composición principal, con las escenas como sub-composiciones |
 | Transiciones | el ensamblaje | las costuras (`motion-doctrine.md`) |
 | Subtítulos | tiempos por palabra | la pista de subtítulos (`hf_captions.py`) |
 | Verificar | todo lo anterior | `check` sin hallazgos + hoja de contacto en los puntos medios de cada escena + `selftest.py` si se tocaron scripts |
-| Entregar | verificación aprobada | **vista final** → con aprobación, exportar → ofrecer congelar la receta |
+| Entregar | verificación aprobada **y `contenido-sin-slop` pasado** | **vista final** → con aprobación, exportar → ofrecer congelar la receta |
 
 **Economía de ejecución (medida por HyperFrames):**
 - Las generaciones externas (voz, imágenes, música) son trabajo independiente: lanza **a la vez** las que ya tienen su prompt y solapa la espera con otro trabajo. Tres imágenes una tras otra cuestan ~3× el tiempo de lanzarlas juntas.
