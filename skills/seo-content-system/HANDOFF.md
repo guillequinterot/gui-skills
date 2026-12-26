@@ -273,6 +273,14 @@ Relación con otras skills del repo:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-ciclo-seo · guille
+
+- **Qué se hizo:** 1.12.0: ciclo SEO; la exploración pasa a la estrategia con decisión del dueño, hay revisión mensual y trimestral, registro y lista de temas vistos
+- **Salió bien:** amplía la cadencia que ya existía sin duplicarla; 85 pruebas, versión web al día y enlaces sin roturas
+- **Salió mal / incidencia:** sin probar en un proyecto real; la batería completa tardó unos 19 minutos
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

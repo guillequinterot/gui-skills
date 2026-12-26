@@ -1,3 +1,15 @@
+# CAMBIOS v1.11.0 → v1.12.0 (2026-12-26)
+
+Origen: el dueño pide unir la exploración de keywords con la estrategia SEO y con el mantenimiento mensual o cada tres meses.
+
+- **Nueva `references/seo-strategy-and-maintenance-cycle.md`:** qué pasa con cada grupo de la exploración, decisión del dueño, comprobación de volumen y SERP, URL, mapa temático, OKR, roadmap y calendario; revisión mensual y trimestral con su tabla e informe de una página; sitios con poco tráfico.
+- **Temas vistos:** plantilla `assets/templates/keyword-temas-vistos.csv`, compatible con `kwr_limpiar.py --descartes`, para que la siguiente exploración no los repita.
+- **Cadencia:** incorpora la exploración y amplía el registro del ciclo. La tabla por tipo de sitio no cambia.
+- **Conexiones:** exploración, cadencia y onboarding se apuntan entre sí; modo `review` en `SKILL.md`; la versión web lo incluye.
+- **La skill no se ejecuta sola:** se puede pedir un recordatorio programado.
+- **Propuestas sin fuente**, marcadas como tales: límite de pruebas abiertas, cómo encaja la cita trimestral con la tabla y qué es «poco tráfico».
+- **Sin probar:** ni la revisión mensual, ni la trimestral, ni el paso exploración → plan en un proyecto real.
+
 # CAMBIOS v1.10.0 → v1.11.0 (2026-12-26)
 
 Origen: nace la skill hermana `social-content-system` y el dueño pide que sirvan por separado y también unidas.
