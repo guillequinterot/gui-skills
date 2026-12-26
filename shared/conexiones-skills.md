@@ -29,21 +29,21 @@
 | 10 | Se va a dejar un borrador para revisar, programar o publicar | `buffer-social-post` | `contenido-sin-slop` | texto exacto y su registro | permiso para seguir o alto | **obligatoria** | hecha |
 | 11 | Un diseño de Canva va a redes o blog | `canva-design` | `contenido-sin-slop` | textos e imágenes de la pieza | decisión y registro | **obligatoria** | hecha |
 | 12 | Un resumen o guion sacado de un video se va a publicar | `video-aprender` | `contenido-sin-slop` | texto y marcas de tiempo | decisión y registro | **obligatoria** | hecha |
-| 13 | Una pieza visual va a redes o blog | `direct-visual-design` | `contenido-sin-slop` | textos en pantalla, imágenes, procedencia | decisión y registro | **obligatoria** | pendiente |
+| 13 | Una pieza visual va a redes o blog | `direct-visual-design` | `contenido-sin-slop` | textos en pantalla, imágenes, procedencia | decisión y registro | **obligatoria** | hecha |
 | 14 | Un video se va a publicar | `video-editing-ai-agent` | `contenido-sin-slop` | guion, subtítulos, texto en pantalla | decisión y registro | **obligatoria** | pendiente |
 
 ## 3. Producción
 
 | # | Cuándo (disparador) | Quién llama | A quién | Qué le pasa | Qué recibe | Tipo | Estado |
 |---|---|---|---|---|---|---|---|
-| 15 | El texto pasó la puerta y necesita láminas, portada o imagen | `social-content-system` | `direct-visual-design` | texto aprobado, trabajo de la pieza, gancho visual, formato | piezas terminadas | opcional | pendiente (falta en quien recibe) |
-| 16 | Piden un post o carrusel y no hay tema, texto ni gancho | `direct-visual-design` | `social-content-system` | marca, formato, red | texto con su registro | opcional | pendiente |
+| 15 | El texto pasó la puerta y necesita láminas, portada o imagen | `social-content-system` | `direct-visual-design` | texto aprobado, trabajo de la pieza, gancho visual, formato | piezas terminadas | opcional | hecha |
+| 16 | Piden un post o carrusel y no hay tema, texto ni gancho | `direct-visual-design` | `social-content-system` | marca, formato, red | texto con su registro | opcional | hecha |
 | 17 | El guion pasó la puerta y hay que grabar, cortar o subtitular | `social-content-system` | `video-editing-ai-agent` | guion, tres capas del gancho, medidas | video y versiones de arranque | opcional | pendiente (falta en quien recibe) |
 | 18 | Hay video y falta gancho, caption o motivo para ver | `video-editing-ai-agent` | `social-content-system` | transcripción, mejor momento, red | gancho, caption, qué medir | opcional | pendiente |
 | 19 | El entregable se monta en Canva | `direct-visual-design` | `canva-design` | HTML aprobado | diseño editable | **obligatoria** en Canva | hecha |
-| 20 | El artículo necesita imagen, láminas o PDF | `seo-content-system` | `direct-visual-design` | texto aprobado, medidas, marca | piezas con `alt` propuesto | opcional | pendiente (falta en quien recibe) |
+| 20 | El artículo necesita imagen, láminas o PDF | `seo-content-system` | `direct-visual-design` | texto aprobado, medidas, marca | piezas con `alt` propuesto | opcional | hecha |
 | 21 | El artículo necesita video | `seo-content-system` | `video-editing-ai-agent` | guion con fuentes | video horizontal y vertical | opcional | pendiente (falta en quien recibe) |
-| 22 | El diseño implica textos, metadatos o schema de una página | `direct-visual-design` | `seo-content-system` | página, objetivo | título, metas, H1, schema | opcional | pendiente |
+| 22 | El diseño implica textos, metadatos o schema de una página | `direct-visual-design` | `seo-content-system` | página, objetivo | título, metas, H1, schema | opcional | hecha |
 
 ## 4. Entender referencias
 

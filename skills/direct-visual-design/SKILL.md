@@ -224,6 +224,21 @@ Reglas:
 | Odoo: desarrollo frontend avanzado de temas | `odoo-frontend` |
 | Sitios Astro (setup, diseño, deploy cPanel, SEO técnico) | `skill-web-astro` |
 
+### (iv) Conexiones con redes, SEO y la puerta de calidad
+
+| Situación | Skill | Se le entrega | Vuelve |
+|---|---|---|---|
+| Una pieza va a redes o blog | `contenido-sin-slop` (**OBLIGATORIA** antes de entregar) | textos en pantalla, imágenes y su procedencia | decisión y fila en `registro-puerta.csv` (sin fila `publicar`, no se entrega como lista) |
+| Piden un post o carrusel sin tema, texto o gancho | `social-content-system` | marca, formato y red | texto con su registro; después se diseña |
+| La página necesita títulos, metadatos, H1 o schema | `seo-content-system` | página y objetivo | título, metas, H1 y schema |
+
+| Me llaman | Recibo | Devuelvo |
+|---|---|---|
+| `social-content-system`: láminas, portada o imagen de una pieza | texto aprobado por la puerta, trabajo de la pieza, gancho visual y formato | piezas terminadas |
+| `seo-content-system`: imagen, láminas o PDF de un artículo | texto aprobado, medidas y marca | piezas con `alt` propuesto |
+
+Todas las conexiones: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md).
+
 ## Enrutamiento de referencias
 
 Leer únicamente lo necesario:

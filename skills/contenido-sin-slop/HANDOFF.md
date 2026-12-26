@@ -90,6 +90,14 @@ publicación automática. Es transversal: la llaman `seo-content-system`, `direc
 - **Regla candidata:** ninguna
 - **Herramientas:** slop_lint.py, semaforo por parrafo
 
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** puerta obligatoria para toda pieza de redes, con registro y huella de texto, medios y subtítulos
+- **Salió bien:** Buscar primero las coincidencias entre skills y pedir una segunda revisión a otra IA encontró conexiones anotadas que no existían
+- **Salió mal / incidencia:** Sin probar en un caso real; la puerta de la primera versión dejaba cambiar medios después de aprobar el texto
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

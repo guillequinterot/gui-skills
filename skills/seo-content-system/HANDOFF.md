@@ -265,6 +265,14 @@ Relación con otras skills del repo:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** conexiones en los dos sentidos con la skill de redes; la versión web trae guía mínima de redes y ya no tiene enlaces rotos
+- **Salió bien:** Buscar primero las coincidencias entre skills y pedir una segunda revisión a otra IA encontró conexiones anotadas que no existían
+- **Salió mal / incidencia:** Sin probar en un caso real; la puerta de la primera versión dejaba cambiar medios después de aprobar el texto
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

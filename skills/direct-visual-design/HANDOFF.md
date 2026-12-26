@@ -309,6 +309,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Code, ffmpeg, EffectCraft 0.27.0 (CLI)
 
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** sección de conexiones con redes, SEO y puerta de calidad
+- **Salió bien:** Buscar primero las coincidencias entre skills y pedir una segunda revisión a otra IA encontró conexiones anotadas que no existían
+- **Salió mal / incidencia:** Sin probar en un caso real; la puerta de la primera versión dejaba cambiar medios después de aprobar el texto
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

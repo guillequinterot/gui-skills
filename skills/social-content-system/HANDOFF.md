@@ -28,6 +28,15 @@ Método de contenido para redes: estrategia, temas, ganchos, comunidad, venta y 
 > `templates/entrada-de-trabajo.md`. Se escribe con `tools/log_job.py`.
 
 <!-- registro:inicio -->
+
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** 0.1.0, skill nueva: estrategia en pasos, ganchos, comunidad, venta, artículo a redes y vuelta, puerta anti-slop por huella de toda la pieza
+- **Salió bien:** Buscar primero las coincidencias entre skills y pedir una segunda revisión a otra IA encontró conexiones anotadas que no existían
+- **Salió mal / incidencia:** Sin probar en un caso real; la puerta de la primera versión dejaba cambiar medios después de aprobar el texto
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

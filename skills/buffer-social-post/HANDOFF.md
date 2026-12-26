@@ -89,6 +89,14 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 - **Regla candidata:** Antes de programar, revisar que las cifras de la pieza sigan siendo ciertas en la fecha de salida.
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** exige la puerta antes de borrador o programación
+- **Salió bien:** Buscar primero las coincidencias entre skills y pedir una segunda revisión a otra IA encontró conexiones anotadas que no existían
+- **Salió mal / incidencia:** Sin probar en un caso real; la puerta de la primera versión dejaba cambiar medios después de aprobar el texto
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

@@ -90,7 +90,7 @@ Las plantillas se copian a la carpeta del proyecto; nunca se rellenan dentro de 
 | `web-go-high-level-ia`: landing o artículo que sale a redes | URL en vivo, oferta y pregunta | piezas y enlaces medidos |
 | `handoff-handshake-ia`: retomar contenido | ficha y registro de la puerta | trabajo retomado |
 
-`direct-visual-design` (post o carrusel sin texto) y `video-editing-ai-agent` (video sin gancho) todavía no llaman solas: si llega ese pedido, se atiende igual.
+`video-editing-ai-agent` (video sin gancho) todavía no llama sola: si llega ese pedido, se atiende igual.
 
 ## A quién llama
 
