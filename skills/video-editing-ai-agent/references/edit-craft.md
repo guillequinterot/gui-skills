@@ -8,7 +8,7 @@ Incorporado en v1.1.0 desde `browser-use/video-use` (MIT, leído en crudo el 202
 3. **Preguntar → confirmar → ejecutar → iterar → persistir.** No toques el corte hasta que el usuario apruebe el plan en lenguaje llano.
 4. **Generaliza.** No supongas qué tipo de video es: mira el material, pregunta, luego edita.
 5. **Verifica tu propia salida antes de mostrarla** (autoexamen, `self_eval.py`).
-6. **Inventa técnicas si el material lo pide** (split-screen, PiP, L/J-cuts, speed ramps, freeze frames, match cuts): Shotcut y ffmpeg pueden con ellas.
+6. **Inventa técnicas si el material lo pide** (split-screen, PiP, L/J-cuts, speed ramps, freeze frames, match cuts): Shotcut y ffmpeg pueden con ellas. Cuál usar y cuándo: `gramatica-cortes.md`.
 
 ## Reglas duras (corrección, no gusto) y cómo se cumplen aquí
 | # | Regla | En Shotcut/MLT | En ffmpeg |
