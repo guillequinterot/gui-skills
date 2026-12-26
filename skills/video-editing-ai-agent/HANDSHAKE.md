@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | 1.6.0 (`scripts/handshake.py` → `skill_version`) |
-| Última actualización | 2026-11-14 por guille (v1.6: dirección y revisión por lentes con refutador, verify_entrega.py, music_edit.py, ruta de película de producto; sesión de Claude) |
+| Última actualización | 2026-12-26 por guille (**estilo de motion preferido del usuario**: `references/estilo-motion-preferido.md`, V015; se lee por defecto al crear un video). Antes: v1.6, 2026-11-14 (dirección y revisión por lentes, verify_entrega.py, music_edit.py) |
 | Skill principal / padre | ninguna (es la skill única de video) |
 | Llama a | `rea-reverse-engineer` (por porción, para entender una web/app de referencia); `video-aprender` (sub-skill: aprender de un link/archivo) |
 | La llaman | `video-aprender` (usa sus scripts); `direct-visual-design` y `seo-content-system` cuando el entregable es video |
@@ -37,7 +37,7 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 | Lentes de `assets/critics/` y el refutador | **sin probar** | 2026-11-14 | Son plantillas de proceso (de cinetic, MIT, reescritas); ninguna se ha corrido con una pieza real |
 | cinetic, product-film, html-demo, buildfast-skills, taste-skill | **leídas, no instaladas** | 2026-11-14 | Informe con lo no leído (≈ 28 referencias de cinetic): `references/analisis-fuentes/15-*.md`; `design-taste-frontend` sigue instalada como secundaria de `direct-visual-design` |
 | `voz_local.py` | verificado (voz real + selftest `--voz`) | 2026-11-09 | Solo se probó con frases cortas en español (`em_alex`, `ef_dora`); sin comparar con ElevenLabs |
-| HyperFrames `render --format mov` (ProRes 4444 con alfa) | **verificado** | 2026-11-09 | `yuva444p12le`, alfa 0 en la esquina; 240 fps + `tmix` funciona (efecto visual de motion blur **sin verificar**) |
+| HyperFrames `render --format mov` (ProRes 4444 con alfa) | **verificado** | 2026-11-09 | `yuva444p12le`, alfa 0 en la esquina; 240 fps + `tmix` funciona, pero como motion blur **deja copias fantasma del texto** (pieza real, 2026-12-26): usar desenfoque direccional solo en lo rápido |
 | earshot, reanimate, argo, huashu-motion y demás herramientas de las fuentes | **no instaladas** | 2026-11-09 | earshot: lo útil ya está reimplementado sin modelos; reanimate y argo no corren en Windows tal cual |
 | CapCut / Canva / Premiere Pro / After Effects | sin probar | — | Stubs `not_configured` (`references/engines-future.md`); no prometer capacidades |
 | macOS / Linux | sin probar | — | Nada de la skill se ha ejecutado fuera de Windows; las rutas de `handshake.py` y el instalador `.ps1` son de Windows |
@@ -61,7 +61,8 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 - [ ] **v1.5, probar con una pieza real** `storyboard_lint.py`, `sync_audit.py`, `frame_compare.py` y `align_script.py` y **calibrar los umbrales** con material de Guille; añadir lo aprendido al HANDOFF.
 - [ ] **v1.5.1, decisiones de Guille:** resolver los conflictos de `references/motion-recetas-y-camara.md` §9 (movimiento ocioso, deriva de cámara) con una pieza; **escuchar una muestra de Kokoro** (`voz_local.py`, voces `ef_dora`/`em_alex`/`em_santa`) y decidir para qué piezas sirve; confirmar la licencia del modelo Kokoro.
 - [ ] **v1.5:** el **hilo de Reddit** no se pudo leer (bloqueado): si Guille pega el texto, revisarlo y añadir sus hallazgos; leer `mexicat/pdoom-video` y `JohnHeibel/ClaudeAnimationBase` (MIT).
-- [ ] **v1.5.1:** probar en HyperFrames el efecto visual del motion blur por 240 fps + `tmix` (el flujo técnico ya funciona) y los criterios de `glitch_scan.py` con material real.
+- [ ] **v1.5.1:** probar los criterios de `glitch_scan.py` con material real. (El motion blur por 240 fps + `tmix` se probó el 2026-12-26: copias fantasma del texto, descartado.)
+- [ ] **Estilo preferido (V015):** probarlo con una segunda pieza de otra marca y anotar qué se hereda bien; confirmar en un teléfono las zonas seguras y la compresión; saber su opinión sobre efectos y música.
 
 - [ ] Carve (`carve_music.py`) frente a EQ estático y regla «No sidechain» — necesita una pieza con voz en off y escuchar 3 versiones.
 - [ ] Subtítulos con `hf_captions.py` **renderizados** en HyperFrames (la agrupación está probada; el render no).

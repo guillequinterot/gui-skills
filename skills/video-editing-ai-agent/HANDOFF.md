@@ -241,6 +241,14 @@ Relación con otras skills:
 - **Regla candidata:** ninguna
 - **Herramientas:** EffectCraft 0.27.0 (MCP), ffprobe, verify_entrega.py
 
+### 2026-12-26 · caso-reel-04 · guille
+
+- **Qué se hizo:** Reel 9:16 de 37,7 s rehecho como motion con un objeto protagonista 3D (muestra de 12 s y luego completo), aprobado; estilo anotado como preferencia por defecto (references/estilo-motion-preferido.md, enlazado desde SKILL.md) y video guardado como V015
+- **Salió bien:** Aprobar una muestra de ~12 s antes del video completo; una sola ventana que continúa; 0 fotogramas casi inmóviles de 1130; verify_entrega, hyperframes check y transcripción contra el guion sobre el MP4 final
+- **Salió mal / incidencia:** La primera versión se rechazó por genérica (misma plantilla, fondos planos, sin cámara); 240 fps + tmix dejó copias fantasma; titular final encima del inicio, botón diminuto, texto fuera de tarjeta y música tapando la voz, corregidos antes de entregar. Audio y zonas seguras sin confirmar en teléfono
+- **Regla candidata:** Cuando el usuario pide animación más profesional, rehacer solo las primeras escenas como muestra de estilo y esperar aprobación antes del video completo (candidata: una sola pieza)
+- **Herramientas:** HyperFrames 0.8.162, ffmpeg (Shotcut), sfx-cc0, motion_energy.py, verify_entrega.py, faster-whisper
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -270,3 +278,4 @@ Relación con otras skills:
 | La plantilla vertical debe admitir 7 nodos en la lista sin solapar subtitulos | caso-video-blog-02 | candidata |
 | en tutoriales de screen recording vertical, la captura debe ocupar ~90 % del ancho aunque los subtitulos invadan la zona de interfaz (1 caso) | caso-reel-03 | candidata |
 | Con un diseño ya aprobado, la versión principal respeta sus posiciones; la de zona segura se ofrece como alternativa explicando qué tapa la interfaz. Mostrar el video al usuario antes de lanzar más rondas de QA o arreglos | caso-grupo-agro-01 | candidata |
+| Cuando el usuario pide animación más profesional, rehacer solo las primeras escenas como muestra de estilo y esperar aprobación antes del video completo (candidata: una sola pieza) | caso-reel-04 | candidata |
