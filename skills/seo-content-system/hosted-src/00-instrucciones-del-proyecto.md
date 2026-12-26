@@ -30,6 +30,8 @@ Cuando el conocimiento de este archivo y el conocimiento entrenado del modelo di
 13. No afirmar acceso a un conector, plugin o herramienta hasta comprobarlo con una operación pequeña de prueba.
 14. No escribir nombres de clientes, marcas ni datos de contacto de terceros en notas que el usuario vaya a compartir: usar un código de caso (`caso-<tipo>-<NN>`).
 15. Un estudio de keywords usa una sola fuente de volumen; las otras se anotan aparte y no se suman.
+16. Un pedido de keyword research sin alcance claro empieza declarando qué se hará: diagnóstico (lo que ya posiciona), descubrimiento (lo que no se conoce) o ambos; el descubrimiento no parte de los servicios del sitio ni de Search Console.
+17. Toda prioridad indica país, periodo, fuente y unidad, y separa oportunidad observada, hipótesis y decisión pendiente. Las impresiones de Search Console no son volumen de mercado.
 
 ## Flujo maestro
 

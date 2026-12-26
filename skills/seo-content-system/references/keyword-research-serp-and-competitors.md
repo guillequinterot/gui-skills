@@ -55,10 +55,13 @@ Se guardan en la configuración del proyecto (JSON para `scripts/kwr_veredicto.p
 | `urls_comunes_unir` | desde cuántas URL comunes es una sola página | 3 (la skill usa 3 o 4) |
 | `urls_comunes_separar` | hasta cuántas son dos páginas | **[Propuesta]** 1 |
 | `volumen_min` | descartar demanda muy baja (opcional) | vacío; los videos usan 100 y 500 |
+| `motor` | buscador que estudia el proyecto | `google` |
 
 DR y DA son métricas de proveedores distintos: no se comparan ni se convierten.
 
 ## 1. Encuadrar y sembrar
+
+Si el pedido no dice si quiere mejorar lo que ya posiciona o descubrir búsquedas nuevas, declararlo y ofrecerlo antes: [keyword-research-exploration.md](keyword-research-exploration.md).
 
 1. Decir qué estudio es: sitio nuevo, sitio existente o una sola intención (V1 01:31).
 2. Por perfil de comprador: dolor, motivación, cómo se monetiza y si es viable atenderlo (V1 17:25–21:29). Preguntar qué acción deja dinero.
@@ -67,13 +70,13 @@ DR y DA son métricas de proveedores distintos: no se comparan ni se convierten.
 
 ## 2. Expandir
 
-1. Modificadores **antes y después** de la semilla: qué, cómo, cuánto, para, precio, cerca de mí, vs (V1 35:49–36:51).
+1. Modificadores **antes y después** de la semilla: qué, cómo, cuánto, para, precio, cerca de mí, vs (V1 35:49–36:51). Los que dejan la frase abierta («landing page para», «cómo landing page») no son consultas: son **prefijos** para teclear en el autocompletado.
 2. Semilla + a, b, c… (V4 07:59–08:31).
 3. «Otras preguntas» y búsquedas relacionadas de la SERP (V1 36:51; V5 19:31).
 4. Consultas en ascenso de Trends (V6 04:06).
 5. Guardar cada fila con su fuente y fecha. Una consulta generada no tiene demanda hasta que una fuente lo diga.
 
-`scripts/kwr_expandir.py` arma los puntos 1 y 2 sin consultar ningún buscador. El autocompletado se mira a mano en el navegador: automatizarlo no está permitido (ver la referencia de herramientas).
+`scripts/kwr_expandir.py` arma los puntos 1 y 2 sin consultar ningún buscador. Por defecto solo da frases completas; con `--prefijos` añade las abiertas y semilla + letra, marcadas `uso=prefijo`. Para frases naturales por idioma y tipo de semilla, plantillas revisadas por una persona (`plantilla:cómo elegir {semilla}` en `--modificadores`). El autocompletado se mira a mano en el navegador: automatizarlo no está permitido (ver la referencia de herramientas).
 
 ## 3. Minar lo propio
 
@@ -98,17 +101,23 @@ DR y DA son métricas de proveedores distintos: no se comparan ni se convierten.
 5. **Duplicados que se contradicen.** Si la misma keyword llega con volumen de proveedores distintos, `kwr_limpiar.py` se detiene; con el mismo proveedor y cifras distintas, la marca en la columna `conflicto` para que alguien decida. Los demás scripts rechazan con su número de línea una entrada que repite la keyword con datos distintos.
 6. **No sumar variantes.** La ayuda de Google Ads define el promedio de búsquedas de Keyword Planner como el de la keyword **y sus variantes cercanas** ([ayuda 3022575](https://support.google.com/google-ads/answer/3022575), comprobado el 2026-12-26): sumarlas puede contar doble.
 
-`scripts/kwr_limpiar.py` aplica 1, 3, 4, 5 y 6, y guarda el juicio del punto 2 (`--descartes`).
+7. **Métricas de Search Console** (clics, impresiones, CTR, posición): al deduplicar no se pierde ninguna. Las variantes solo se suman si son de la misma propiedad, periodo, país y dimensiones, y entonces se recalculan el CTR y la posición ponderada por impresiones. Lo dicen las columnas (`propiedad` y `desde`/`hasta` o `periodo`, como las del extractor) o se declara con `--misma-exportacion`. Si no consta o las filas se solapan, quedan todas, con el motivo en `gsc_nota`. Las impresiones son visibilidad propia, no volumen de mercado.
+
+`scripts/kwr_limpiar.py` aplica 1, 3, 4, 5, 6 y 7, y guarda el juicio del punto 2 (`--descartes`).
 
 ## 6. Leer la SERP
 
 1. Buscar con país e idioma correctos, en incógnito o desde una ubicación simulada. Anotar fecha.
 2. Anotar elementos: resumen con IA, videos, preguntas, mapa, compras.
-3. Clasificar cada resultado del top 10: `editorial`, `categoria`, `producto`, `fabricante`, `video`, `comunidad`, `referencia`, `medio` (gran medio), `agregador`, `herramienta`, `otro`; y marcar si es de marca o navegacional.
+3. Clasificar cada resultado del top 10: `editorial`, `categoria`, `producto`, `fabricante`, `servicio` (página donde un proveedor ofrece su trabajo), `video`, `comunidad`, `referencia`, `medio` (gran medio), `agregador`, `herramienta`, `otro`; y marcar si es de marca o navegacional. `servicio` no se cuenta como «SERP transaccional» (producto, categoría, fabricante): lo pesa quien revisa.
 4. Anotar la autoridad de cada uno **con el nombre de la métrica**.
 5. Deducir el formato que pide: listado, guía, tienda, curso, video, herramienta gratis.
 
-Fuente: V1 39:55–45:30; V3 10:30, 13:42, 14:30; V4 02:38; V5 13:52–16:59. Plantilla: `assets/templates/keyword-serp.csv`. Los datos llegan de una exportación, un conector autorizado o captura manual; a mano es práctico solo para las finalistas.
+6. **Declarar la procedencia** de cada fila: `motor` (google…), `metodo` (manual_incognito, conector, api, exportacion, buscador_asistente…), `pais` y `localizacion_verificada` (`si` solo si la SERP se vio desde ese país o la herramienta la simuló y lo confirma).
+
+**Una SERP aproximada no es un ranking.** Sin esas cuatro columnas, o con otro motor (el buscador de un asistente, por ejemplo), los scripts la tratan como pista: el veredicto queda en `quiza` sin posiciones, formato ni autoridad, y no se agrupa (`sin_verificar`; las parejas salen como `pista_sin_verificar`). No marcar `si` para pasar el filtro.
+
+Fuente: V1 39:55–45:30; V3 10:30, 13:42, 14:30; V4 02:38; V5 13:52–16:59; el punto 6 es **[Propuesta]**. Plantilla: `assets/templates/keyword-serp.csv`. Los datos llegan de una exportación, un conector autorizado o captura manual; a mano es práctico solo para las finalistas.
 
 ## 7. Veredicto por keyword
 
@@ -131,7 +140,9 @@ Cada razón se aplica solo si su parámetro está configurado: `proporcion_domin
 - **[Propuesta]** Sin umbral de autoridad configurado, o sin el dato, el resultado es `quiza`, nunca `ir`. Una página de marca no cuenta como resultado débil.
 - **El veredicto automático lo revisa una persona.** En V3 la primera versión recomendaba una keyword de marca ajena (V3 11:32–12:06).
 
-Plantilla: `assets/templates/keyword-veredicto.csv` (columna `revisado_por`). Script: `scripts/kwr_veredicto.py`.
+- Sin umbral o sin SERP fiable el script da muchos `quiza`; es lo esperado. La lectura de una persona o de la IA va en `lectura_provisional` (y quién revisa en `revisado_por`), nunca en `veredicto`: no se convierte en `ir` ni rellena autoridad. `evidencia` y `limitaciones` las arma el script.
+
+Plantilla: `assets/templates/keyword-veredicto.csv`. Script: `scripts/kwr_veredicto.py`; no pisa una salida con revisión o lectura escrita a mano.
 
 ## 8. Una página o dos
 
@@ -151,6 +162,14 @@ Dos vistas opcionales. Ninguna sustituye la puntuación explicable de [keyword-r
 - **Tamaño de la oportunidad:** volumen × intención × dificultad por clúster (V3 03:11), con tráfico potencial si una herramienta lo da (V2 12:29).
 
 Mostrar **«mercado grande» y «ganable» por separado**: en V3 el orden cambiaba al mirar la SERP (V3 13:10).
+
+**Al entregar al dueño**, cada prioridad lleva:
+
+| País | Periodo | Fuente | Unidad | Estado |
+|---|---|---|---|---|
+| de dónde es el dato | fechas | herramienta o archivo | impresiones propias, búsquedas/mes, índice, fuentes que coinciden… | **observado**, **hipótesis** o **decisión pendiente** |
+
+No ordenar juntas unidades distintas. Las impresiones de Search Console no son volumen de mercado, y las de otros países no son demanda del país del estudio.
 
 ## 10. Tendencia y estacionalidad
 

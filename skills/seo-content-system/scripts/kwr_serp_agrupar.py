@@ -8,6 +8,9 @@ Cada keyword se compara SOLO con los pilares: si A~B y B~C pero A no se parece a
 El orden para elegir pilares es: los de --pilares, luego el término más genérico (menos palabras con significado)
 y, a igualdad, el de más volumen. Los datos de SERP llegan de una exportación, un conector autorizado o captura manual:
 este script no consulta ningún buscador.
+
+Solo agrupa SERP con procedencia (motor, metodo, localizacion_verificada=si, pais). Las demás quedan sin_verificar y
+sus parejas salen en --pares como pista_sin_verificar.
 """
 from __future__ import annotations
 
@@ -46,7 +49,7 @@ def leer_volumenes(ruta: str) -> tuple[dict[str, float], dict[str, str]]:
     return volumen, nombres
 
 
-def agrupar(serp, volumen=None, nombres=None, forzados=(), unir_desde=3, separar_hasta=1, top=10):
+def agrupar(serp, volumen=None, nombres=None, forzados=(), unir_desde=3, separar_hasta=1, top=10, motor="google"):
     if not 0 <= separar_hasta < unir_desde:
         raise c.ErrorKwr("se necesita 0 <= --separar-hasta < --unir-desde")
     volumen, nombres = volumen or {}, nombres or {}
@@ -54,20 +57,23 @@ def agrupar(serp, volumen=None, nombres=None, forzados=(), unir_desde=3, separar
     for k, v in nombres.items():
         nombre.setdefault(k, v)
     urls = {k: {f["url_norm"] for f in serp[k]["filas"] if f["posicion"] <= top} if k in serp else set() for k in nombre}
+    sin_verificar = {k: m for k in serp if (m := c.serp_sin_verificar(serp[k]["filas"], motor))}
 
     pares = []
     for a, b in itertools.combinations(sorted(k for k in urls if urls[k]), 2):
         comunes = urls[a] & urls[b]
         n = len(comunes)
         decision = "unir" if n >= unir_desde else "separar" if n <= separar_hasta else "revisar"
+        if a in sin_verificar or b in sin_verificar:
+            decision = "pista_sin_verificar"
         pares.append({"keyword_a": nombre[a], "keyword_b": nombre[b], "urls_comunes": n,
                       "decision": decision, "urls": " ".join(sorted(comunes))})
     pares.sort(key=lambda p: (-p["urls_comunes"], p["keyword_a"], p["keyword_b"]))
 
     forzados = [c.clave(x) for x in forzados]
-    faltan = [x for x in forzados if x not in urls or not urls[x]]
+    faltan = [x for x in forzados if x not in urls or not urls[x] or x in sin_verificar]
     if faltan:
-        raise c.ErrorKwr("pilares forzados sin SERP: " + ", ".join(faltan))
+        raise c.ErrorKwr("pilares forzados sin SERP verificada: " + ", ".join(faltan))
     orden = sorted(nombre, key=lambda k: (forzados.index(k) if k in forzados else len(forzados),
                                           len(c.palabras_significativas(nombre[k])), -volumen.get(k, 0), nombre[k]))
     pilares: list[str] = []
@@ -78,6 +84,10 @@ def agrupar(serp, volumen=None, nombres=None, forzados=(), unir_desde=3, separar
         if not urls[k]:
             grupos.append({**fila, "cluster": "", "pilar": "", "decision": "sin_serp",
                            "nota": "sin resultados capturados: no se agrupa"})
+            continue
+        if k in sin_verificar:
+            grupos.append({**fila, "cluster": "", "pilar": "", "decision": "sin_verificar",
+                           "nota": f"SERP no verificada ({sin_verificar[k]}): no se agrupa; ver las parejas como pista"})
             continue
         mejor, n = None, 0
         for p in pilares:
@@ -111,6 +121,7 @@ def main(argv=None) -> int:
     ap.add_argument("--unir-desde", type=int, default=3)
     ap.add_argument("--separar-hasta", type=int, default=1)
     ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--motor", default="google", help="buscador que estudia el proyecto")
     a = ap.parse_args(argv)
     try:
         serp = c.leer_serp(a.serp, a.pais)
@@ -121,13 +132,17 @@ def main(argv=None) -> int:
             c.aviso(f"AVISO_SERP_INCOMPLETA: {len(incompletas)} keyword(s) sin las posiciones 1 a {a.top} "
                     f"({', '.join(incompletas)}): un «separar» puede deberse a lo que falta.")
         pares, grupos = agrupar(serp, volumen, nombres, c.leer_lista(a.pilares) if a.pilares else [],
-                                a.unir_desde, a.separar_hasta, a.top)
+                                a.unir_desde, a.separar_hasta, a.top, a.motor)
         c.escribir_csv(a.grupos, CAMPOS_GRUPOS, grupos)
         if a.pares:
             c.escribir_csv(a.pares, CAMPOS_PARES, pares)
     except c.ErrorKwr as exc:
         c.aviso(f"ERROR: {exc}")
         return 2
+    sin_verificar = [g["keyword"] for g in grupos if g["decision"] == "sin_verificar"]
+    if sin_verificar:
+        c.aviso(f"AVISO_SERP_SIN_VERIFICAR: {len(sin_verificar)} keyword(s) sin agrupar porque su SERP no declara motor, "
+                "método, país y localizacion_verificada=si.")
     n_clusters = len({g["cluster"] for g in grupos if g["cluster"] != ""})
     c.aviso(f"{len(grupos)} keywords en {n_clusters} grupo(s); "
             f"{sum(1 for g in grupos if g['revisar_con'])} por decidir a mano, "

@@ -415,6 +415,8 @@ Usar `not_available` cuando falte un dato. No completar métricas mediante conoc
 
 ## Flujo SEO completo
 
+Este flujo es el **diagnóstico**. Si piden búsquedas que no conocen, o el alcance no está claro, declararlo y ofrecer antes el **descubrimiento** ([keyword-research-exploration.md](keyword-research-exploration.md)).
+
 ### 1. Contexto
 
 Resolver cliente, dominio, país, idioma, audiencia, oferta, conversión, competidores y restricciones. El usuario no debe tener que formular la estrategia SEO.
@@ -515,6 +517,8 @@ Sin acceso               → guiar exportación y marcar límite
 ```
 
 ## Entregable mínimo
+
+En cada prioridad: país, periodo, fuente y unidad, separando oportunidad observada, hipótesis y decisión pendiente. Las impresiones de Search Console no son volumen de mercado.
 
 - Resumen sencillo.
 - Fuentes y fechas.

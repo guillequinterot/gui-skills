@@ -210,6 +210,23 @@ def normalizar_url(url: str) -> str:
     return host + p.path.rstrip("/") + ("?" + q if q else "")
 
 
+def serp_sin_verificar(filas: list[dict], motor: str = "google") -> str:
+    """Por qué una captura no vale como SERP localizada de ese buscador; vacío si vale.
+    Sin procedencia declarada no se supone nada: un buscador que sirve de sustituto no es Google."""
+    motivos = set()
+    for f in filas:
+        usado = f.get("motor", "")
+        if clave(usado) != clave(motor):
+            motivos.add(f"motor «{usado}», no {motor}" if usado else "sin motor")
+        if not f.get("metodo"):
+            motivos.add("sin método")
+        if not es_si(f.get("localizacion_verificada")):
+            motivos.add("localización sin verificar")
+        if not f.get("pais"):
+            motivos.add("sin país")
+    return ", ".join(sorted(motivos))
+
+
 def leer_serp(ruta: str, pais: str | None = None) -> dict[str, dict]:
     """keyword-serp.csv -> {clave: {keyword, pais, fecha, filas}}. Una fila sin url ni posición declara «sin resultados».
     Mezclar países no tiene sentido (la SERP cambia): se exige --pais. Con varias fechas se usa la más reciente.
