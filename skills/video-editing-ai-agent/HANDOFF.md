@@ -81,6 +81,7 @@ Relación con otras skills:
 | 2026-11-08 | Voz local (Kokoro, ~400 MB) y earshot (1.1 GB opcionales) quedan como **candidatos que requieren aprobación explícita** | Pendiente de Guille | Peso, calidad de las voces en español sin escuchar, y que hoy la voz de marca va por ElevenLabs |
 | 2026-11-09 | **Kokoro instalado** (voz local, entorno fuera del repo) y se resuelven los pendientes de v1.5 que dependían de Guille: leer lemo-opuscar y mg-styles-15, copiar la biblioteca CC0 de efectos, escribir `glitch_scan.py`, probar el alfa de HyperFrames. **earshot no se instala** (lo útil ya está reimplementado sin modelos) | Guille («haz todo lo apruebo e instalar kokoro») | Voz local gratis para borradores y tiempos; la voz de marca sigue en ElevenLabs hasta que Guille escuche una muestra |
 | 2026-12-26 | Los **12 principios de animación** pasan a regla (`references/principios-animacion.md`); sus cifras quedan como valores de partida de un solo autor. El conflicto con la regla de rebote queda anotado, con una propuesta por género. **Ningún motor se retira** por EffectCraft hasta una prueba revisada en una pieza real | Guille («los 12 fundamentos quedaron geniales»); el reparto por género es propuesta | Vio las 12 pruebas hechas en EffectCraft; su meta es pasar a la suite Craft |
+| 2026-12-26 | **EffectCraft es el motor prioritario para motion graphics**; la edición combina FilmCraft o Shotcut con HyperFrames y ffmpeg, y el motion se monta encima. **FilmCraft queda abierto** hasta probarlo con videos reales. Ningún motor se retira | Guille («a nivel de motion graphics brutal 10 de 10 queda como prioritario en ese tipo de videos») | Lo decidió tras ver las pruebas cortas; ninguno de los dos se ha usado aún en una pieza real |
 
 ## 4. Registro de trabajos
 
@@ -258,6 +259,14 @@ Relación con otras skills:
 - **Regla candidata:** Antes de corregir una pieza ya entregada, releer el encargo por si fue aprobada; la corrección va en carpeta aparte y nunca encima
 - **Herramientas:** Claude Code, ffmpeg, EffectCraft 0.27.0 (CLI)
 
+### 2026-12-26 · banco-pruebas-videos-edicion · guille
+
+- **Qué se hizo:** QA de 8 análisis de videos de edición y de 16 pruebas cortas en FilmCraft; referencia nueva gramatica-cortes.md, FilmCraft documentado como probado en piezas cortas y abierto, y EffectCraft como motor prioritario para motion graphics por decisión del usuario
+- **Salió bien:** Contar de nuevo en cuántos videos sale cada técnica bajó una de regla a candidata; repetir las comprobaciones de la tabla de motores destapó dos afirmaciones falsas (reencuadre automático y transcripción)
+- **Salió mal / incidencia:** 2 de 16 pruebas fallaban: una tapaba el efecto con la voz y otra cambiaba tres cosas a la vez; están rehechas aparte. Nada se oyó ni se vio en tiempo real, y no hay pieza real en FilmCraft ni en EffectCraft
+- **Regla candidata:** En una comparación sin/con cambia una sola cosa y nada debe tapar lo que se compara
+- **Herramientas:** Claude Code, FilmCraft 0.21.1 (CLI), ffmpeg (medir)
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -289,3 +298,4 @@ Relación con otras skills:
 | Con un diseño ya aprobado, la versión principal respeta sus posiciones; la de zona segura se ofrece como alternativa explicando qué tapa la interfaz. Mostrar el video al usuario antes de lanzar más rondas de QA o arreglos | caso-grupo-agro-01 | candidata |
 | Cuando el usuario pide animación más profesional, rehacer solo las primeras escenas como muestra de estilo y esperar aprobación antes del video completo (candidata: una sola pieza) | caso-reel-04 | candidata |
 | Antes de corregir una pieza ya entregada, releer el encargo por si fue aprobada; la corrección va en carpeta aparte y nunca encima | banco-pruebas-videos-diseno | candidata |
+| En una comparación sin/con cambia una sola cosa y nada debe tapar lo que se compara | banco-pruebas-videos-edicion | candidata |

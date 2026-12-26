@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | 1.6.0 (`scripts/handshake.py` → `skill_version`) |
-| Última actualización | 2026-12-26 por guille (**12 principios de animación aprobados**: `references/principios-animacion.md`, V016; EffectCraft probado en 12 pruebas cortas). El mismo día: (**estilo de motion preferido del usuario**: `references/estilo-motion-preferido.md`, V015; se lee por defecto al crear un video). Antes: v1.6, 2026-11-14 (dirección y revisión por lentes, verify_entrega.py, music_edit.py) |
+| Última actualización | 2026-12-26 por guille (**EffectCraft, motor prioritario para motion graphics**; FilmCraft probado en piezas cortas; `references/gramatica-cortes.md`). El mismo día: (**12 principios de animación aprobados**: `references/principios-animacion.md`, V016; EffectCraft probado en 12 pruebas cortas). El mismo día: (**estilo de motion preferido del usuario**: `references/estilo-motion-preferido.md`, V015; se lee por defecto al crear un video). Antes: v1.6, 2026-11-14 (dirección y revisión por lentes, verify_entrega.py, music_edit.py) |
 | Skill principal / padre | ninguna (es la skill única de video) |
 | Llama a | `rea-reverse-engineer` (por porción, para entender una web/app de referencia); `video-aprender` (sub-skill: aprender de un link/archivo) |
 | La llaman | `video-aprender` (usa sus scripts); `direct-visual-design` y `seo-content-system` cuando el entregable es video |
@@ -40,6 +40,7 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 | HyperFrames `render --format mov` (ProRes 4444 con alfa) | **verificado** | 2026-11-09 | `yuva444p12le`, alfa 0 en la esquina; 240 fps + `tmix` funciona, pero como motion blur **deja copias fantasma del texto** (pieza real, 2026-12-26): usar desenfoque direccional solo en lo rápido |
 | earshot, reanimate, argo, huashu-motion y demás herramientas de las fuentes | **no instaladas** | 2026-11-09 | earshot: lo útil ya está reimplementado sin modelos; reanimate y argo no corren en Windows tal cual |
 | EffectCraft 0.27.0 (alfa), CLI sin ventana | **parcial** | 2026-12-26 | 12 principios probados y revisados por fotogramas (1080×1080, 24 fps); curvas iguales a `cubic-bezier`. Sin probar en una pieza real, con audio ni con 3D. Trampas en `references/principios-animacion.md` §3 |
+| FilmCraft 0.21.1 (alfa), CLI sin ventana | **parcial** | 2026-12-26 | 16 piezas cortas revisadas por fotogramas y medidas de audio. No transcribe, no abre `.mlt` y exporta 2–3 veces más lento que ffmpeg. Sin probar en una pieza real, a oído ni en la ventana (`references/engines-future.md`) |
 | CapCut / Canva / Premiere Pro / After Effects | sin probar | — | Stubs `not_configured` (`references/engines-future.md`); no prometer capacidades |
 | macOS / Linux | sin probar | — | Nada de la skill se ha ejecutado fuera de Windows; las rutas de `handshake.py` y el instalador `.ps1` son de Windows |
 
@@ -63,7 +64,9 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 - [ ] **v1.5.1, decisiones de Guille:** resolver los conflictos de `references/motion-recetas-y-camara.md` §9 (movimiento ocioso, deriva de cámara) con una pieza; **escuchar una muestra de Kokoro** (`voz_local.py`, voces `ef_dora`/`em_alex`/`em_santa`) y decidir para qué piezas sirve; confirmar la licencia del modelo Kokoro.
 - [ ] **v1.5:** el **hilo de Reddit** no se pudo leer (bloqueado): si Guille pega el texto, revisarlo y añadir sus hallazgos; leer `mexicat/pdoom-video` y `JohnHeibel/ClaudeAnimationBase` (MIT).
 - [ ] **v1.5.1:** probar los criterios de `glitch_scan.py` con material real. (El motion blur por 240 fps + `tmix` se probó el 2026-12-26: copias fantasma del texto, descartado.)
-- [ ] **EffectCraft frente a HyperFrames:** rehacer 10–12 s de una pieza aprobada en EffectCraft y comparar lado a lado; hasta entonces no se retira ningún motor.
+- [ ] **EffectCraft, primera pieza real:** el usuario ya lo eligió como prioritario para motion graphics; falta hacer 10–12 s de una pieza real y compararlos con HyperFrames. No se retira ningún motor.
+- [ ] **FilmCraft con videos reales** (decisión abierta del usuario): montar uno completo con voz y música, escucharlo y retocar el proyecto en la ventana.
+- [ ] **Gramática de cortes:** aplicarla en una pieza real, ajustar las cifras de partida y comparar a oído `tri` con `qsin` en las uniones de voz.
 - [ ] **Principios de animación (V016):** aplicarlos en una pieza de marca y anotar qué cifras se ajustan; confirmar con Guille el reparto por género del rebote.
 - [ ] **Estilo preferido (V015):** probarlo con una segunda pieza de otra marca y anotar qué se hereda bien; confirmar en un teléfono las zonas seguras y la compresión; saber su opinión sobre efectos y música.
 
