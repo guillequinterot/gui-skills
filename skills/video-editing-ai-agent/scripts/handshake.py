@@ -56,6 +56,18 @@ def has_module(name):
     return importlib.util.find_spec(name) is not None
 
 
+def audio_subskills():
+    """Que hay en este PC para video-voz, video-musica y video-efectos (solo mira archivos; no genera audio)."""
+    import voz
+    from _common import config_valor
+    ace = [config_valor("audio_cpp_musica_cli", "VEA_AUDIO_CPP_MUSICA_CLI"), config_valor("ace_step_model", "VEA_ACE_STEP_MODEL")]
+    return {
+        "voces_en_orden": [{"clave": v["clave"], "disponible": None if v["motor"] == "magnific" else not voz.faltantes(v)} for v in voz.VOCES],
+        "ace_step": all(p and os.path.exists(p) for p in ace),
+        "sfx_cc0": os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx-cc0", "manifest.json")),
+        "nota": "Sub-skills video-voz, video-musica, video-efectos (skills/<nombre>/SKILL.md). ElevenLabs va por Magnific y gasta creditos: avisar antes."}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project")
@@ -137,7 +149,7 @@ def main():
     }
     rec = "shotcut" if engines["shotcut_mcp"]["status"] == "ready" else ("ffmpeg" if ff.get("found") else "none")
     result = {
-        "skill_version": "1.6.0",
+        "skill_version": "1.7.0",
         "generated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "os": sys.platform,
         "python": sys.version.split()[0],
@@ -151,14 +163,15 @@ def main():
             "pymupdf": has_module("fitz"),
             "nota": "Sub-skill video-aprender: aprender de un link/archivo (clase, reunion, referencia); varios links -> aprender_lote.py; --glosario <dominio> (hotwords + correcciones); muestreo de fotogramas automatico si la pantalla no tiene estados estables. Instagram publico sin cookies. Sin PyMuPDF no se pueden leer PDF de diapositivas (--slides)."},
         "production": {
-            "scripts": {n: os.path.exists(os.path.join(scripts_dir, n)) for n in ("beat_grid.py", "motion_energy.py", "cut_dip.py", "self_eval.py", "carve_music.py", "hf_captions.py", "save_approved.py", "storyboard_lint.py", "frame_compare.py", "sync_audit.py", "align_script.py", "glitch_scan.py", "voz_local.py", "verify_entrega.py", "music_edit.py")},
+            "scripts": {n: os.path.exists(os.path.join(scripts_dir, n)) for n in ("beat_grid.py", "motion_energy.py", "cut_dip.py", "self_eval.py", "carve_music.py", "hf_captions.py", "save_approved.py", "storyboard_lint.py", "frame_compare.py", "sync_audit.py", "align_script.py", "glitch_scan.py", "voz_local.py", "verify_entrega.py", "music_edit.py", "voz.py", "musica.py", "musica_claude.py", "efectos.py")},
             "preflight": os.path.exists(os.path.join(os.path.dirname(scripts_dir), "references", "errores-conocidos-y-aciertos.md")),
             "approved_videos": approved,
             "voz_local": {"kokoro_dir": os.environ.get("VEA_KOKORO_DIR") or os.path.join(os.path.expanduser("~"), ".gui-skills", "kokoro"),
                           "modelo": os.path.exists(os.path.join(os.environ.get("VEA_KOKORO_DIR") or os.path.join(os.path.expanduser("~"), ".gui-skills", "kokoro"), "models", "kokoro-v1.0.onnx")),
                           "python_kokoro": os.path.exists(os.path.join(os.environ.get("VEA_KOKORO_DIR") or os.path.join(os.path.expanduser("~"), ".gui-skills", "kokoro"), "venv", "Scripts", "python.exe")),
-                          "nota": "Voz local gratis (Kokoro, kokoro-onnx MIT): ~/.gui-skills/kokoro/venv/Scripts/python scripts/voz_local.py guion.txt -o salida --align. Para borradores y tiempos; la voz de marca la decide una persona que escucha."},
+                          "nota": "Voz local gratis (Kokoro, kokoro-onnx MIT): ~/.gui-skills/kokoro/venv/Scripts/python scripts/voz_local.py guion.txt -o salida --align. Es el grupo 3 del orden de voces: ver audio y la sub-skill video-voz."},
             "nota": "Antes de una pieza nueva: leer references/errores-conocidos-y-aciertos.md y correr `python scripts/save_approved.py suggest --route R --format F`. Al cerrar una pieza APROBADA: `save_approved.py add` con la cita del usuario."},
+        "audio": audio_subskills(),
         "fonts": fonts,
         "future_engines": {k: "not_configured" for k in ["capcut", "canva", "premiere_pro", "after_effects"]},
         "recommended_engine": rec,

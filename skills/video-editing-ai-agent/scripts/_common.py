@@ -77,3 +77,15 @@ def memory_dir():
     if env:
         return env
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "memoria")
+
+
+def config_valor(clave, env=None):
+    """Ruta o ajuste propio de ESTE PC: $env > ~/.gui-skills/config.json[clave] > None. Nunca se escriben rutas personales en el repo."""
+    if env and os.environ.get(env):
+        return os.environ[env]
+    ruta = os.environ.get("GUI_SKILLS_CONFIG") or os.path.join(os.path.expanduser("~"), ".gui-skills", "config.json")
+    try:
+        with open(ruta, encoding="utf-8-sig") as f:
+            return json.load(f).get(clave)
+    except (OSError, ValueError):
+        return None

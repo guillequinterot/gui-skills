@@ -4,7 +4,9 @@
 - Voz manda. Música 10–14 dB por debajo de la voz mientras se habla; puede subir en la pantalla final sin voz. Programa −16…−14 LUFS, pico verdadero ≤ −1.5 dBFS.
 - No sidechain (bombea); usa automatización de volumen o EQ estático (voz: −6 dB a 1.8 kHz en la música, −2 dB a 350 Hz).
 - Fades de audio 30 ms en cortes; música con fundido de entrada corto y salida de 1.3–3 s.
-- Música de stock: **no existe en Magnific/Freepik** (sin audio en el catálogo). El usuario aporta el archivo o aprueba explícitamente audio generado por IA (Gemini/Magnific).
+- Música: la pista del usuario o, si no hay, la que genera la sub-skill [`video-musica`](../../video-musica/SKILL.md) (1 ACE-Step en local, 2 Claude con código). El stock de Magnific/Freepik no trae música.
+- Voz en off: sub-skill [`video-voz`](../../video-voz/SKILL.md). Efectos: [`video-efectos`](../../video-efectos/SKILL.md).
+- Al codificar AAC con ffmpeg 9.1 usa `-aac_tns 0`: sin él una mezcla salió con un pico de +3 dB. Mide el MP4 entregado.
 - Medir siempre; no adivinar.
 
 ## caso-video-02 Reel #02 (referencia real)
@@ -13,10 +15,10 @@
 - Resultado medido: habla −19.0 LUFS (mezcla), final −19.2 LUFS, pico −2.4 dBFS. (Algo bajo para Reels; subir mezcla +3–4 dB si se pide.)
 - Denoise RNNoise 0.9: pausas −2.5 dB, nivel típico −3 dB, voz −0.6 dB (`p10` por ventanas de 50 ms).
 
-## Prompt de música (entregar SIEMPRE con cada video, antes de exportar)
-Al terminar de armar un video, calcula la duración real (frames/fps) y da al usuario un prompt para generar la música (Gemini u otro). Pide `duración + 0.5–1 s` (se recorta y se hace fundido); indica la estructura por tiempos según el montaje (cambios de escena, revelado, CTA). Plantilla:
+## Prompt de música (solo si el usuario la va a generar fuera)
+Por defecto la música la genera `video-musica`. Si el usuario prefiere hacerla en otro servicio, calcula la duración real (frames/fps) y dale un prompt. Pide `duración + 0.5–1 s` (se recorta y se hace fundido); indica la estructura por tiempos según el montaje (cambios de escena, revelado, CTA). Plantilla:
 ```
-Create a <N>-second instrumental background track for a <plataforma> video from a home painting company (<marca>).
+Create a <N>-second instrumental background track for a <plataforma> video for <tipo de negocio> (<marca>).
 Style: <estilo>, <BPM>, major key, warm and confident. No vocals, no spoken words, no risers or cymbal crashes.
 Structure (<N> s total, sync to the edit):
 - 0:00–<t1>: <sección 1: p. ej. calm, sparse, leaves room for narration/visual>

@@ -82,6 +82,7 @@ Relación con otras skills:
 | 2026-11-09 | **Kokoro instalado** (voz local, entorno fuera del repo) y se resuelven los pendientes de v1.5 que dependían de Guille: leer lemo-opuscar y mg-styles-15, copiar la biblioteca CC0 de efectos, escribir `glitch_scan.py`, probar el alfa de HyperFrames. **earshot no se instala** (lo útil ya está reimplementado sin modelos) | Guille («haz todo lo apruebo e instalar kokoro») | Voz local gratis para borradores y tiempos; la voz de marca sigue en ElevenLabs hasta que Guille escuche una muestra |
 | 2026-12-26 | Los **12 principios de animación** pasan a regla (`references/principios-animacion.md`); sus cifras quedan como valores de partida de un solo autor. El conflicto con la regla de rebote queda anotado, con una propuesta por género. **Ningún motor se retira** por EffectCraft hasta una prueba revisada en una pieza real | Guille («los 12 fundamentos quedaron geniales»); el reparto por género es propuesta | Vio las 12 pruebas hechas en EffectCraft; su meta es pasar a la suite Craft |
 | 2026-12-26 | **EffectCraft es el motor prioritario para motion graphics**; la edición combina FilmCraft o Shotcut con HyperFrames y ffmpeg, y el motion se monta encima. **FilmCraft queda abierto** hasta probarlo con videos reales. Ningún motor se retira | Guille («a nivel de motion graphics brutal 10 de 10 queda como prioritario en ese tipo de videos») | Lo decidió tras ver las pruebas cortas; ninguno de los dos se ha usado aún en una pieza real |
+| 2026-12-26 | Audio en tres sub-skills (`video-voz`, `video-musica`, `video-efectos`) que la skill llama sola; orden de voces y de música del usuario; se levanta «no sintetizar música» (los efectos siguen sin sintetizarse) | Usuario | Las pidió tras oír muestras de voz y música |
 
 ## 4. Registro de trabajos
 
@@ -266,6 +267,14 @@ Relación con otras skills:
 - **Salió mal / incidencia:** 2 de 16 pruebas fallaban: una tapaba el efecto con la voz y otra cambiaba tres cosas a la vez; están rehechas aparte. Nada se oyó ni se vio en tiempo real, y no hay pieza real en FilmCraft ni en EffectCraft
 - **Regla candidata:** En una comparación sin/con cambia una sola cosa y nada debe tapar lo que se compara
 - **Herramientas:** Claude Code, FilmCraft 0.21.1 (CLI), ffmpeg (medir)
+
+### 2026-12-26 · banco-pruebas-audio · guille
+
+- **Qué se hizo:** v1.7: sub-skills video-voz, video-musica y video-efectos; scripts voz.py, musica.py, musica_claude.py y efectos.py; la skill de video las llama sola y pasa por contenido-sin-slop; voz_local en latino y Whisper con es
+- **Salió bien:** Orden de voces y de musica reproducido desde scripts y logs; revisar de musica detecta en la pieza real de ACE-Step la cola muda y el pico; 6 pruebas de audio pasan sin generar sonido
+- **Salió mal / incidencia:** Por pedido del usuario no se genero audio: voz.py, musica.py ace, --corregir y musica_claude.py quedan sin probar; las muestras de voz no usaron semilla y no se pueden repetir identicas
+- **Regla candidata:** ninguna
+- **Herramientas:** Claude Code, ffmpeg (solo medir), audio.cpp (solo ayuda), Python
 
 <!-- registro:fin -->
 
