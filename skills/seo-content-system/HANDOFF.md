@@ -254,6 +254,14 @@ Relación con otras skills del repo:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-keyword-research · guille
+
+- **Qué se hizo:** 1.10.0: modo exploración (diagnóstico o descubrimiento) y correcciones de la primera prueba real: métricas de Search Console sin pérdidas al deduplicar, procedencia de la SERP, tipo servicio y extractor de Search Console de solo lectura
+- **Salió bien:** Probar la skill en un sitio real mostró lo que las pruebas no veían, y explorar demanda y competidores en paralelo dio temas nuevos
+- **Salió mal / incidencia:** La 1.9.0 no ofrecía descubrimiento y el primer encargo quedó anclado en lo ya conocido; unir variantes perdía impresiones. Falta usar el modo exploración en una sesión nueva
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
