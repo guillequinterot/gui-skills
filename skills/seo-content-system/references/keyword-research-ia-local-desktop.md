@@ -2,7 +2,7 @@
 
 Documento de referencia para `seo-content-system` en Claude Code, Claude Desktop, ChatGPT Desktop con Codex, Codex CLI y Codex IDE cuando el agente dispone de acceso autorizado al equipo, archivos locales, comandos, procesos o servidores MCP locales.
 
-Fecha de revisión: 2026-08-26  
+Fecha de revisión: 2026-08-26 (vigencia parcial y procedimiento: 2026-12-26)  
 Revisión recomendada: trimestral o cuando cambien las capacidades de las plataformas.
 
 Para la frecuencia con la que repetir cada tipo de keyword research (fundacional, revisión de mapa, minería de oportunidad) y qué eventos deben adelantar una revisión, ver [keyword-research-cadence-and-triggers.md](keyword-research-cadence-and-triggers.md).
@@ -129,6 +129,22 @@ Si una capacidad no está comprobada, tratarla como no disponible. Continuar con
 
 No presentar volumen, CPC, dificultad o tráfico potencial como cifras exactas. Conservar proveedor, país, idioma, fecha y método.
 
+## Vigencia comprobada (2026-12-26)
+
+Solo se revisó lo de esta tabla; el resto de la referencia sigue con su fecha original.
+
+| Elemento | Estado | Fuente |
+|---|---|---|
+| Google Ads API | los **developer tokens se retiraron el 2026-09-09**; el nivel de acceso se gestiona en el proyecto de Google Cloud (Test, Explorer con 2.880 operaciones/día en producción, Basic con 15.000, Standard). No pedir ni configurar un developer token nuevo | [aviso](https://developers.google.com/google-ads/api/docs/api-policy/developer-token), [niveles](https://developers.google.com/google-ads/api/docs/api-policy/access-levels) |
+| Google Custom Search JSON API | cerrada a clientes nuevos; se apaga el 2027-01-01. No usar | [aviso](https://developers.google.com/custom-search/v1/overview) |
+| Bing Search APIs (Azure) | retiradas el 2025-08-11. No confundir con Bing Webmaster API | [aviso](https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement) |
+| Bing Webmaster API | usar REST/JSON; SOAP y POX tenían retiro el 2026-08-31 | [doc](https://learn.microsoft.com/en-us/bingwebmaster/) |
+| YouTube Data API | `search.list` tiene cupo propio de 100 llamadas/día; 10.000 unidades/día para el resto | [cuotas](https://developers.google.com/youtube/v3/determine_quota_cost) |
+| Google Trends API | alfa para pocos probadores, con solicitud | [anuncio](https://developers.google.com/search/blog/2025/07/trends-api) |
+| Ahrefs y Semrush por MCP | requieren plan de pago | [Ahrefs](https://docs.ahrefs.com/en/mcp/docs/introduction), [Semrush](https://developer.semrush.com/api/v4/semrush-mcp/overview/) |
+
+Qué se puede hacer sin pagar, con límites y comandos: [keyword-research-free-tools.md](keyword-research-free-tools.md).
+
 ## Fuentes oficiales y URLs
 
 ### Datos propios y medición
@@ -155,7 +171,7 @@ No presentar volumen, CPC, dificultad o tráfico potencial como cifras exactas. 
 - Ahrefs Webmaster Tools: [https://ahrefs.com/webmaster-tools](https://ahrefs.com/webmaster-tools)
 - Ahrefs MCP: [https://docs.ahrefs.com/en/mcp/docs/introduction](https://docs.ahrefs.com/en/mcp/docs/introduction)
 - Endpoint MCP de Ahrefs: [https://api.ahrefs.com/mcp/mcp](https://api.ahrefs.com/mcp/mcp)
-- Semrush MCP: [https://developer.semrush.com/api/v4/introduction/semrush-mcp/](https://developer.semrush.com/api/v4/introduction/semrush-mcp/)
+- Semrush MCP: [https://developer.semrush.com/api/v4/semrush-mcp/overview/](https://developer.semrush.com/api/v4/semrush-mcp/overview/)
 - Endpoint MCP de Semrush: [https://mcp.semrush.com/v2/mcp](https://mcp.semrush.com/v2/mcp)
 - SerpApi MCP: [https://serpapi.com/integrations/mcp](https://serpapi.com/integrations/mcp)
 - SE Ranking API: [https://seranking.com/api.html](https://seranking.com/api.html)
@@ -281,7 +297,16 @@ priority_score
 priority_reason
 status
 review_date
+verdict
+skip_reason
+serp_page_types
+serp_weakest_authority
+authority_metric
+seasonality
+buyer_persona
 ```
+
+`verdict` y `skip_reason` son el veredicto por keyword (`ir`, `quiza`, `saltar`, `sin_serp`) con su razón; en `assets/templates/keyword-veredicto.csv` son las columnas `veredicto`, `razon`, `tipos_serp`, `autoridad_mas_debil` y `metrica`. Ver [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
 
 Usar valores vacíos o `not_available` cuando una métrica no exista. No sustituir datos faltantes con estimaciones de la IA.
 
@@ -307,13 +332,17 @@ Cruzar páginas orgánicas con GA4 y conversiones. No tratar tráfico como éxit
 
 Usar Keyword Planner, Trends, Keyword Tool, Bing, competidores y fuentes sectoriales. Generar fan-out de definiciones, causas, comparaciones, pasos, costos, riesgos, excepciones y búsquedas locales. Tratar las ideas generadas por IA como hipótesis hasta contrastarlas.
 
+Procedimiento de expansión (modificadores antes y después, semilla + letras) y de limpieza (descartes con motivo, una sola fuente de volumen, variantes que no se suman): secciones 2 y 5 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md). Scripts: `scripts/kwr_expandir.py` y `scripts/kwr_limpiar.py`.
+
 ### 6. Validar SERP e intención
 
 Consultar resultados actuales para el país, idioma, ubicación y dispositivo relevantes. Registrar tipos de páginas dominantes, features, entidades, frescura, formato y solapamiento de resultados. No afirmar que la SERP revela exactamente el algoritmo interno.
 
+Con la SERP capturada en `keyword-serp.csv`, dar veredicto por keyword (`scripts/kwr_veredicto.py`) y revisarlo una persona. No raspar buscadores para llenarla.
+
 ### 7. Crear clústeres
 
-Agrupar consultas cuando esperan una respuesta sustancialmente similar, comparten intención y una sola página puede resolverlas. Separar cuando cambian entidad, formato, ubicación, profundidad o acción. Priorizar evidencia de solapamiento SERP sobre similitud léxica aislada.
+Agrupar consultas cuando esperan una respuesta sustancialmente similar, comparten intención y una sola página puede resolverlas. Separar cuando cambian entidad, formato, ubicación, profundidad o acción. Priorizar evidencia de solapamiento SERP sobre similitud léxica aislada; `scripts/kwr_serp_agrupar.py` cuenta las URL comunes contra un pilar.
 
 ### 8. Mapear URLs
 

@@ -9,6 +9,7 @@ tags:
 
 - Google Search
 - Medición
+- Keyword research sin pago
 - Datos estructurados y web
 - Lenguaje y accesibilidad
 - Plataformas de skills
@@ -37,6 +38,15 @@ tags:
 - Search Console API: https://developers.google.com/webmaster-tools
 - Microsoft Clarity: https://learn.microsoft.com/clarity/
 - Google Trends: https://trends.google.com/trends/
+
+## Keyword research sin pago
+Límites, precios y estado de cada herramienta, con su fecha de comprobación (2026-12-26): [keyword-research-free-tools.md](keyword-research-free-tools.md). Es la única copia de esas cifras; revisarlas allí.
+
+- Search Console API, límites: https://developers.google.com/webmaster-tools/limits
+- Google Ads API, niveles de acceso: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+- Keyword Planner, métricas históricas: https://support.google.com/google-ads/answer/3022575
+- Wikimedia, límites de API: https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits
+- Condiciones de Google: https://policies.google.com/terms
 
 ## Datos estructurados y web
 

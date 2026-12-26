@@ -1,0 +1,9 @@
+{
+  "_comentario": "Parametros INVENTADOS del ejemplo. En un proyecto real los decide su responsable.",
+  "tipo_sitio": "contenido",
+  "autoridad_max_debil": 30,
+  "metrica": "DR",
+  "top_n_debil": 5,
+  "proporcion_domina": 0.6,
+  "volumen_min": ""
+}

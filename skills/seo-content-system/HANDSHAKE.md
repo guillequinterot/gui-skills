@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 1.8.0 |
-| Última actualización | 2026-11-08 (1.8.0: línea de producción de artículos de blog y schema en un solo bloque @graph OBLIGATORIO, con kit y puerta; antes, 2026-10-30: 1.7.0: metodología de SEO Skills integrada: auditoría con puntuación, robots.txt, HTML renderizado, title y metadescripción, imágenes, enlazado y clústeres; antes, 2026-10-29: 1.6.0: puerta SEO para sitios de servicios y páginas nuevas, derivada de una auditoría real; antes, 2026-10-23: 1.5.0: segunda y tercera pasada ClickUp + Obsidian + Drive/Sheets integradas; hosted regenerada; decisiones pendientes de Guille resueltas; publicada. ClickUp sigue pendiente por el tope diario del conector) |
+| Versión | 1.9.0 |
+| Última actualización | 2026-12-26 (1.9.0: keyword research avanzado: SERP y competidores, veredicto por keyword, herramientas sin pago y scripts `kwr_*.py`; sin probar en un proyecto real; antes, 2026-11-08, 1.8.0: línea de producción de artículos de blog y schema en un solo bloque @graph OBLIGATORIO, con kit y puerta; antes, 2026-10-30: 1.7.0: metodología de SEO Skills integrada: auditoría con puntuación, robots.txt, HTML renderizado, title y metadescripción, imágenes, enlazado y clústeres; antes, 2026-10-29: 1.6.0: puerta SEO para sitios de servicios y páginas nuevas, derivada de una auditoría real; antes, 2026-10-23: 1.5.0: segunda y tercera pasada ClickUp + Obsidian + Drive/Sheets integradas; hosted regenerada; decisiones pendientes de Guille resueltas; publicada. ClickUp sigue pendiente por el tope diario del conector) |
 | Skill principal / padre | ninguna (es skill de primera capa para todo contenido; `web-go-high-level-ia` y `rea-reverse-engineer` son sus sub-skills / apoyo) |
 | Llama a | `web-go-high-level-ia` (SEO dentro del constructor de GoHighLevel), `rea-reverse-engineer` (entender competidores), `screaming-frog-seo` (externa y opcional, no está en gui-skills) |
 | La llaman | `web-go-high-level-ia`, `direct-visual-design` (cuando el diseño implica textos, metadatos o schema) |
@@ -36,6 +36,10 @@
 | Search Console / GA4 / Clarity / Bing | sin probar | — | Solo si el usuario los conecta; en entornos web, por exportación a Google Sheets |
 | `screaming-frog-seo` (skill + MCP `sf_*`) | sin probar | — | Externa y opcional; no viene en gui-skills. Sin ella, pedir exportación CSV/XLSX |
 | Herramientas de keywords de pago | no aplica | — | No hay ninguna contratada ni conectada |
+| `scripts/kwr_expandir.py`, `kwr_limpiar.py`, `kwr_serp_agrupar.py`, `kwr_veredicto.py` | verificado con datos inventados | 2026-12-26 | `test_kwr.py` pasa en Windows (Python 3.12) y la cadena corre con `assets/examples/kwr/`. No consultan buscadores. **Sin probar con un proyecto real ni contrastados con los veredictos de una persona** |
+| `scripts/kwr_fuentes_gratis.py` | verificado | 2026-12-26 | Una petición real a Google Trends RSS (`geo=CO`) y dos artículos a Wikimedia Pageviews. No dan volumen de búsquedas |
+| Keyword Tool invitado (`mcp.keywordtool.io/guest`) | responde; no conectado como MCP | 2026-12-26 | Handshake y cupo confirmados por HTTP (60/h, 120/día por dirección de red). Una consulta en español para Colombia (revisión de herramientas) dio sugerencias sin volumen. Tercero: no enviarle datos de clientes |
+| Conectores MCP de Search Console, SerpApi, HasData, Bing Webmaster | sin probar | — | Solo documentación; exigen cuenta del dueño. No se instaló ninguno |
 
 Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 
@@ -49,6 +53,8 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 ## Pendientes abiertos
 - [ ] **(2026-11-08) Probar la fusión de schema en un WordPress vivo:** `assets/blog-kit/wordpress-schema-unico.php` está escrito pero no instalado en ningún sitio real. En el caso de origen, los 16 artículos publicados siguen con 3 bloques JSON-LD (el del plugin de SEO, FAQPage y VideoObject) hasta que el dueño apruebe instalarlo; el verificador lo dice («hay 3 bloques»). Al instalarlo: correr `check_schema_single_block.py` sobre una entrada, validar FAQPage y VideoObject en la prueba de resultados enriquecidos de Google y anotar aquí el resultado.
 
+- [ ] **(2026-12-26) Probar el keyword research en un proyecto real pequeño:** capturar la SERP de 10 a 20 keywords, correr `kwr_serp_agrupar.py` y `kwr_veredicto.py` y comparar con el criterio de una persona; con eso ajustar `proporcion_domina`, `urls_comunes_separar` y las razones de descarte.
+- [ ] **(2026-12-26) Decisión del dueño:** conectar o no Search Console (conector de terceros), SerpApi y Keyword Tool invitado (`references/keyword-research-free-tools.md`).
 - [ ] Invocar la skill en una sesión nueva tras la migración al repo y confirmar que el Paso 0 lee HANDOFF/HANDSHAKE y `memoria/` — nunca se ha corrido así.
 - [ ] Probar `research_update.py` contra las fuentes oficiales reales y `scheduler.py install` en macOS/Linux/Windows.
 - [ ] Revisión del 2026-11-25: contrastar el experimento de lenguaje natural frente a optimizado cuando se publiquen las fases con Claude, ChatGPT, Perplexity y Deepseek, y revisar la volatilidad de las cifras de citación de terceros.

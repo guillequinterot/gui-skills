@@ -28,6 +28,8 @@ projects: []
 - Journey:
 - Necesidad:
 - Objeción:
+- Veredicto de la keyword y razón:
+- Composición de la SERP (tipos, elementos) y debilidades del top 10:
 
 ## Respuesta
 

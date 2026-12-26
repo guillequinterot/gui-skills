@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.5.0, huella 1492219443a2). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.9.0, huella 9c3a32c41f18). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Estrategia, arquitectura y keyword research
 
@@ -173,6 +173,8 @@ Dos consultas pertenecen al mismo clúster cuando:
 
 Separarlas cuando exigen un formato, entidad, ubicación, profundidad o acción diferente.
 
+Para decidirlo con evidencia, comparar el top 10: con muchas URL comunes (la skill usa 3 o 4) es una página; con casi ninguna, dos; en el caso intermedio **decide una persona**. Una frase más larga con la misma SERP («falsa long tail») no es más fácil ni merece URL propia. Detalle y script: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+
 ## Priorización
 
 Usar una puntuación explicable, por ejemplo:
@@ -183,6 +185,8 @@ Prioridad = valor de negocio + evidencia de demanda + ajuste estratégico
 ```
 
 No convertir umbrales como KD < 40 o volumen > 100 en reglas universales. Ajustar al mercado, autoridad, ticket, margen y madurez del sitio.
+
+Vista opcional, que no sustituye la anterior: viabilidad = competencia × visibilidad × rentabilidad (1 a 3, siendo 3 lo favorable; `assets/templates/keyword-viabilidad.csv`). Mostrar por separado el **tamaño** de la oportunidad y si es **ganable**: no son lo mismo.
 
 ## Canibalización
 
@@ -255,12 +259,12 @@ Origen: skill `keyword-cluster` de `seo-skills.com` (Jorge Jaramillo), reformula
 - **Sin sitio o sin la keyword en el sitio** no es un error: todos los clústeres salen como "hueco" y el entregable es la arquitectura de páginas por crear.
 
 ### Agrupar y corregir
-Un agrupamiento léxico automático (normalizar minúsculas, tildes, palabras vacías y plurales; fusionar por tokens contenidos o por similitud de Jaccard, umbral inicial 0,5; pilar = la keyword de mayor volumen) **no entiende significado**. La persona corrige:
+Un agrupamiento léxico automático (normalizar minúsculas, tildes, palabras vacías y plurales; fusionar por tokens contenidos o por similitud de Jaccard, umbral inicial 0,5; pilar = la de mayor volumen entre las más genéricas) **no entiende significado**. La persona corrige:
 
 1. Fusionar sinónimos y variantes que se separaron.
 2. Separar falsos amigos y clústeres con **intenciones mezcladas**: una consulta transaccional y una informativa no comparten página.
 3. Confirmar la intención de cada clúster (informacional, comercial, transaccional, navegacional). Los clústeres "genéricos" son términos amplios: decidir con el contexto del negocio.
-4. Pilar y apoyo: el término más amplio y de mayor volumen es el pilar; el resto son subtemas o secciones. **Una página por intención, no por keyword.**
+4. Pilar y apoyo: el pilar es el de mayor volumen **entre los términos más genéricos** (una frase larga con más volumen no desplaza al término amplio); el resto son subtemas o secciones. **Una página por intención, no por keyword.**
 5. Si hay duda entre fusionar y separar, **separar** y anotarlo.
 6. Si el usuario aporta los 10 primeros resultados por keyword, fusionar los clústeres que comparten 3 o 4 URLs o más. Sin esos datos, no simularlos.
 
@@ -269,7 +273,7 @@ Un agrupamiento léxico automático (normalizar minúsculas, tildes, palabras va
 |---|---|---|
 | Cubierto | Hay una página adecuada | Optimizar la existente (title, H1, secciones para términos de apoyo) |
 | Parcial | Hay algo cercano | Ampliar el contenido o rehacer la página más próxima |
-| Hueco | No hay página | Crear (tipo: categoría, producto, guía, comparación o landing; slug propuesto) |
+| Hueco | No hay página | Crear (tipo: categoría, producto, guía, comparación, landing, herramienta gratis o video, según lo que muestre la SERP; slug propuesto) |
 | Canibalización | Varias páginas compiten por el pilar | Elegir una canónica, consolidar o diferenciar por intención (ver "Canibalización" arriba) |
 
 Orden de acciones: **crear, consolidar, optimizar**, según volumen × intención × esfuerzo.
@@ -815,6 +819,7 @@ Origen: el Doc interno "Onboarding SEO" y unas 60 tareas de auditoría leídas a
 Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md` (ver `technical-audit-by-finding.md`).
 
 ## 3. Keyword research inicial
+- Antes de buscar, encuadrar: sitio nuevo, existente o una sola intención; por perfil de comprador, dolor, motivación, forma de monetizar y viabilidad; qué acción deja dinero. Procedimiento completo: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
 - Se parte de una semilla genérica más el país. Se sacan las relacionadas y las **preguntas**.
 - Columnas mínimas: `KW · Volumen mensual · Dificultad`. Se colorean las que tienen buena relación volumen/dificultad.
 - **Cuatro tipos de KWR** (cada uno va a una pestaña):
@@ -828,7 +833,7 @@ Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md`
 ## 4. Análisis de competidores en 7 pasos
 1. Mirar la SERP local de las keywords principales para saber quién compite de verdad en el buscador, que no siempre es quien el cliente cree.
 2. Hacer un overview de dominio por competidor: keywords top, tráfico estimado, backlinks y dominios de referencia.
-3. Limpiar la lista: quitar marketplaces, medios y directorios que no compiten por el mismo servicio.
+3. Limpiar la lista: quitar marketplaces, medios y directorios que no compiten por el mismo servicio. Separar en dos niveles: **grandes** (se estudia su arquitectura) y **de tu liga** (se disputa su tráfico); desde uno débil, mirar quién compite con él y repetir.
 4. **Keyword gap**: qué keywords tienen ellos y nosotros no.
 5. Perfilar los sitios que enlazan a la competencia, que son la base de la prospección de link building.
 6. Armar la matriz: índice, un dashboard por competidor y una carpeta de evidencias.
