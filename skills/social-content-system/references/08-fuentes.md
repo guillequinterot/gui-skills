@@ -17,15 +17,16 @@ Revisadas el **2026-12-26**. Las plataformas cambian: volver a abrir la fuente a
 | Tasa de salto: vistas que se saltan en los primeros 3 segundos | oficial (3-dic-2025) | [Meta for Developers](https://developers.facebook.com/blog/post/2025/12/03/instragram-api-updates/) |
 | Sticker de enlace en historias para todas las cuentas | oficial (2021); una ayuda de Meta, vista en resumen, advierte que puede faltar en Japón y Europa | [Instagram](https://about.instagram.com/blog/announcements/expanding-sharing-links-in-stories-to-everyone) |
 | Hasta cinco enlaces en el perfil | prensa (abril de 2023) | [TechCrunch](https://techcrunch.com/2023/04/18/instagram-takes-on-linktree-and-others-with-support-for-up-to-5-links-in-bio/) |
-| Enlaces en posts y reels solo con Meta One: 8, 16 o 24 al mes según el plan. Disponibilidad por país: **sin verificar** | resumen | [Ayuda de Meta](https://www.meta.com/help/subscriptions/1121274400471172/) |
-| Recoger datos de forma automática exige permiso | resumen | [Condiciones de uso](https://help.instagram.com/581066165581870) |
+| En posts y reels el enlace se pone con «Añadir enlace» (Add link), que exige pie escrito; solo cuentas públicas elegibles (no adolescentes) con Meta One Advanced, Expert o Max: 8, 16 o 24 al mes. No dice que una URL escrita en el pie se vuelva enlace. Disponibilidad por país: **sin verificar** | oficial (actualizada el 9-dic-2026) | [Ayuda de Meta](https://www.meta.com/help/subscriptions/1121274400471172/) |
+| Recoger datos de forma automática exige permiso expreso | oficial | [Condiciones de uso](https://help.instagram.com/581066165581870) |
 
 ## TikTok
 
 | Afirmación | Nivel | Fuente |
 |---|---|---|
 | Creator Search Insights muestra temas muy buscados y temas con pocos videos, en «regiones selectas» | oficial (marzo de 2024). Colombia y otros países: **sin verificar** | [TikTok](https://newsroom.tiktok.com/creator-search-insights?lang=en) |
-| Prohíbe extraer datos de la plataforma, a mano o con robots, sin autorización escrita | oficial | [Condiciones](https://www.tiktok.com/legal/page/row/terms-of-service/en) |
+| **Vigente** (actualizada el 1-dic-2025; cuentas fuera de EE. UU., EEE, Reino Unido, Suiza e India): prohíbe usar scripts automáticos para recoger datos o interactuar. No menciona mirar y anotar a mano | oficial | [Condiciones vigentes](https://www.tiktok.com/legal/terms-of-service-row-archive) |
+| **Desde el 14-ene-2027** (misma región): prohíbe extraer (*scrape or crawl*) datos o contenido **a mano** o con robots sin aprobación escrita; no define el término | oficial | [Condiciones nuevas](https://www.tiktok.com/legal/page/row/terms-of-service/en) |
 | En **anuncios**: propuesta en los primeros 3 segundos y gancho en los primeros 6 | oficial, no aplica a contenido orgánico | [Ayuda de anuncios](https://ads.tiktok.com/help/article/creative-best-practices?lang=en) |
 | Requisitos para el enlace del perfil | **sin verificar**: las guías de terceros se contradicen y la ayuda oficial no cargó | |
 

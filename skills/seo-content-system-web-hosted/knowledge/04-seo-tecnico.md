@@ -50,7 +50,7 @@ Revisar:
 
 Robots.txt controla rastreo, no garantiza desindexación.
 
-Para la capa específica de bots de IA (distinción entrenamiento vs. recuperación, user-agents concretos como GPTBot/ClaudeBot/PerplexityBot/OAI-SearchBot/Google-Extended, y el estándar `llms.txt`), ver [ai-crawler-access-and-llms-txt.md](ai-crawler-access-and-llms-txt.md) — es habitual que un firewall o plugin de seguridad heredado bloquee estos bots sin que nadie lo note.
+Para la capa específica de bots de IA (distinción entrenamiento vs. recuperación, user-agents concretos como GPTBot/ClaudeBot/PerplexityBot/OAI-SearchBot/Google-Extended, y el estándar `llms.txt`), ver [ai-crawler-access-and-llms-txt.md](04-seo-tecnico.md) — es habitual que un firewall o plugin de seguridad heredado bloquee estos bots sin que nadie lo note.
 
 ## Indexación
 
@@ -123,18 +123,18 @@ Antes y después:
 ## Ampliación [ClickUp 2]: casos de indexación y lanzamiento
 
 - **Página subida como código a mano y que no se indexa:** montarla **dentro del CMS** para que entre al sitemap y a los módulos. Checklist previa a publicar una página fuera del CMS: ¿entra al sitemap?, ¿noindex o robots?, ¿canonical?, ¿se solicitó la indexación?, ¿la puede administrar el equipo?
-- **SPA y render:** validar con «ver código fuente» y no con el inspector; **404 real frente a soft-404**; quitar el noindex de producción el día de salida. Checklist completa en [launch-checklist-new-site.md](launch-checklist-new-site.md).
-- **Categorías de blog vacías indexables:** riesgo de contenido delgado; documentar el criterio. Ver [on-page-metadata-and-urls.md](on-page-metadata-and-urls.md).
-- **Rendimiento:** una sola pasada no es concluyente (tres como mínimo); los datos de campo tardan ~28 días en reflejar un cambio; **servidor primero** (hosting → caché → base de datos) antes de optimizar imágenes y CLS. Orden de ataque y esqueleto del plan en [ecommerce-seo-multicountry.md](ecommerce-seo-multicountry.md).
+- **SPA y render:** validar con «ver código fuente» y no con el inspector; **404 real frente a soft-404**; quitar el noindex de producción el día de salida. Checklist completa en [launch-checklist-new-site.md](04-seo-tecnico.md).
+- **Categorías de blog vacías indexables:** riesgo de contenido delgado; documentar el criterio. Ver [on-page-metadata-and-urls.md](03-on-page-y-datos-estructurados.md).
+- **Rendimiento:** una sola pasada no es concluyente (tres como mínimo); los datos de campo tardan ~28 días en reflejar un cambio; **servidor primero** (hosting → caché → base de datos) antes de optimizar imágenes y CLS. Orden de ataque y esqueleto del plan en [ecommerce-seo-multicountry.md](04-seo-tecnico.md).
 - **Seguridad e i18n:** cabeceras (CSP primero en Report-Only, HSTS, `X-Content-Type-Options`, `X-Frame-Options`), protección XSS/CSRF, librerías sin vulnerabilidades conocidas, `<html lang>` correcto por idioma y `hreflang` para evitar duplicados entre idiomas.
 - **Sitemap y robots** (tarea corta): solo páginas esenciales indexables, actualización automática, enviar a Search Console y revisar el informe de estado, robots que controle lo no relevante y declare el sitemap.
-- Trampas de medición y de WordPress con constructores visuales: [measurement-traps-and-diagnosis.md](measurement-traps-and-diagnosis.md) y [wordpress-technical-audit-checklist.md](wordpress-technical-audit-checklist.md).
+- Trampas de medición y de WordPress con constructores visuales: [measurement-traps-and-diagnosis.md](07-medicion-y-decisiones.md) y [wordpress-technical-audit-checklist.md](04-seo-tecnico.md).
 
 
 ## Detalle por tema (SEO Skills, 2026-10-30)
-- Sintaxis, coincidencia de reglas, auditoría y generación de `robots.txt`: [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md).
-- HTML renderizado para sitios con JavaScript y comparación con el HTML inicial: [rendered-html-crawl.md](rendered-html-crawl.md).
-- Auditoría general con categorías, pesos y puntuación: [audit-scoring-and-weights.md](audit-scoring-and-weights.md).
+- Sintaxis, coincidencia de reglas, auditoría y generación de `robots.txt`: [robots-txt-audit-and-generation.md](04-seo-tecnico.md).
+- HTML renderizado para sitios con JavaScript y comparación con el HTML inicial: [rendered-html-crawl.md](04-seo-tecnico.md).
+- Auditoría general con categorías, pesos y puntuación: [audit-scoring-and-weights.md](04-seo-tecnico.md).
 
 ---
 
@@ -142,7 +142,7 @@ Antes y después:
 
 # Lineamientos de SEO Técnico, Indexación y Resultados Enriquecidos
 
-> Documento marco aportado por el mantenedor de la skill el 2026-08-12, incorporado como referencia estable de la skill `seo-content-system`. Es un documento marco y guía técnica general de estándares SEO diseñada para su implementación en cualquier sitio web o e-commerce. Se conserva verbatim como fuente de reglas técnicas; para aplicarlo a un proyecto concreto, cruzar con [technical-seo-and-indexability.md](technical-seo-and-indexability.md), [on-page-metadata-and-urls.md](on-page-metadata-and-urls.md), [image-seo-and-accessibility.md](image-seo-and-accessibility.md) y [structured-data-and-search-features.md](structured-data-and-search-features.md), que cubren el mismo terreno con más contexto editorial. Primera aplicación real: `caso-web-biotech-01` (ver el registro de trabajos de `HANDOFF.md`).
+> Documento marco aportado por el mantenedor de la skill el 2026-08-12, incorporado como referencia estable de la skill `seo-content-system`. Es un documento marco y guía técnica general de estándares SEO diseñada para su implementación en cualquier sitio web o e-commerce. Se conserva verbatim como fuente de reglas técnicas; para aplicarlo a un proyecto concreto, cruzar con [technical-seo-and-indexability.md](04-seo-tecnico.md), [on-page-metadata-and-urls.md](03-on-page-y-datos-estructurados.md), [image-seo-and-accessibility.md](03-on-page-y-datos-estructurados.md) y [structured-data-and-search-features.md](03-on-page-y-datos-estructurados.md), que cubren el mismo terreno con más contexto editorial. Primera aplicación real: `caso-web-biotech-01` (ver el registro de trabajos de `HANDOFF.md`).
 
 Este manual establece los criterios de rastreabilidad, indexabilidad, arquitectura de información, rendimiento (Performance), internacionalización y marcado de datos estructurados para maximizar la visibilidad orgánica en buscadores y la generación de resultados enriquecidos (Rich Results).
 
@@ -323,7 +323,7 @@ Integrar los esquemas globales de entidad de negocio (Organization) y funcionali
 }
 ```
 
-**Nota de aplicación:** `review`/`aggregateRating` solo si existen reseñas reales verificables — nunca inventar calificaciones o conteos de reseñas para calificar a rich results. `price`/`availability` deben reflejar el precio y estado real del catálogo (ver [source-verification-and-evidence.md](source-verification-and-evidence.md)).
+**Nota de aplicación:** `review`/`aggregateRating` solo si existen reseñas reales verificables — nunca inventar calificaciones o conteos de reseñas para calificar a rich results. `price`/`availability` deben reflejar el precio y estado real del catálogo (ver [source-verification-and-evidence.md](08-fuentes-y-gobernanza.md)).
 
 ## 5. Rendimiento Técnico (Performance), Renderizado y Core Web Vitals
 
@@ -415,14 +415,14 @@ La versión que se entrega a desarrollo (7 bloques y checklist *Categoría · Í
 
 ## Principio
 
-Ninguna estrategia de contenido, Densidad de Señales o schema markup produce efecto si la infraestructura técnica bloquea el acceso de los bots de IA desde el origen. Esta es la capa que se revisa **antes** de cualquier trabajo editorial: de nada sirve construir señales si la puerta técnica está cerrada. Complementa el rastreo genérico ya cubierto en [technical-seo-and-indexability.md](technical-seo-and-indexability.md) con la capa específica de bots de IA, que ese archivo no distingue.
+Ninguna estrategia de contenido, Densidad de Señales o schema markup produce efecto si la infraestructura técnica bloquea el acceso de los bots de IA desde el origen. Esta es la capa que se revisa **antes** de cualquier trabajo editorial: de nada sirve construir señales si la puerta técnica está cerrada. Complementa el rastreo genérico ya cubierto en [technical-seo-and-indexability.md](04-seo-tecnico.md) con la capa específica de bots de IA, que ese archivo no distingue.
 
 ## Estado de la evidencia
 
 | Afirmación | Estado | Origen |
 |---|---|---|
 | Existen bots de IA diferenciados por función (entrenamiento vs. recuperación) con nombres de user-agent específicos | Confirmado, documentado por los propios proveedores (OpenAI, Anthropic, Google) | Documentación pública de cada proveedor |
-| Bloquear un bot de entrenamiento tiene efecto retardado (meses); bloquear uno de recuperación tiene efecto inmediato | Consistente con cómo funcionan ambos mecanismos (ver distinción entrenamiento/recuperación en [ai-citation-and-geo-playbook.md](ai-citation-and-geo-playbook.md)) | Framework Los Creativos, coherente con arquitectura conocida de los sistemas |
+| Bloquear un bot de entrenamiento tiene efecto retardado (meses); bloquear uno de recuperación tiene efecto inmediato | Consistente con cómo funcionan ambos mecanismos (ver distinción entrenamiento/recuperación en [ai-citation-and-geo-playbook.md](05-geo-y-citacion-ia.md)) | Framework Los Creativos, coherente con arquitectura conocida de los sistemas |
 | `llms.txt` es un estándar propuesto por Jeremy Howard en 2024 | Confirmado, es un hecho verificable de la comunidad técnica | Propuesta pública de Jeremy Howard, 2024 |
 | Adopción de `llms.txt` cercana al 10% entre sitios corporativos | **Cifra sin fuente identificable** citada por el artículo como "estimaciones recientes del sector" | Los Creativos, sin cita primaria — tratar como estimación no verificada |
 | Casos y cifras de bloqueo (340 intentos de GPTBot, "casi la mitad de las empresas auditadas bloquean algún bot sin saberlo") | Anécdota/caso ilustrativo y cifra de la propia cartera de clientes de Los Creativos | Los Creativos, dato interno no auditable externamente |
@@ -440,7 +440,7 @@ Distinción operativa central, ya alineada con "entrenamiento vs. recuperación"
 - `OAI-SearchBot` (OpenAI)
 - `PerplexityBot` (Perplexity)
 - `ChatGPT-User` (agente de usuario cuando una persona pide a ChatGPT que visite una URL)
-- `Claude-SearchBot` y `Claude-User` (Anthropic: búsqueda y agente de usuario), `Perplexity-User`, `DuckAssistBot`: nombres tomados de la lista de `seo-skills.com` (2026-10-30), por verificar en la documentación de cada proveedor. Lista completa de 22 bots en [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md).
+- `Claude-SearchBot` y `Claude-User` (Anthropic: búsqueda y agente de usuario), `Perplexity-User`, `DuckAssistBot`: nombres tomados de la lista de `seo-skills.com` (2026-10-30), por verificar en la documentación de cada proveedor. Lista completa de 22 bots en [robots-txt-audit-and-generation.md](04-seo-tecnico.md).
 
 **Postura por tipo de negocio (criterio, no regla universal):** una empresa cuyo contenido *es* el producto (medio, proveedor de datos) puede considerar bloquear bots de entrenamiento mientras deja abiertos los de recuperación, protegiendo propiedad intelectual sin perder visibilidad conversacional. Una empresa que vende productos o servicios normalmente gana más dejando ambos grupos sin restricción, porque su objetivo es visibilidad máxima, no protección editorial.
 
@@ -471,7 +471,7 @@ User-agent: Google-Extended
 Disallow: /
 ```
 
-Sintaxis, reglas de coincidencia (gana el patrón más largo; en empate, `Allow`), lista de bots y puntuación en [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md).
+Sintaxis, reglas de coincidencia (gana el patrón más largo; en empate, `Allow`), lista de bots y puntuación en [robots-txt-audit-and-generation.md](04-seo-tecnico.md).
 
 **Paso 3 — Mantener rutas sensibles bloqueadas para todos los bots por igual** (paneles administrativos, áreas de cliente, contenido interno) — abrir la puerta a la IA no implica exponer lo que ninguna audiencia externa debería consultar. Ojo: robots.txt es público; la protección real de esas rutas va en el servidor.
 
@@ -485,7 +485,7 @@ Estándar propuesto por Jeremy Howard en 2024: un archivo Markdown simple en la 
 
 Contenido básico: nombre de la empresa, descripción breve, enlaces organizados a las secciones más importantes (casos de éxito, servicios principales, contenido educativo destacado).
 
-**No reemplaza nada, complementa:** `robots.txt` abre la puerta de acceso; `llms.txt` orienta la atención una vez adentro; el schema markup (ver [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md)) confirma el significado exacto de cada pieza. Los tres trabajan juntos.
+**No reemplaza nada, complementa:** `robots.txt` abre la puerta de acceso; `llms.txt` orienta la atención una vez adentro; el schema markup (ver [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md)) confirma el significado exacto de cada pieza. Los tres trabajan juntos.
 
 La cifra de adopción ("~10% de sitios corporativos") no tiene fuente primaria identificable en el artículo — tratarla como estimación de sector sin verificar, útil para argumentar oportunidad temprana pero no para citar como dato duro frente a un cliente.
 
@@ -542,7 +542,7 @@ Fuente primaria: [Checklist técnico para que los motores de IA puedan rastrear 
 - Reglas
 - Errores frecuentes
 
-Este archivo es el detalle de sintaxis y evaluación. La **postura de negocio** sobre bots de IA (entrenamiento frente a recuperación) y el archivo `llms.txt` están en [ai-crawler-access-and-llms-txt.md](ai-crawler-access-and-llms-txt.md); el rastreo en general, en [technical-seo-and-indexability.md](technical-seo-and-indexability.md).
+Este archivo es el detalle de sintaxis y evaluación. La **postura de negocio** sobre bots de IA (entrenamiento frente a recuperación) y el archivo `llms.txt` están en [ai-crawler-access-and-llms-txt.md](04-seo-tecnico.md); el rastreo en general, en [technical-seo-and-indexability.md](04-seo-tecnico.md).
 
 ## Tres modos
 
@@ -556,7 +556,7 @@ Los tres terminan en un informe con el archivo actual, el propuesto y la evidenc
 
 ## Estado de la evidencia
 
-Sintaxis y reglas de coincidencia: RFC 9309 y la documentación de Google sobre robots.txt (fuentes primarias; ver [official-source-register.md](official-source-register.md)). La **lista de bots** y el **sistema de puntuación** vienen de la skill `robots` de `seo-skills.com` (Jorge Jaramillo, consultada el 2026-10-30; el repositorio no declara licencia, por eso aquí está reformulado). La lista de user-agents **no se verificó** contra la documentación de cada proveedor: antes de bloquear un bot en un cliente real, confirmar su nombre y su función en la documentación del proveedor, porque los nombres cambian.
+Sintaxis y reglas de coincidencia: RFC 9309 y la documentación de Google sobre robots.txt (fuentes primarias; ver [official-source-register.md](08-fuentes-y-gobernanza.md)). La **lista de bots** y el **sistema de puntuación** vienen de la skill `robots` de `seo-skills.com` (Jorge Jaramillo, consultada el 2026-10-30; el repositorio no declara licencia, por eso aquí está reformulado). La lista de user-agents **no se verificó** contra la documentación de cada proveedor: antes de bloquear un bot en un cliente real, confirmar su nombre y su función en la documentación del proveedor, porque los nombres cambian.
 
 ## Datos que hay que reunir
 
@@ -606,7 +606,7 @@ Solo sirve para decidir qué bloquear. No se escribe un grupo por cada bot.
 | Búsqueda y agente de usuario de IA (7) | OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot |
 | Buscadores (2) | Googlebot, Bingbot |
 
-Recordatorio de la distinción de fondo (detalle en [ai-crawler-access-and-llms-txt.md](ai-crawler-access-and-llms-txt.md)): bloquear un bot de **entrenamiento** tiene efecto diferido; bloquear uno de **búsqueda o de agente de usuario** corta la visibilidad conversacional de inmediato.
+Recordatorio de la distinción de fondo (detalle en [ai-crawler-access-and-llms-txt.md](04-seo-tecnico.md)): bloquear un bot de **entrenamiento** tiene efecto diferido; bloquear uno de **búsqueda o de agente de usuario** corta la visibilidad conversacional de inmediato.
 
 ## Generar un robots.txt
 
@@ -630,7 +630,7 @@ Parte de 100 y resta:
 | Cada error de sintaxis | −5 |
 | Política de IA inconsistente | −5 |
 
-Mínimo 0. Si se integra en una auditoría general, esta nota alimenta la categoría "Rastreo e indexación" de [audit-scoring-and-weights.md](audit-scoring-and-weights.md).
+Mínimo 0. Si se integra en una auditoría general, esta nota alimenta la categoría "Rastreo e indexación" de [audit-scoring-and-weights.md](04-seo-tecnico.md).
 
 ## Reglas
 
@@ -664,7 +664,7 @@ Fuente: SEO Skills, skill `robots` (Jorge Jaramillo), https://seo-skills.com/rob
 - Qué se analiza
 - Límites
 
-Complementa [technical-seo-and-indexability.md](technical-seo-and-indexability.md) (sección "Renderizado") con un procedimiento concreto para obtener el HTML **después** de ejecutar JavaScript. Las herramientas de rastreo ya instaladas (Screaming Frog con renderizado, o `web_probe.py` de la skill `rea-reverse-engineer`) cubren el mismo propósito; este archivo describe la alternativa con Cloudflare Browser Rendering.
+Complementa [technical-seo-and-indexability.md](04-seo-tecnico.md) (sección "Renderizado") con un procedimiento concreto para obtener el HTML **después** de ejecutar JavaScript. Las herramientas de rastreo ya instaladas (Screaming Frog con renderizado, o `web_probe.py` de la skill `rea-reverse-engineer`) cubren el mismo propósito; este archivo describe la alternativa con Cloudflare Browser Rendering.
 
 ## Cuándo hace falta
 
@@ -702,7 +702,7 @@ Procedimiento tomado de la skill `crawler` de `seo-skills.com` (Jorge Jaramillo,
 2. **Esperar** consultando el estado cada unos 10 segundos hasta que deje de estar "en curso". Estados finales: completado, con error, cancelado por límites, cancelado por tiempo.
 3. **Descargar** por páginas con cursor (necesario por encima de unos 10 MB), separar un `.html` por URL, armar el manifiesto y contar por estado.
 
-Después, extraer las métricas del directorio de salida con el mismo extractor que usan las demás auditorías, para que alimente la auditoría general ([audit-scoring-and-weights.md](audit-scoring-and-weights.md)), el enlazado ([internal-linking-and-conversion-paths.md](internal-linking-and-conversion-paths.md)) y las imágenes ([image-seo-and-accessibility.md](image-seo-and-accessibility.md)).
+Después, extraer las métricas del directorio de salida con el mismo extractor que usan las demás auditorías, para que alimente la auditoría general ([audit-scoring-and-weights.md](04-seo-tecnico.md)), el enlazado ([internal-linking-and-conversion-paths.md](01-estrategia-y-arquitectura.md)) y las imágenes ([image-seo-and-accessibility.md](03-on-page-y-datos-estructurados.md)).
 
 ## Qué se mide
 
@@ -710,7 +710,7 @@ Después, extraer las métricas del directorio de salida con el mismo extractor 
 |---|---|
 | Páginas descargadas | Cobertura del rastreo |
 | Errores 4xx y 5xx | Hallazgos de estado |
-| URLs no descargadas (omitidas, bloqueadas, canceladas) | Cruzar con robots.txt ([robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md)) |
+| URLs no descargadas (omitidas, bloqueadas, canceladas) | Cruzar con robots.txt ([robots-txt-audit-and-generation.md](04-seo-tecnico.md)) |
 | Promedio de palabras | Contexto |
 | Contenido delgado (menos de 300 palabras) | Estado según el porcentaje de páginas afectadas |
 | Páginas sin H1 tras renderizar | Pista: si no está en el HTML renderizado, tampoco lo ve Google |
@@ -752,7 +752,7 @@ Fuente: SEO Skills, skill `crawler` (Jorge Jaramillo), https://seo-skills.com/cr
 
 ## Para qué sirve y cuándo se usa
 
-Una auditoría general de dominio o de un grupo de páginas ("auditoría SEO", "por qué no posiciono", "chequeo de salud") necesita dos cosas que [technical-audit-by-finding.md](technical-audit-by-finding.md) no define: **una puntuación comparable entre auditorías** y **un orden de prioridades**. Este archivo aporta ese modelo. Diagnostica y prioriza; no implementa cambios salvo que se pida (entonces se pasa a modo prescriptivo: pasos concretos, no consejos generales).
+Una auditoría general de dominio o de un grupo de páginas ("auditoría SEO", "por qué no posiciono", "chequeo de salud") necesita dos cosas que [technical-audit-by-finding.md](04-seo-tecnico.md) no define: **una puntuación comparable entre auditorías** y **un orden de prioridades**. Este archivo aporta ese modelo. Diagnostica y prioriza; no implementa cambios salvo que se pida (entonces se pasa a modo prescriptivo: pasos concretos, no consejos generales).
 
 La puntuación es una herramienta de comunicación, no un resultado de Google. Un 82 no significa que Google puntúe 82: significa "en las categorías que revisamos, con esta evidencia, perdimos 18 puntos por estos hallazgos".
 
@@ -762,12 +762,12 @@ Modelo tomado de la skill `basic-audit` de SEO Skills (Jorge Jaramillo, `github.
 
 ## Flujo de una auditoría general
 
-1. **Datos.** Sitio con mucho JavaScript → HTML renderizado (ver [rendered-html-crawl.md](rendered-html-crawl.md)). Sitio estático o WordPress → extracción por HTTP. Muestra: la home más 3 a 5 páginas por plantilla (categoría, producto, artículo, servicio). Si la muestra es pequeña, decirlo ("30 de 1.200 URLs").
-2. **Métricas con script o con herramienta de rastreo** (títulos, descripciones, H1, canonical, noindex, enlaces, imágenes). robots.txt y sitemap se revisan con [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md).
+1. **Datos.** Sitio con mucho JavaScript → HTML renderizado (ver [rendered-html-crawl.md](04-seo-tecnico.md)). Sitio estático o WordPress → extracción por HTTP. Muestra: la home más 3 a 5 páginas por plantilla (categoría, producto, artículo, servicio). Si la muestra es pequeña, decirlo ("30 de 1.200 URLs").
+2. **Métricas con script o con herramienta de rastreo** (títulos, descripciones, H1, canonical, noindex, enlaces, imágenes). robots.txt y sitemap se revisan con [robots-txt-audit-and-generation.md](04-seo-tecnico.md).
 3. **Análisis humano de lo que ningún script juzga:** intención de búsqueda, calidad del contenido, E-E-A-T, coherencia entre title, H1 y contenido.
 4. **Core Web Vitals:** solo si hay datos (PageSpeed Insights o datos de campo) o el sitio es lento; si no, marcar "no evaluado".
-5. **Títulos fuera de rango o duplicados, descripciones ausentes, cortas, largas o repetidas:** se reescriben con el procedimiento de [title-and-description-generation.md](title-and-description-generation.md), no a mano y a ojo.
-6. **Informe completo:** sumar enlazado interno ([internal-linking-and-conversion-paths.md](internal-linking-and-conversion-paths.md)) e imágenes ([image-seo-and-accessibility.md](image-seo-and-accessibility.md)) sobre los mismos datos.
+5. **Títulos fuera de rango o duplicados, descripciones ausentes, cortas, largas o repetidas:** se reescriben con el procedimiento de [title-and-description-generation.md](03-on-page-y-datos-estructurados.md), no a mano y a ojo.
+6. **Informe completo:** sumar enlazado interno ([internal-linking-and-conversion-paths.md](01-estrategia-y-arquitectura.md)) e imágenes ([image-seo-and-accessibility.md](03-on-page-y-datos-estructurados.md)) sobre los mismos datos.
 
 **Regla de herramienta:** un lector de páginas que convierte HTML a texto o Markdown pierde `title`, `meta`, `canonical`, Open Graph, `hreflang`, `alt`, `loading` y `srcset`. Para auditar el `<head>` y los atributos se usa el HTML real (extractor, rastreador o "ver código fuente"), nunca un resumen de la página.
 
@@ -781,7 +781,7 @@ Modelo tomado de la skill `basic-audit` de SEO Skills (Jorge Jaramillo, `github.
 | Contenido y E-E-A-T | 15 % | contenido delgado (menos de 300 palabras en páginas clave), intención, credenciales del autor (crítico en YMYL), páginas "quiénes somos" y contacto, fechas |
 | Autoridad | 10 % | solo con datos de Search Console, Ahrefs o Semrush; sin ellos, fuera de alcance |
 
-Los rangos de title y descripción de esta tabla son **rangos de auditoría** (para detectar lo que está claramente mal). Los rangos de **redacción** son otros y están en [title-and-description-generation.md](title-and-description-generation.md).
+Los rangos de title y descripción de esta tabla son **rangos de auditoría** (para detectar lo que está claramente mal). Los rangos de **redacción** son otros y están en [title-and-description-generation.md](03-on-page-y-datos-estructurados.md).
 
 Si una categoría queda fuera de alcance (por ejemplo, Autoridad sin datos), se **redistribuye su peso proporcionalmente** entre las demás y se dice en el resumen.
 
@@ -824,7 +824,7 @@ No se declara que falta un elemento (title, canonical, alt…) sin haberlo verif
 | Ganancias rápidas | Impacto medio con esfuerzo bajo (plantillas, metadatos, alt) |
 | Largo plazo | Contenido nuevo, arquitectura, autoridad |
 
-Cada acción lleva **impacto** y **esfuerzo** (alto, medio o bajo). Para convertirlas en tareas con criterio de hecho y responsable, usar [technical-audit-by-finding.md](technical-audit-by-finding.md); aquel archivo trata la gestión de cada hallazgo, este trata cómo se descubre, se puntúa y se prioriza.
+Cada acción lleva **impacto** y **esfuerzo** (alto, medio o bajo). Para convertirlas en tareas con criterio de hecho y responsable, usar [technical-audit-by-finding.md](04-seo-tecnico.md); aquel archivo trata la gestión de cada hallazgo, este trata cómo se descubre, se puntúa y se prioriza.
 
 ## Reglas que no se saltan
 
@@ -916,14 +916,14 @@ Cerrar siempre con una **re-auditoría** que muestre el avance (ejemplos reales:
 Alta 0,5-2 h; Media 1-2 h; Baja 1-2 h. Escalonar fechas con las Alta primero. **No silenciar inconsistencias de la hoja** (una columna mal nombrada, un hallazgo sin responsable): resolver con criterio y dejar la nota escrita.
 
 ### Casos de plataforma
-Hallazgos propios de una tienda en Shopify (errores de Liquid, sitemap raíz con 302 por mercados, fichas de venta frente a preventa, slug «-copia», `pages/` frente a `collections/`): ver [ecommerce-seo-multicountry.md](ecommerce-seo-multicountry.md). Auditoría de rendimiento y seguridad (cabeceras CSP/HSTS, `lang` y `hreflang`, librerías con vulnerabilidades): entrega con un **resumen explícito en comentarios y capturas antes y después**; los datos de campo tardan ~28 días en reflejarse.
+Hallazgos propios de una tienda en Shopify (errores de Liquid, sitemap raíz con 302 por mercados, fichas de venta frente a preventa, slug «-copia», `pages/` frente a `collections/`): ver [ecommerce-seo-multicountry.md](04-seo-tecnico.md). Auditoría de rendimiento y seguridad (cabeceras CSP/HSTS, `lang` y `hreflang`, librerías con vulnerabilidades): entrega con un **resumen explícito en comentarios y capturas antes y después**; los datos de campo tardan ~28 días en reflejarse.
 
 ### Tarea de Page Speed (plantilla)
-Metas TTFB/LCP/FCP → diagnóstico **servidor primero** → plan de 8 pasos con minutos y **respaldo previo** → «qué NO tocar» → entrega antes/después por URL. Detalle del orden de ataque en [ecommerce-seo-multicountry.md](ecommerce-seo-multicountry.md#plan-de-rendimiento-y-seguridad-en-20-tareas).
+Metas TTFB/LCP/FCP → diagnóstico **servidor primero** → plan de 8 pasos con minutos y **respaldo previo** → «qué NO tocar» → entrega antes/después por URL. Detalle del orden de ataque en [ecommerce-seo-multicountry.md](04-seo-tecnico.md#plan-de-rendimiento-y-seguridad-en-20-tareas).
 
 
 ## Auditoría general con puntuación (SEO Skills, 2026-10-30)
-Este archivo gestiona cada hallazgo como tarea. Para **descubrir, puntuar y priorizar** hallazgos en una auditoría general (categorías con peso, deducción por gravedad y confianza, bandas, cuatro niveles de acción), ver [audit-scoring-and-weights.md](audit-scoring-and-weights.md). Para robots.txt y para el HTML renderizado: [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md) y [rendered-html-crawl.md](rendered-html-crawl.md).
+Este archivo gestiona cada hallazgo como tarea. Para **descubrir, puntuar y priorizar** hallazgos en una auditoría general (categorías con peso, deducción por gravedad y confianza, bandas, cuatro niveles de acción), ver [audit-scoring-and-weights.md](04-seo-tecnico.md). Para robots.txt y para el HTML renderizado: [robots-txt-audit-and-generation.md](04-seo-tecnico.md) y [rendered-html-crawl.md](04-seo-tecnico.md).
 
 ---
 
@@ -1024,7 +1024,7 @@ La auditoría no pide ni guarda contraseñas. Los accesos los gestiona una perso
 
 ## Trampas de WordPress con Elementor Pro [Obsidian]
 
-Origen: una auditoría real con rastreador y API, traducida de otro constructor a Elementor. Las trampas 1-8 son específicas de Elementor; las de medición (rompecachés, `page` frente a `query`, distribución del enlazado) son agnósticas y viven en [measurement-traps-and-diagnosis.md](measurement-traps-and-diagnosis.md).
+Origen: una auditoría real con rastreador y API, traducida de otro constructor a Elementor. Las trampas 1-8 son específicas de Elementor; las de medición (rompecachés, `page` frente a `query`, distribución del enlazado) son agnósticas y viven en [measurement-traps-and-diagnosis.md](07-medicion-y-decisiones.md).
 
 | Otro constructor | Elementor Pro |
 |---|---|
@@ -1100,13 +1100,13 @@ Construir el **mapa 301 antes** de rediseñar, con una matriz por tipo de págin
 Clasificar en pestañas por tipo (ciudades o países, sin categoría, tema, equipo, generales) y decidir por grupo: **301** (hay destino equivalente) frente a **410** (retiro definitivo), con un instructivo. La mayoría suele redirigirse masivamente a carpetas. **No dejar la tarea en «nuevo» indefinidamente**: en un caso real las tareas de 404 y enlaces rotos de enero nunca se ejecutaron en casi dos años.
 
 ### Controles adicionales de QA posmigración
-Cabeceras (headers), páginas sin H1, H1 no secuencial, imágenes de más de 100 KB, 404, sitemap + rastreo, caché del servidor, redirecciones por país y manuales de entrega. En e-commerce multipaís: entorno en el dominio nuevo con respaldo, espejo para el segundo país, validaciones técnicas en dos partes y **QA triple**; ver [ecommerce-seo-multicountry.md](ecommerce-seo-multicountry.md).
+Cabeceras (headers), páginas sin H1, H1 no secuencial, imágenes de más de 100 KB, 404, sitemap + rastreo, caché del servidor, redirecciones por país y manuales de entrega. En e-commerce multipaís: entorno en el dominio nuevo con respaldo, espejo para el segundo país, validaciones técnicas en dos partes y **QA triple**; ver [ecommerce-seo-multicountry.md](04-seo-tecnico.md).
 
 ### Dependencias que bloquean una migración
 Acceso al CMS actual cuando lo administra un proveedor (registrar como dependencia del cliente y escalar **antes**), cuenta de Search Console, accesos al servidor y estado de stock o catálogo que decide qué URL sigue viva.
 
 ### Sitio nuevo (no migración)
-Para un sitio React/SPA, un MVP estático o un lanzamiento por etapas (GDD), usar [launch-checklist-new-site.md](launch-checklist-new-site.md).
+Para un sitio React/SPA, un MVP estático o un lanzamiento por etapas (GDD), usar [launch-checklist-new-site.md](04-seo-tecnico.md).
 
 ---
 
@@ -1153,7 +1153,7 @@ Origen: un proyecto real de desindexación de unos 800 PDF con datos personales 
 
 # Lanzamiento de un sitio nuevo: checklist, medición y secuencia [ClickUp 2]
 
-Origen: el plan de lanzamiento de un sitio de donaciones en React (proyecto vivo, 7 días), el SEO mínimo de un sitio estático para un hito, y las plantillas GDD (anonimizado). La checklist de 12 secciones es la más completa del conjunto; el resto es evidencia de tareas reales. Complementa [migration-redirects-and-validation.md](migration-redirects-and-validation.md) (que cubre migrar un sitio existente) y [growth-driven-design-gdd.md](growth-driven-design-gdd.md).
+Origen: el plan de lanzamiento de un sitio de donaciones en React (proyecto vivo, 7 días), el SEO mínimo de un sitio estático para un hito, y las plantillas GDD (anonimizado). La checklist de 12 secciones es la más completa del conjunto; el resto es evidencia de tareas reales. Complementa [migration-redirects-and-validation.md](04-seo-tecnico.md) (que cubre migrar un sitio existente) y [growth-driven-design-gdd.md](01-estrategia-y-arquitectura.md).
 
 ## Índice
 
@@ -1193,7 +1193,7 @@ Marcar cada punto ✔ listo / ✖ falta / N/A, con **responsable y fecha** para 
 1. **Render e indexación.** HTML renderizado por prerender o generación estática, validado con «ver código fuente» y **no con el inspector**. La inspección de URL de Search Console o la prueba de resultados enriquecidos muestra el contenido completo. Entorno de pruebas bloqueado (noindex o contraseña). **Quitar el noindex de producción el día de salida** (el error más común: verificar dos veces). Nada importante depende de clic o scroll.
 2. **URLs, estados y redirecciones.** Slugs en minúscula con guiones, sin `#` ni parámetros; una sola versión del dominio (http→https, www ↔ no www, 301); barra final consistente; **404 real y no soft-404** (en una SPA todo suele responder 200); sin cadenas ni bucles; enlaces internos a la URL final.
 3. **robots.txt, sitemap y canonical.** robots en la raíz que permite rastrear y declara el sitemap, sin bloquear CSS/JS del render; sitemap solo con URLs indexables 200, canónicas y https; canonical autorreferenciado; `lang` correcto y UTF-8.
-4. **Metadatos y encabezados.** Title único de 50-60 caracteres con keyword; meta description única de 140-160; un H1; jerarquía sin saltos; Open Graph (`og:image` 1200×630) y Twitter Cards con prueba de enlace compartido en WhatsApp, LinkedIn y Facebook; favicon y apple-touch-icon. (Los rangos son por defecto: el cliente puede fijar los suyos; ver [on-page-metadata-and-urls.md](on-page-metadata-and-urls.md).)
+4. **Metadatos y encabezados.** Title único de 50-60 caracteres con keyword; meta description única de 140-160; un H1; jerarquía sin saltos; Open Graph (`og:image` 1200×630) y Twitter Cards con prueba de enlace compartido en WhatsApp, LinkedIn y Facebook; favicon y apple-touch-icon. (Los rangos son por defecto: el cliente puede fijar los suyos; ver [on-page-metadata-and-urls.md](03-on-page-y-datos-estructurados.md).)
 5. **Datos estructurados JSON-LD.** Organización, WebSite y FAQPage solo si las preguntas son visibles; validados en la prueba de resultados enriquecidos y en el validador de schema.org. Sin marcadores en campos (ver principio 20 de `SKILL.md`).
 6. **Rendimiento.** PageSpeed móvil ≥ 80, LCP < 2,5 s, CLS < 0,1, INP < 200 ms; WebP/AVIF con `width`/`height` y carga diferida salvo el hero; video del hero con póster, carga diferida y sin audio automático; `font-display: swap` y fuentes precargadas; build minificado con división de código; gzip/brotli y caché de estáticos.
 7. **Móvil, accesibilidad e imágenes.** Formulario usable en móvil (teclados correctos, botones ≥ 44 px); `alt` en todas las imágenes, con aclaración cuando son fotos de proyectos anteriores; contraste según el manual de marca; nombres de archivo descriptivos.
@@ -1333,7 +1333,7 @@ Síntoma del caso: `http` redirigía bien, pero `https://www.` respondía **200*
 
 # SEO de e-commerce multipaís (Shopify, programático y rendimiento) [ClickUp 2]
 
-Origen: un proyecto de e-commerce de dos o más países con cambio de dominio (auditoría por hallazgo, arquitectura, programático, migración) y un plan técnico de rendimiento y seguridad de 20 tareas (anonimizado). Complementa [technical-audit-by-finding.md](technical-audit-by-finding.md), [programmatic-and-local-seo.md](programmatic-and-local-seo.md) y [migration-redirects-and-validation.md](migration-redirects-and-validation.md).
+Origen: un proyecto de e-commerce de dos o más países con cambio de dominio (auditoría por hallazgo, arquitectura, programático, migración) y un plan técnico de rendimiento y seguridad de 20 tareas (anonimizado). Complementa [technical-audit-by-finding.md](04-seo-tecnico.md), [programmatic-and-local-seo.md](06-local-programatico-social.md) y [migration-redirects-and-validation.md](04-seo-tecnico.md).
 
 ## Índice
 
@@ -1430,7 +1430,7 @@ Una hoja de auditoría de rendimiento y seguridad se convierte en un plan de tar
 
 ## Migración de e-commerce
 
-Entorno en el nuevo dominio con respaldo; espejo para el segundo país; validaciones técnicas en dos partes; **QA triple posmigración** con chequeos puntuales: cabeceras (headers), páginas sin H1, H1 no secuencial, imágenes de más de 100 KB, 404, sitemap + rastreo, caché del servidor y redirecciones por país. Checklist de migración de tienda con ítems previos y posteriores al lanzamiento (página personalizada, favicon, píxeles, pasarelas por país). Más en [migration-redirects-and-validation.md](migration-redirects-and-validation.md).
+Entorno en el nuevo dominio con respaldo; espejo para el segundo país; validaciones técnicas en dos partes; **QA triple posmigración** con chequeos puntuales: cabeceras (headers), páginas sin H1, H1 no secuencial, imágenes de más de 100 KB, 404, sitemap + rastreo, caché del servidor y redirecciones por país. Checklist de migración de tienda con ítems previos y posteriores al lanzamiento (página personalizada, favicon, píxeles, pasarelas por país). Más en [migration-redirects-and-validation.md](04-seo-tecnico.md).
 
 ---
 

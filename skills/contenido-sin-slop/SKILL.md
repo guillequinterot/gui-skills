@@ -181,4 +181,5 @@ Quién llama a quién, qué se pasa y qué conexiones faltan por escribir: [`sha
 - [`references/05-fuentes.md`](references/05-fuentes.md): fuentes con fecha de verificación y nivel de evidencia.
 - [`references/06-semaforo-por-parrafo.md`](references/06-semaforo-por-parrafo.md): rúbrica del semáforo por párrafo (cinco preguntas, tipos de párrafo, reglas, informe).
 - [`references/07-puntaje-por-bloque-y-excepciones-seo.md`](references/07-puntaje-por-bloque-y-excepciones-seo.md): puntaje 1 a 100 por bloque, excepciones SEO, dieciséis familias de señales, cinco dimensiones y salida JSON.
+- `scripts/puerta_huella.py`: huella de la pieza completa y cotejo con `registro-puerta.csv` (sección 5 de `references/04-integracion.md`); pruebas en `scripts/test_puerta_huella.py`.
 - `scripts/slop_lint.py`: detector de síntomas (ayuda, no juez; con `--semaforo`, luz provisional por párrafo) y `scripts/test_slop_lint.py`: sus pruebas.

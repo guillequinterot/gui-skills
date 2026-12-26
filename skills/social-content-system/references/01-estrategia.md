@@ -22,7 +22,7 @@ Creencias que frenan la compra («eso lo hace mi sobrino», «es muy caro para m
 | **Conectar** | ya la vio | carrusel, historia, proceso, video largo, boletín | guardados, respuestas, gente que vuelve |
 | **Vender** | está decidiendo | caso real, qué incluye, cómo es trabajar juntos, historias | conversaciones, citas, ventas |
 
-El trabajo **no es** la intención de búsqueda ni la etapa del recorrido: esas las define `seo-content-system` y se anotan en campos aparte. Mirar cada mes la mezcla publicada: si todo atrae y nada vende, o al revés, corregir el mes siguiente.
+El trabajo **no es** la intención de búsqueda ni la etapa del recorrido: se anotan en campos aparte con la clasificación mínima de [02](02-investigacion-y-busqueda.md), sección 2 (`seo-content-system` puede afinarlas, si está; no es requisito). Mirar cada mes la mezcla publicada: si todo atrae y nada vende, o al revés, corregir el mes siguiente.
 
 ## 3. Canal y ritmo
 
@@ -62,3 +62,5 @@ Una pieza de **origen** (artículo, clase, video largo, caso) da varias derivada
 ## 7. Entrega
 
 Una página: meta, persona con tres frases textuales, pilares, canal y ritmo, primeras fichas de tema y lo que falta decidir. El calendario va en `templates/calendario.csv`.
+
+**Si aún no hay frases reales** (negocio nuevo, sin datos): se entrega igual, diciendo que es un borrador. Las frases van como «sin dato», las fichas y el calendario como hipótesis en estado `por validar`, con el plan para reunir las frases. No se escriben preguntas, casos ni pruebas como si se hubieran oído, y nada `por validar` pasa a texto.

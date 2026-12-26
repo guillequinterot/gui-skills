@@ -2,13 +2,16 @@
 
 ## 1. Con otras skills (quién la llama y cuándo)
 
-| Skill que produce | Momento | Qué se aplica |
-|---|---|---|
-| `seo-content-system` | Modos `write`, `brief`, `on-page`, `programmatic`, `update`, justo antes de «Entregar el paquete SEO» | Pasos 1 a 3 de la puerta; el detector sobre el texto final. En `programmatic`, la puerta es **por plantilla y por página**: cada página debe tener datos propios (ver «unicidad» de esa skill) |
-| `social-content-system`, `buffer-social-post` | Sobre el texto, sobre la pieza final y antes de crear un borrador o programar | Puerta completa y registro por pieza (sección 5) |
-| `direct-visual-design`, `canva-design` | Antes de entregar imágenes y piezas para redes o blog | Sección «Imagen» y «Redes» de `03-…` |
-| `video-editing-ai-agent`, `video-aprender` | Antes de publicar un video o un resumen hecho con IA | Sección «Video» de `03-…`; guion revisado contra las fuentes |
-| Cualquier flujo automático | Antes de **cada** publicación | La puerta completa y la decisión «publicar / reescribir / descartar» |
+| Skill que produce | Momento | Entrega | Recibe | Qué se aplica |
+|---|---|---|---|---|
+| `seo-content-system` | Modos `write`, `brief`, `on-page`, `programmatic`, `update`, justo antes de «Entregar el paquete SEO» | texto final y fuentes | publicar, reescribir o descartar | Pasos 1 a 3 de la puerta; el detector sobre el texto final. En `programmatic`, la puerta es **por plantilla y por página**: cada página debe tener datos propios (ver «unicidad» de esa skill) |
+| `social-content-system` | Sobre el texto y sobre la pieza final | archivos, ficha del tema y fuentes | decisión y fila en el registro; si no pasa, qué pregunta falla y qué falta | Puerta completa y registro por pieza (sección 5) |
+| `buffer-social-post` | Antes de crear un borrador o programar | texto exacto, medios y su fila | permiso para seguir o alto | Cotejo de la huella (sección 5) |
+| `canva-design` | Antes de entregar una pieza que va a redes o blog | textos e imágenes de la pieza | decisión y fila en el registro | Sección «Imagen» y «Redes» de `03-…`; sección 5 |
+| `video-aprender` | Antes de publicar un resumen o guion sacado de un video | texto y marcas de tiempo | decisión y fila en el registro | Sección «Video» de `03-…`; guion revisado contra las fuentes; sección 5 |
+| `direct-visual-design` (su skill aún no lo dice) | Antes de entregar imágenes para redes o blog | textos en pantalla, imágenes y procedencia | decisión y registro | Sección «Imagen» y «Redes» de `03-…` |
+| `video-editing-ai-agent` (su skill aún no lo dice) | Antes de publicar un video | guion, subtítulos y texto en pantalla | decisión y registro | Sección «Video» de `03-…` |
+| Cualquier flujo automático | Antes de **cada** publicación | todos los componentes | publicar, reescribir o descartar | La puerta completa |
 
 La skill que llama sigue mandando en su propio formato; esta solo agrega la puerta y puede decir **«no pasa»**.
 
@@ -56,13 +59,15 @@ casos o la aprueba la persona responsable (protocolo gui-skills).
 
 ## 5. Redes: registro por pieza (obligatorio)
 
-Toda pieza de redes (guion, caption, carrusel, post, historia o correo de una secuencia) deja una fila **por pasada** en
+Toda pieza de redes (guion, caption, carrusel, post, historia o correo de una secuencia), la produzca la skill que la produzca
+(también las de `canva-design`, `video-aprender`, diseño o video que salen a redes), deja una fila **por pasada** en
 `registro-puerta.csv`, en la carpeta del proyecto, nunca en el repo. Encabezados: [`../templates/registro-puerta.csv`](../templates/registro-puerta.csv).
 
 | Columna | Qué se escribe |
 |---|---|
-| `fecha`, `pieza`, `tipo`, `archivo` | qué pieza es y qué archivo exacto se revisó |
-| `huella` | primeros 12 caracteres del SHA-256 de ese archivo |
+| `fecha`, `pieza`, `tipo` | qué pieza es; `pieza` es siempre el mismo identificador |
+| `archivo` | **todos** los componentes que se revisaron, en el orden en que se publican, separados por `;` |
+| `huella` | huella del conjunto de esos archivos (la calcula `scripts/puerta_huella.py`) |
 | `pasada` | `texto` (antes de producir) o `final` (pieza terminada) |
 | `para_quien_y_que_resuelve` | una frase; si no sale, no pasa |
 | `lo_propio` | caso, dato, prueba o criterio de la marca, y de dónde sale |
@@ -72,13 +77,20 @@ Toda pieza de redes (guion, caption, carrusel, post, historia o correo de una se
 | `reviso_ia`, `reviso_persona` | quién hizo cada revisión; la persona, con su fecha |
 | `decision` | `publicar`, `reescribir` o `descartar` |
 
-Huella (la misma orden sirve para comprobarla después):
+**Componentes de una pieza:** texto o caption; cada imagen, video o PDF; miniatura o portada; subtítulos; y un archivo
+de metadatos con lo demás que sale publicado (título, primer comentario, texto alternativo, enlace, marca de IA). Todo lo
+que se publica está en algún archivo de la lista.
 
 ```
-python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()[:12])" texto.txt
+python <skill>/scripts/puerta_huella.py caption.txt reel.mp4 reel.srt metadatos.txt          # huella que se anota
+python <skill>/scripts/puerta_huella.py --registro registro-puerta.csv --pieza reel-1 --pasada final caption.txt reel.mp4 reel.srt metadatos.txt
 ```
 
-1. **Una fila describe un archivo exacto.** Si la huella cambia, la fila ya no vale y se repite la pasada.
+El segundo comando responde `OK` o `NO_PASA` (manda la última fila de la pieza). Con `--programar` exige además la pasada
+`final` y `reviso_persona`. Con un solo archivo, la huella es su SHA-256 recortado a 12 caracteres.
+
+1. **Una fila describe un conjunto exacto de archivos.** Si cambia, falta, sobra o cambia de orden uno solo (aunque el
+   texto siga igual), la fila ya no vale y se repite la pasada.
 2. **La IA puede correr la puerta y proponer la decisión, no hacer de persona.** `reviso_persona` queda vacío hasta que alguien
    lea la pieza; la aprobación escrita del dueño sobre ese archivo cuenta. Sin ese dato puede existir un borrador para revisar,
    pero no se programa ni se publica.

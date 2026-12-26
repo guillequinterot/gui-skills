@@ -40,13 +40,13 @@ Comprobado el 2026-12-26; cambia a menudo. Nivel de cada fuente en [08-fuentes.m
 
 | Red | Se puede tocar | No se puede tocar |
 |---|---|---|
-| **Instagram** | sticker de enlace en historias; enlaces del perfil. En el texto de posts y reels, solo con plan de pago Meta One y cupo mensual | URL escrita en el texto sin ese plan |
+| **Instagram** | sticker de enlace en historias; enlaces del perfil. En posts y reels, solo el enlace puesto con la función **«Añadir enlace»** (Add link), aparte del pie: cuenta pública elegible (no adolescentes) con Meta One Advanced, Expert o Max, 8, 16 o 24 al mes; pide pie escrito | una URL escrita en el pie: **no prometer que se pueda tocar**, con o sin plan |
 | **YouTube** | descripción y comentarios de videos **largos** (con funciones avanzadas activadas); enlaces del perfil del canal; «video relacionado» desde un Short, que lleva a otro video | descripción y comentarios de **Shorts** |
 | **LinkedIn** | enlace en el texto del post | |
-| **TikTok** | enlace del perfil; los requisitos **no están verificados**: mirar si la cuenta tiene el campo | URL en el texto: **no verificado** en fuente oficial |
+| **TikTok** | enlace del perfil **solo si esa cuenta tiene el campo** (requisitos **sin verificar**): comprobarlo antes de decirlo en una pieza | URL en el texto: **no verificado** en fuente oficial |
 | **Facebook, X** | **sin verificar**: probar con la cuenta | |
 
-Si el enlace no se puede tocar, se dice dónde está («en el perfil, primer enlace») y se escribe un título fácil de buscar. La ruta Short → video largo → descripción sirve cuando exista ese video.
+Antes de prometer «Añadir enlace», comprobar en la cuenta que la opción aparece, su plan y el cupo que queda; la disponibilidad por país está sin verificar y `buffer_api.py` no envía ese enlace. Si el enlace no se puede tocar, se dice dónde está («en el perfil, primer enlace») y se escribe un título fácil de buscar. La ruta Short → video largo → descripción sirve cuando exista ese video.
 
 ## 4. Enlace medido
 

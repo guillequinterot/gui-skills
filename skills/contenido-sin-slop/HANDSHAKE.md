@@ -32,6 +32,7 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 ## Pendientes abiertos
 
 - [ ] (1.3.0) Usar el registro por pieza en una tanda real de redes y ver si alguna columna sobra. Hoy está **sin probar**.
+- [ ] (1.3.0) `scripts/puerta_huella.py` (huella de todos los componentes): 9 pruebas con datos inventados; sin usar en una tanda real. `buffer_api.py` no lo llama: lo corre quien programa.
 - [ ] (1.3.0) Escribir la llamada a esta puerta en `direct-visual-design` y `video-editing-ai-agent`.
 
 - [ ] (1.2.0) Probar el puntaje 1 a 100 (`references/07-puntaje-por-bloque-y-excepciones-seo.md`) en un artículo real y anotar si discrepa del semáforo; hasta entonces la equivalencia entre ambos es una propuesta.

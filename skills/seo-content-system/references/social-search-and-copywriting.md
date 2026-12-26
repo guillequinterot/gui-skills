@@ -5,12 +5,12 @@ tags:
 
 # SEO y redes: qué se entrega y qué vuelve
 
-El método de redes (estrategia, ganchos, guiones, comunidad, calendario, medición) está en la skill `social-content-system`. Aquí queda solo la parte de SEO. Si esa skill no está disponible en el entorno, decirlo y entregar el paquete de abajo; no improvisar un método de redes.
+El método completo de redes (estrategia, ganchos, guiones, comunidad, calendario, medición) está en la skill `social-content-system`. Aquí queda la parte de SEO y, al final, una guía mínima para cuando esa skill no está disponible en el entorno.
 
 ## Tres modos
 
 - **Solo SEO:** página o artículo. No hace falta nada de redes.
-- **Solo redes:** no hay artículo. Se usa `social-content-system`; de aquí toma, si la pide, la intención del tema.
+- **Solo redes:** no hay artículo. Se usa `social-content-system`; de aquí toma, si la pide, la intención del tema. Sin esa skill, la guía mínima.
 - **Unidas:** el artículo da piezas que llevan a él, y las preguntas de la gente mejoran el artículo.
 
 ## Paquete para redes
@@ -58,3 +58,35 @@ Comentarios, vistas o «me gusta» **no son volumen de búsqueda**: se anotan co
 ## Afirmaciones sobre algoritmos
 
 No se escriben como hecho sin: plataforma, fuente oficial, fecha, mercado y tipo de cuenta. Si falta algo, van como hipótesis.
+
+## Guía mínima de redes (sin `social-content-system`)
+
+Para buscar en redes o adaptar un artículo cuando solo está esta skill. Decir que es la versión reducida: no cubre estrategia, comunidad ni calendario.
+
+**1. Investigar la búsqueda social**
+
+- Reunir frases tal como las dice la gente: comentarios, mensajes y preguntas de venta propios; sugerencias del buscador de cada red, escritas a mano; consultas de Search Console.
+- Anotar cada frase con red, fecha y veces que apareció, sin nombres ni usuarios. Sin dato, se escribe «sin dato».
+- No automatizar la recolección ni copiar listas, comentarios o datos de las plataformas; revisar sus términos vigentes.
+
+**2. Adaptar el artículo**
+
+- Cada pieza responde **una** pregunta y se entiende sola: da una respuesta útil, dice qué falta y dónde está en el artículo.
+- Se adapta por red la apertura, la duración, el formato visual, los subtítulos, la densidad y la llamada a la acción.
+
+**3. Gancho**
+
+- Nombrar el problema, mostrar el resultado, contrastar opciones, hacer una pregunta real o enseñar la prueba. Imagen, texto en pantalla y primera frase apuntan a lo mismo.
+- Lo prometido está dentro de la pieza. Sin promesas extremas ni fórmulas «ganadoras»; la duración ideal se mide con datos propios.
+
+**4. Llamada a la acción:** una por pieza, según el momento: guardar o compartir, ver el artículo, comparar, pedir información, reservar o comprar. «Comenta una palabra» solo si existe de verdad la entrega.
+
+**5. Puerta de calidad (antes de entregar; si falla, se reescribe o se descarta)**
+
+- Se sabe para quién es y qué le resuelve.
+- Trae algo propio y comprobable (caso, dato, demostración); nada inventado.
+- Cada dato tiene fuente abierta y fecha.
+- Lo prometido está en la pieza y en el artículo publicado.
+- Una persona la leyó completa, con el texto, los medios y los subtítulos finales. Se anota pieza, versión, qué se corrigió, quién y la decisión; si algo cambia, se repite.
+
+**6. Medir:** comparar con lo propio, no con ajenos: retención, búsquedas, visitas de perfil, clics al artículo, contactos y ventas. Lo que no se puede atribuir a una pieza no se reparte.

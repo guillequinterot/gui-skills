@@ -6,13 +6,26 @@ La búsqueda y las redes comparten **la pregunta de la persona**, no la cifra. L
 
 1. **Lo propio:** comentarios, mensajes, llamadas, correos, preguntas antes de comprar, motivos de «no». Sin nombres ni usuarios.
 2. **Search Console de las redes propias:** consultas de Google que ya llevan a los posts (sección 4).
-3. **Buscador de cada red, a mano:** escribir el tema y anotar sugerencias y palabras que se repiten en los resultados.
-4. **Exploración de `seo-content-system`** (`references/keyword-research-exploration.md` de esa skill): temas que la persona busca y la marca no conoce.
+3. **Buscador de cada red, a mano:** escribir el tema y anotar sugerencias y palabras que se repiten en los resultados (en TikTok, ver las reglas de la sección 4).
+4. **Opcional, si está disponible: exploración de `seo-content-system`** (`references/keyword-research-exploration.md` de esa skill): temas que la persona busca y la marca no conoce. Sin ella se sigue con las demás fuentes.
 5. **Comentarios públicos** en cuentas del sector: qué se pregunta y nadie contesta.
 
 Anotar cada frase tal como se dijo, con red, fecha y **veces que apareció**. Contar **antes** de limpiar: al quitar duplicados se pierde la repetición, que es la señal.
 
-## 2. Qué sirve de la skill SEO
+## 2. Clasificar la frase (no necesita la skill SEO)
+
+| Campo | Valores | Se decide por |
+|---|---|---|
+| `quien_busca` | cliente · curioso · colega · por validar | quién lo dijo y para qué |
+| `intencion` | saber · comparar · contratar o comprar · por validar | lo que quiere hacer con la respuesta |
+| `etapa` | descubrimiento · consideración · decisión · por validar | qué tan cerca está de elegir |
+| `evidencia_busqueda`, `senal_social` | dato con fuente y fecha · sin dato | lo que se vio, no lo que se supone |
+
+Si la frase no alcanza para decidir, `por validar`. Con eso la ficha está completa.
+
+### Enriquecimiento opcional con `seo-content-system`
+
+Solo si está disponible y aporta:
 
 | Para decidir | Usar | No usar |
 |---|---|---|
@@ -23,7 +36,7 @@ Anotar cada frase tal como se dijo, con red, fecha y **veces que apareció**. Co
 
 Punto de partida **[P]**: duda general → atraer; comparación o criterios → conectar; precio, contratar o alcance → vender. Un tema que en Google se descarta por competencia puede ser bueno en redes, y uno muy buscado puede no interesar aquí.
 
-### Scripts `kwr_*` de `seo-content-system`
+### Scripts `kwr_*` de `seo-content-system` (opcionales)
 
 Leídos el 2026-12-26: **ninguno consulta redes sociales**.
 
@@ -57,7 +70,13 @@ Estado y enlaces en [08-fuentes.md](08-fuentes.md). Ninguna da el volumen exacto
 | **Pinterest Trends** | búsquedas y guardados en el tiempo | cuenta de empresa; no todas las regiones |
 | **Buscador de la red, a mano** | sugerencias y lenguaje | resultados personalizados: es pista, con fecha |
 
-Reglas: mirar a mano o por la herramienta oficial; no raspar ni automatizar (lo prohíben los términos de TikTok y YouTube, y los de Instagram exigen permiso). No escribir nombres de clientes en herramientas de terceros.
+Reglas: mirar a mano o por la herramienta oficial; **no automatizar** la recolección (TikTok, YouTube e Instagram no lo permiten sin permiso). No escribir nombres de clientes en herramientas de terceros.
+
+**TikTok, consulta a mano** (versión para cuentas fuera de EE. UU., EEE, Reino Unido, Suiza e India; condiciones abiertas el 2026-12-26, enlaces en [08](08-fuentes.md)):
+
+- **Hasta el 13-ene-2027:** la versión vigente prohíbe los scripts automáticos; no menciona buscar, leer y anotar a mano.
+- **Desde el 14-ene-2027:** prohíbe además extraer datos o contenido a mano sin aprobación escrita, sin definir «extraer». Desde esa fecha no se copian listas, comentarios ni conteos de la plataforma sin releer las condiciones y que el dueño decida. Alternativa: Creator Search Insights y los comentarios que el dueño recibe en sus propias piezas, según lo que permitan esas condiciones.
+- En otra región, leer la versión que aplique a la cuenta.
 
 ## 5. Que la red entienda de qué va
 
@@ -73,7 +92,7 @@ Una fila por tema. Ejemplo **inventado**, estudio de cocinas a medida:
 | Campo | Valor |
 |---|---|
 | frase_buscada / frase_hablada | «cocina integral precio» / «me dieron dos precios y no entiendo la diferencia» |
-| intencion / etapa / quien_busca | investigación comercial / consideración / cliente |
+| intencion / etapa / quien_busca | comparar / consideración / cliente |
 | evidencia_busqueda / senal_social | consulta en Search Console, 90 días / 4 mensajes en un mes |
 | cruce / trabajo | página y serie / conectar |
 | creencia | «todas las cocinas son iguales por dentro» |

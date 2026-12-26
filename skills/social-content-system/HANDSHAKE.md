@@ -31,7 +31,8 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 
 - [ ] Probar 90 días con un caso: medir si el cruce búsqueda × señal social acierta más que elegir temas a ojo.
 - [ ] Probar el flujo artículo → redes → artículo con un artículo ya publicado.
-- [ ] Enlace de vuelta desde `direct-visual-design` y `video-editing-ai-agent`.
+- [ ] Completar en `direct-visual-design` y `video-editing-ai-agent` sus lados del mapa (filas 13 a 18, 20 a 22 y 32 de `shared/conexiones-skills.md`).
+- [ ] Releer los términos de TikTok al entrar la versión del 14-ene-2027 (cambia la regla de consulta a mano).
 - [ ] Verificar en una cuenta: enlace del perfil de TikTok, enlaces de Facebook y X, Meta One y Creator Search Insights en el país del dueño.
 - [ ] Revisar `references/08-fuentes.md` cada tres meses.
 

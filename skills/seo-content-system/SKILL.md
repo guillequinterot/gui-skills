@@ -336,6 +336,28 @@ Mapa completo (cuándo, qué se pasa, qué vuelve, estado): [`shared/conexiones-
 
 Ninguna obliga a usar la otra. Al cerrar un artículo se ofrece el modo «unidas» en una línea, sin imponerlo. Además: imagen, láminas y PDF → `direct-visual-design`; video → `video-editing-ai-agent`; borrador o programación → `buffer-social-post`, con el registro de `contenido-sin-slop`; traspaso a otra IA o persona → `handoff-handshake-ia`. Al medir, las consultas que Search Console muestre de las cuentas de redes del dueño (propiedades de plataforma) se pasan a `social-content-system`.
 
+| Con quién y cuándo | Le paso | Recibo |
+|---|---|---|
+| `social-content-system`: artículo publicado que va a redes | paquete para redes: URL, pregunta, intención, ideas clave, pruebas, lo que no cubre | piezas con gancho propio y enlaces medidos |
+| `social-content-system`: piden contenido, ganchos o calendario sin página | negocio, audiencia y país | estrategia, fichas y guiones |
+| `social-content-system`: al medir, hay consultas de una cuenta de redes | consultas, clics, impresiones y periodo | ganchos o segundas partes con esas palabras |
+| `contenido-sin-slop`: antes de entregar o publicar | texto final y fuentes | publicar, reescribir o descartar |
+| `direct-visual-design`: imagen, láminas o PDF | texto aprobado, medidas y marca | piezas con `alt` propuesto |
+| `video-editing-ai-agent`: video del artículo | guion con fuentes | video horizontal y vertical |
+| `rea-reverse-engineer`: entender un competidor | URL y pregunta concreta | ficha de referencia |
+| `buffer-social-post`: post del artículo listo | texto, URL medida y fila del registro | borrador o programación |
+| `web-go-high-level-ia`: la página vive en el constructor | textos, metas, schema y enlaces | página verificada |
+| `handoff-handshake-ia`: traspaso | estado, decisiones y pendientes | traspaso con acuse |
+
+| Me llaman | Recibo | Devuelvo |
+|---|---|---|
+| `social-content-system`: elegir temas y saber qué se busca (exploración) | frases textuales con red, fecha y veces | temas, intención, etapa y evidencia, o «sin dato» |
+| `social-content-system`: una pregunta se repite y ninguna página la responde | pregunta, veces, redes, respuesta y prueba que funcionó | página nueva, sección o nada |
+| `social-content-system`: a los 14 o 28 días de las piezas de un artículo (`update`) | dudas sin resolver, correcciones y llegadas | artículo actualizado o el motivo para no hacerlo |
+| `video-aprender`: de un video salen temas para un artículo | ideas con cita y tiempo | intención y brief |
+| `web-go-high-level-ia`: una ruta necesita SEO | ruta y objetivo | title, metadescripción, H1 y schema |
+| `handoff-handshake-ia`: retomar contenido | ficha y registro de la puerta | trabajo retomado |
+
 ## Sub-skill: implementación web en el constructor de GoHighLevel
 
 `web-go-high-level-ia` es sub-skill propia de esta skill (y de `direct-visual-design`) para todo SEO que se **implementa dentro del constructor de IA de GoHighLevel** (AI Studio, TanStack Start): `head()` por ruta (title, description, canonical, og:*, schema JSON-LD), un solo `h1`, `noindex` mientras una página sea provisional, enlazado interno con `<Link>`, `alt` + `width/height` en imágenes (el CDN de Medios **renombra los archivos**: el nombre del archivo servido no aporta señal), `og:image` absoluta, medición por `data-track`. Esta skill decide **qué se escribe y se indexa**; `web-go-high-level-ia` decide **cómo se construye y transfiere** (ver `references/06-seo-en-ghl-ai-studio.md` de la skill externa `web-go-high-level-ia`). Cuando el trabajo SEO vaya a vivir en una web de GHL AI Studio, cargar también esa skill. Vive en este mismo repo: `skills/web-go-high-level-ia/`.

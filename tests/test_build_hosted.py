@@ -1,3 +1,4 @@
+import re
 import shutil
 import sys
 import unittest
@@ -50,6 +51,23 @@ class BuildHostedTests(Sandbox):
         self.assertEqual(rc, 1)
         self.assertIn("DESFASADA", out)
         self.assertIn("00-instrucciones-del-proyecto.md", out)
+
+    def test_links_between_generated_files_resolve(self):
+        hosted = REPO_ROOT / "skills" / HOSTED
+        names = {p.name for p in hosted.rglob("*.md")}
+        broken = []
+        for path in hosted.rglob("*.md"):
+            for url in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
+                if re.match(r"[a-zA-Z][\w+.-]*:|#", url) or not re.search(r"\.\w+(#|$)", url):
+                    continue
+                if url.split("#")[0].rsplit("/", 1)[-1] not in names:
+                    broken.append(f"{path.name} -> {url}")
+        self.assertEqual(broken, [])
+
+    def test_social_fallback_travels_in_the_package(self):
+        text = (REPO_ROOT / "skills" / HOSTED / "knowledge" / "06-local-programatico-social.md").read_text(encoding="utf-8")
+        for part in ("Guía mínima de redes", "Puerta de calidad", "búsqueda social"):
+            self.assertIn(part, text)
 
 
 if __name__ == "__main__":

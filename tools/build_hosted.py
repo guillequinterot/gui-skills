@@ -8,6 +8,7 @@ Claude.ai o un Custom GPT / Project de ChatGPT). Se GENERA; nunca se edita a man
   python tools/build_hosted.py --check    # no escribe; sale con 1 si lo guardado está desfasado
 
 Cómo se deriva (determinista: misma entrada, misma salida; sin fechas ni rutas del equipo):
+  * Los enlaces entre archivos se reescriben al documento consolidado; lo que no viaja queda como texto.
   * knowledge/NN-*.md  = consolidación de archivos de la skill según
     skills/seo-content-system/hosted-src/knowledge-map.json (sin frontmatter, una sección
     "Fuente original" por archivo).
@@ -41,6 +42,8 @@ TEMPLATES = {
 }
 FRONTMATTER = re.compile(r"\A---[ \t]*\r?\n.*?\r?\n---[ \t]*\r?\n", re.DOTALL)
 PLACEHOLDER = re.compile(r"\{\{([A-Z_]+)\}\}")
+# enlace Markdown a un archivo relativo (no URL, no ancla suelta, no marcadores como `](URL)`)
+FILE_LINK = re.compile(r"\[([^\]\n]*)\]\((?![a-zA-Z][\w+.-]*:)([^)\s#]+\.(?:md|mjs|py|php|js|json|csv|html))(#[^)\s]*)?\)")
 
 
 class BuildError(Exception):
@@ -59,6 +62,19 @@ def strip_frontmatter(text: str) -> str:
 
 def body_of(path: Path) -> str:
     return strip_frontmatter(read_text(path)).strip("\n")
+
+
+def relink(text: str, targets: dict[str, str]) -> str:
+    """Los enlaces entre archivos de la skill no existen en el paquete: apuntan al documento consolidado
+    que contiene la fuente o, si no viaja en el paquete, quedan como texto."""
+    def repl(match: re.Match) -> str:
+        label, path, anchor = match.group(1), match.group(2), match.group(3) or ""
+        name = path.rsplit("/", 1)[-1]
+        if name in targets:
+            return f"[{label}]({targets[name]}{anchor})"
+        return f"{label} (`{name}`, no incluido en este paquete)"
+
+    return FILE_LINK.sub(repl, text)
 
 
 def source_hash(skill_dir: Path, inputs: list[Path]) -> str:
@@ -136,6 +152,8 @@ def build(repo: Path) -> dict[str, str]:
 
     # --- knowledge/ (consolidación mecánica)
     knowledge_lines: list[str] = []
+    targets = {Path(s).name: entry["name"] for entry in knowledge for s in entry["sources"]}
+    targets.update({entry["name"]: entry["name"] for entry in knowledge})
     for entry in knowledge:
         entry_hash = digest_of(
             entry["title"], entry.get("intro", ""), entry["layout"],
@@ -153,7 +171,7 @@ def build(repo: Path) -> dict[str, str]:
                 parts += ["---", "", f"## Fuente original: `{Path(source).name}`", "", body_of(skill_dir / source), ""]
         else:
             raise BuildError(f"{entry['name']}: layout desconocido {entry['layout']!r}")
-        outputs[f"knowledge/{entry['name']}"] = "\n".join(parts).rstrip("\n") + "\n"
+        outputs[f"knowledge/{entry['name']}"] = relink("\n".join(parts), targets).rstrip("\n") + "\n"
         knowledge_lines.append(f"  - `knowledge/{entry['name']}` — {entry['title']}")
 
     # --- plantillas escritas a mano

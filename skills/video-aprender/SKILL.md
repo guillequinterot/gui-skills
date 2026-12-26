@@ -73,7 +73,15 @@ python "<scripts>/video_aprender.py" FUENTE --modo contenido --goal "qué quiero
 | `estilo` | `mapa/` (planos, hojas de contacto), `metricas.json`, `ficha-aprendizaje.md` | aprender el ritmo, el gancho y la voz de un video de referencia. **Si el objetivo es recrear su movimiento** (no solo aprender): separa **MOVES** (ritmo, cambios, la idea; del video) de **LOOK** (colores, fuentes; de la marca) y completa el desglose de 5 líneas Pace · Change · Type · Colour & light · la idea única; luego sigue `../video-editing-ai-agent/references/recrear-referencia.md` y comprueba el clon con `frame_compare.py` (v1.5, candidato). De la referencia se toma ritmo, cambios e idea: **jamás** logo, copy, colores ni personajes ajenos |
 
 ## Conexiones
-**Conexiones con SEO y redes:** [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md). Lo aprendido puede pasar a `social-content-system` (fichas de tema) o a `seo-content-system` (brief); si se publica un resumen o guion, antes pasa por `contenido-sin-slop`.
+**Conexiones con SEO y redes** (mapa: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md)):
+
+| Cuándo | Con quién | Entra | Sale |
+|---|---|---|---|
+| Un reel o video de referencia sirve para aprender (modo `estilo`) | me llama `social-content-system` | enlace o archivo y la pregunta | ritmo, gancho y estructura con marca de tiempo |
+| Hay que comprender un video largo | me llama `video-editing-ai-agent` | enlace o archivo | informe con evidencia |
+| Salen temas o preguntas para redes | llamo a `social-content-system` | ideas con cita y tiempo | fichas de tema |
+| Salen temas para un artículo | llamo a `seo-content-system` | ideas con cita y tiempo | intención y brief |
+| Se va a publicar un resumen o guion | llamo a `contenido-sin-slop` (obligatoria) | texto y marcas de tiempo | decisión y fila en `registro-puerta.csv` |
 
 ## Estado y límites conocidos (2026-10-16, actualizado en el 2.º uso real)
 - Probado: modo estilo con un archivo local y con un link real (*Big Buck Bunny*, 10 min); detector de pantalla con un video sintético de pizarra (6 de 6 estados, sin falsos positivos en una diapositiva estática muy comprimida; `--roi` y alineación con PDF con pruebas negativas); modo contenido con una clase sintética y con una clase real de MIT OCW (ver `references/procedimiento.md`, «Validación realizada»).

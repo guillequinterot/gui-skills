@@ -36,7 +36,7 @@ Cada pieza responde **una pregunta real de una persona** y hace **un solo trabaj
 
 | Modo | Cuándo | Qué se carga |
 |---|---|---|
-| **Solo redes** | no hay artículo ni web, o no hacen falta | esta skill |
+| **Solo redes** | no hay artículo ni web, o no hacen falta | esta skill; `seo-content-system` y sus scripts son un extra opcional y no se cargan para completar campos |
 | **Solo SEO** | la persona quiere una página o un artículo | `seo-content-system`; esta no se carga |
 | **Unidas** | un artículo da videos y posts, o las preguntas de redes piden un artículo | las dos, con [07-articulo-y-redes.md](references/07-articulo-y-redes.md) |
 
@@ -58,13 +58,13 @@ Las plantillas se copian a la carpeta del proyecto; nunca se rellenan dentro de 
 
 ## Flujo de una pieza
 
-1. **Ficha del tema:** pregunta textual, intención, trabajo de la pieza, prueba disponible y destino. Sin pregunta real o sin nada propio que aportar, no hay pieza.
+1. **Ficha del tema:** pregunta textual, intención y etapa (clasificación mínima de [02](references/02-investigacion-y-busqueda.md), sección 2), trabajo de la pieza, prueba disponible y destino. Sin pregunta real o sin nada propio que aportar, no hay pieza: la ficha queda `por validar`.
 2. **Texto o guion** con el gancho en tres capas.
 3. **PUERTA · `contenido-sin-slop`** sobre el texto, antes de gastar en diseño o grabación. Deja registro.
 4. **Producción:** `direct-visual-design` (láminas, portada) o `video-editing-ai-agent` (video).
 5. **PUERTA otra vez** sobre lo que cambió o se añadió: texto en pantalla, caption, subtítulos, imágenes.
 6. **Sí del dueño** sobre la pieza exacta.
-7. **`buffer-social-post`** programa, solo si el texto es el que pasó la puerta.
+7. **`buffer-social-post`** programa, solo si todos los componentes (texto, medios, subtítulos, metadatos) son los que pasaron la puerta.
 8. **Medir y devolver:** resultado al registro de ganchos; preguntas nuevas al banco de frases y, si se repiten, a `seo-content-system`.
 
 ## Reglas que no se saltan
@@ -76,6 +76,21 @@ Las plantillas se copian a la carpeta del proyecto; nunca se rellenan dentro de 
 5. No automatizar búsquedas, descargas ni lecturas de las redes: se mira a mano o por la vía oficial de cada plataforma.
 6. No publicar ni responder en nombre de nadie sin su orden.
 7. Ritmo según las horas reales de la persona. Si falta algo que decir, se publica menos.
+
+## Cuando me llaman
+
+| Quién y cuándo | Recibo | Devuelvo |
+|---|---|---|
+| `seo-content-system`: artículo publicado | paquete para redes | piezas con gancho propio y enlaces medidos |
+| `seo-content-system`: contenido, ganchos o calendario sin página | negocio, audiencia y país | estrategia, fichas y guiones |
+| `seo-content-system`: consultas de Search Console de una cuenta de redes | consultas, clics, impresiones y periodo | ganchos o segundas partes |
+| `contenido-sin-slop`: la pieza no pasa por falta de algo propio | qué pregunta falla y qué falta | ficha corregida o pieza descartada |
+| `buffer-social-post`: piden publicar sin texto ni estrategia | red y tema | texto con su registro |
+| `video-aprender`: de un video salen temas | ideas con cita y tiempo | fichas de tema |
+| `web-go-high-level-ia`: landing o artículo que sale a redes | URL en vivo, oferta y pregunta | piezas y enlaces medidos |
+| `handoff-handshake-ia`: retomar contenido | ficha y registro de la puerta | trabajo retomado |
+
+`direct-visual-design` (post o carrusel sin texto) y `video-editing-ai-agent` (video sin gancho) todavía no llaman solas: si llega ese pedido, se atiende igual.
 
 ## A quién llama
 

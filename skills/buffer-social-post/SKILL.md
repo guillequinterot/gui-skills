@@ -32,7 +32,11 @@ Esta skill vive en el repo **gui-skills** y sigue [`shared/protocolo-skill.md`](
 3. **Mesura con la cuota.** Los límites son por cuenta y comparten todas las claves. El plan gratuito (según la documentación) permite 150 solicitudes cada 15 minutos, 600 cada 24 horas y 1.000 cada 30 días por canal (hasta 3.000). Una prueba completa gasta 3–5 solicitudes. El script corta a las 8 por ejecución (`--max-solicitudes`) y respeta `Retry-After` una vez. Nunca hagas bucles de consulta.
 4. **Medios: se suben, se publican y se BORRAN.** Alojar en `assets/social/<slug>/` del hosting del dueño; **una vez publicado (`sent`) se procede a borrarlos del cPanel con `limpiar`** (paso 7 del flujo). URL pública, HTTPS, directa y estable mientras dura la publicación. La API **no sube archivos**; Buffer los descarga al publicar. Drive, Dropbox y enlaces firmados que caducan no sirven. El script comprueba la URL antes de enviar. Un PDF (carrusel de LinkedIn) exige `--miniatura` (imagen) y `--titulo`.
 5. **No inventes datos del usuario** (canales, IDs, textos). Primero `canales`, después actuar.
-6. **Sin registro de `contenido-sin-slop` no se crea ni se programa nada.** Pide la fila de la pieza en `registro-puerta.csv` (formato: `contenido-sin-slop/references/04-integracion.md`, sección 5) y comprueba que la decisión sea `publicar` y que la huella corresponda al texto que vas a enviar. Si falta o no coincide, **para** y corre la puerta. Para `programar`, `cola` o `ahora`, la fila de la pasada `final` debe llevar además `reviso_persona`. Vale para todo contenido, con IA o sin ella; solo se exceptúan los borradores de prueba técnica, que se borran. El script **no** lo comprueba: lo haces tú.
+6. **Sin registro de `contenido-sin-slop` no se crea ni se programa nada.** La fila está en `registro-puerta.csv` (formato: `contenido-sin-slop/references/04-integracion.md`, sección 5) y cubre **todos** los componentes, no solo el texto. Se coteja con `contenido-sin-slop/scripts/puerta_huella.py --registro … --pieza … ` pasando, en orden, el texto exacto que vas a enviar, cada medio (descarga el de su URL: es lo que Buffer publicará), miniatura, subtítulos y metadatos (primer comentario, títulos, marca de IA):
+   - **Borrador de una pieza terminada:** `--pasada final`.
+   - **Borrador de trabajo** (solo texto, medios aún sin hacer): `--pasada texto`. Ese borrador no se programa.
+   - **`programar`, `cola` o `ahora`:** `--pasada final --programar` (exige `reviso_persona`).
+   Con `NO_PASA`, **para** y corre la puerta. Vale para todo contenido, con IA o sin ella. Única excepción: el borrador de **prueba técnica**, cuyo texto empieza por `[PRUEBA TÉCNICA]`, no lleva texto ni medios de una pieza real, nunca se programa, publica ni reutiliza, y se borra al terminar; la pieza real se crea aparte y pasa la puerta. `buffer_api.py` **no** comprueba nada de esto: lo haces tú.
 
 ## Flujo estándar
 
@@ -40,7 +44,7 @@ Esta skill vive en el repo **gui-skills** y sigue [`shared/protocolo-skill.md`](
 2. Tomar el texto **ya aprobado por la puerta** (regla 6); si no hay texto, gancho o estrategia, lo hace `social-content-system`. Respetar el límite del canal (`references/02-redes-y-limites.md`). El script valida el largo con el conteo de Buffer (UTF-16; en LinkedIn cada URL cuenta 24; en Instagram cada salto de línea cuenta 2) si pasas `--servicio`.
 3. `... --simular borrador --canal <id> --texto "..." --servicio linkedin` → ver la petición exacta sin gastar cuota.
 4. `... borrador --canal <id> --texto "..." --servicio linkedin` → crea el borrador y devuelve el `id` y el estado `draft`.
-5. El dueño revisa en Buffer. Solo con su orden explícita y con el texto **igual** al registrado (si lo cambió en Buffer, se repite la puerta): `programar --cuando 2026-11-03T15:00:00.000Z --confirmo` (ISO 8601 en UTC), `cola --confirmo` (siguiente hueco del horario) o `ahora --confirmo`.
+5. El dueño revisa en Buffer. Solo con su orden explícita y con el texto y los medios **iguales** a los registrados (si cambió algo en Buffer, se repite la puerta): `programar --cuando 2026-11-03T15:00:00.000Z --confirmo` (ISO 8601 en UTC), `cola --confirmo` (siguiente hueco del horario) o `ahora --confirmo`.
 6. `listar --org <id> --canal <id>` para comprobar el estado; `eliminar --post <id> --confirmo` para borrar un borrador.
 7. **Una vez publicado, se procede a borrar del cPanel (obligatorio, sin pedir permiso):** cuando el post figura `sent` (Buffer ya subió las imágenes a la red social), ejecuta `python scripts/buffer_api.py limpiar --slug <slug> --post <id> --org <org> --canal <canal> --url <url-de-un-medio>`. El comando comprueba que el post esté `sent` (si no, se niega y no borra nada), borra la carpeta `assets/social/<slug>/` del hosting del dueño por SSH y comprueba que la URL da 404. Nunca borres antes de `sent` (Buffer descarga el medio al publicar; en un post programado, espera a que se envíe). Solo toca esa carpeta (el `slug` solo admite minúsculas, números y guiones). Evita llenar el espacio del hosting. Es regla del dueño (2026-10-28). El hosting se toma de `BUFFER_MEDIA_HOST/PORT/USER/KEY/DOMAIN`, de `"hosting"` en `~/.buffer-social/config.json` o, en el PC del dueño, de las claves `canva_tmp_*` de `~/.gui-skills/config.json` (mismo hosting).
 
@@ -65,7 +69,13 @@ Ver `HANDSHAKE.md`. Resumen: verificados en vivo con una cuenta real el listado 
 
 ## Conexiones
 
-Estrategia, temas y ganchos: `social-content-system`. Puerta: `contenido-sin-slop`. Quién llama a quién y qué se pasa: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md).
+| Quién | Entra | Sale |
+|---|---|---|
+| `social-content-system`, cuando la pieza pasó la puerta y el dueño la aprobó | texto exacto, medios, canal, hora y fila del registro | borrador o programación con su estado |
+| `seo-content-system`, cuando el post de un artículo está listo | texto, URL medida y fila del registro | borrador o programación con su estado |
+| Esta skill llama a `social-content-system` si no hay texto, gancho o estrategia | red y tema | texto con su registro |
+
+Puerta obligatoria: `contenido-sin-slop` (regla 6). Quién llama a quién y qué se pasa: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md).
 
 ## Referencias
 
