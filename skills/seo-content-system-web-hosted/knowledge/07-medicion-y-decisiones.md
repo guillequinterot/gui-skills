@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 87cfc8e82991). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 87cfc8e82991). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Medición, Search Console y decisiones
 
@@ -55,7 +55,7 @@ Oportunidades:
 - Páginas no indexadas.
 - Diferencias por país o dispositivo.
 
-Para automatizar la detección de estas oportunidades y su conexión con generación/publicación de contenido (con IA + API de GSC + CMS), ver [ai-assisted-search-console-workflow.md](ai-assisted-search-console-workflow.md) — incluye el punto de aprobación humana obligatorio antes de publicar. Para la frecuencia recomendada de esta minería de oportunidad frente a una investigación fundacional completa, ver [keyword-research-cadence-and-triggers.md](keyword-research-cadence-and-triggers.md).
+Para automatizar la detección de estas oportunidades y su conexión con generación/publicación de contenido (con IA + API de GSC + CMS), ver [ai-assisted-search-console-workflow.md](07-medicion-y-decisiones.md) — incluye el punto de aprobación humana obligatorio antes de publicar. Para la frecuencia recomendada de esta minería de oportunidad frente a una investigación fundacional completa, ver [keyword-research-cadence-and-triggers.md](01-estrategia-y-arquitectura.md).
 
 ## GA4
 
@@ -123,14 +123,14 @@ Estructura de deck y reglas de lectura (marca vs. sin marca, pp para tasas, impr
 
 ## Ampliación [ClickUp 2]: línea base, scorecard y dashboard
 
-Las trampas de medición (`page` frente a `query` en Search Console, rompecachés, distribución del enlazado, diagnóstico de caídas) están en [measurement-traps-and-diagnosis.md](measurement-traps-and-diagnosis.md).
+Las trampas de medición (`page` frente a `query` en Search Console, rompecachés, distribución del enlazado, diagnóstico de caídas) están en [measurement-traps-and-diagnosis.md](07-medicion-y-decisiones.md).
 
 - **Línea base explícita** («marcar las métricas actuales») antes de cada ciclo de mejora y **scorecard** al cierre. En mejoras continuas: línea base de métricas → cinco tareas de implementación por rol → scorecard → reporte. Core Web Vitals forman parte del dashboard y de dos auditorías.
 - **Dashboard (Looker Studio), especificación observada:** tráfico orgánico global; clics; impresiones; crecimiento con **línea base = fecha de publicación** de lo optimizado; comportamiento por programa o página (posiciones en la SERP); rendimiento de keywords y mejores posiciones. Feedback del cliente que conviene prever: filtro de fechas libre (no solo trimestre), filtro por programa, fuentes de tráfico, páginas más visitadas, rebote y tiempo en página, usuarios del blog, sesiones por país conectadas al filtro de fecha. **Validación obligatoria:** «métricas muy altas para ser solo tráfico orgánico» indica un error de configuración.
 - **Fugas de impresiones y clics por URL** frente al **mismo mes del año anterior** (la comparación interanual evita la estacionalidad); y tráfico mes contra mes de lo optimizado, en una pestaña nueva de la matriz.
 - **Informe de acciones**, secciones fijas: mejoras en CTA · acciones de enlazado interno · backlinks comprados (tabla) · banners · otras tareas, y el comportamiento por carpeta o por programa. Borrador revisado antes de enviar, con tiempos reales.
 - **Informe de SEO + CRO**: mapas de calor, CTAs por tipo de página, medición de conversión con página de gracias.
-- **Plan de medición de un sitio nuevo** (tabla evento · disparador · parámetros · `dataLayer.push`, sin datos personales, UTM hasta el formulario): [launch-checklist-new-site.md](launch-checklist-new-site.md).
+- **Plan de medición de un sitio nuevo** (tabla evento · disparador · parámetros · `dataLayer.push`, sin datos personales, UTM hasta el formulario): [launch-checklist-new-site.md](04-seo-tecnico.md).
 
 ---
 
@@ -138,7 +138,7 @@ Las trampas de medición (`page` frente a `query` en Search Console, rompecaché
 
 # Trampas de medición, diagnóstico de caídas y priorización
 
-Origen: auditorías reales de WordPress documentadas en la bóveda del mantenedor (anonimizadas) y los marcos de `03_Estrategia`, `04_Produccion` y `05_Medicion`. Complementa [analytics-search-console-and-decisions.md](analytics-search-console-and-decisions.md); no lo sustituye.
+Origen: auditorías reales de WordPress documentadas en la bóveda del mantenedor (anonimizadas) y los marcos de `03_Estrategia`, `04_Produccion` y `05_Medicion`. Complementa [analytics-search-console-and-decisions.md](07-medicion-y-decisiones.md); no lo sustituye.
 
 ## Índice
 

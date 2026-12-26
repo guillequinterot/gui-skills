@@ -5,7 +5,7 @@ description: Investiga, planifica, redacta, optimiza, audita, mide y actualiza c
 
 # SEO Content System
 
-> Versión 1.10.0 (sobre la 1.9.0: **keyword research de exploración** (`references/keyword-research-exploration.md`), métricas de Search Console sin pérdidas al deduplicar, SERP con procedencia verificada, tipo `servicio`, expansión sin frases cortadas y extractor de Search Console de solo lectura; ver `docs/CAMBIOS.md`). En la 1.9.0 (sobre la 1.8.0: **keyword research avanzado**: SERP y competidores, veredicto por keyword, herramientas sin pago y scripts `kwr_*.py`; ver `docs/CAMBIOS.md`). En la 1.8.0 (sobre la 1.7.0: **línea de producción de artículos de blog** (`references/blog-production-line.md`: parámetros por proyecto, esqueleto, componentes, puertas, flujo, derivados en PDF, carrusel, video y redes) y **schema en un solo bloque `@graph` OBLIGATORIO** con su kit (`assets/blog-kit/`) y su puerta (`scripts/check_schema_single_block.py`); antes, la 1.7.0, sobre la 1.6.0: **metodología de SEO Skills integrada**, marcada **[SEO Skills 2026-10]**: auditoría con puntuación, robots.txt (RFC 9309 y 22 bots), HTML renderizado, procedimiento para title y metadescripción, umbrales de imágenes, auditoría del grafo de enlaces y mapa de clústeres frente al sitio; corrige además el ejemplo de `Allow: /` por bot de IA; ver `docs/CAMBIOS.md`). En la 1.6.0 (sobre la 1.5.0: **puerta SEO para sitios de servicios y páginas nuevas**, marcada **[Auditoría 2026-10]**, derivada de una auditoría real: principios 23 a 27, modo `gate`, referencia `service-site-seo-gate.md` y script `site_seo_gate.py`; ver `docs/CAMBIOS.md`). En la 1.5.0 (sobre la 1.4.0: segunda pasada por ClickUp, Obsidian y Drive, marcada **[ClickUp 2]**: contrato por fases y control de alcance, lanzamiento de sitio nuevo, e-commerce multipaís, SEO de oferta académica, trampas de medición y diagnóstico de caídas, criterio de hecho por hallazgo; ver `docs/CAMBIOS.md`). En la 1.4.0: higiene de archivos, retiro de datos, schema con Rank Math y sin precio, riesgo de ajustes globales, matriz con brief por hallazgo, YMYL. En la 1.3.0, Las marcas **[ClickUp]**, **[Obsidian]**, **[Sheets]** y **[Drive]** señalan lo que se añadió sobre la 1.2.0, a partir de la metodología interna de la agencia (anonimizada), de la bóveda del usuario, de 18 libros de Google Sheets del equipo y de Docs, Slides y .xlsx de su Drive (solo estructura). Todo lo que no lleva marca sigue igual. Detalle en [`docs/CAMBIOS.md`](docs/CAMBIOS.md).
+> Versión 1.11.0 (sobre la 1.10.0: **tres modos con `social-content-system`** (solo SEO, solo redes, unidas), paquete para redes al terminar un artículo y mapa de conexiones; ver `docs/CAMBIOS.md`). En la 1.10.0 (sobre la 1.9.0: **keyword research de exploración** (`references/keyword-research-exploration.md`), métricas de Search Console sin pérdidas al deduplicar, SERP con procedencia verificada, tipo `servicio`, expansión sin frases cortadas y extractor de Search Console de solo lectura; ver `docs/CAMBIOS.md`). En la 1.9.0 (sobre la 1.8.0: **keyword research avanzado**: SERP y competidores, veredicto por keyword, herramientas sin pago y scripts `kwr_*.py`; ver `docs/CAMBIOS.md`). En la 1.8.0 (sobre la 1.7.0: **línea de producción de artículos de blog** (`references/blog-production-line.md`: parámetros por proyecto, esqueleto, componentes, puertas, flujo, derivados en PDF, carrusel, video y redes) y **schema en un solo bloque `@graph` OBLIGATORIO** con su kit (`assets/blog-kit/`) y su puerta (`scripts/check_schema_single_block.py`); antes, la 1.7.0, sobre la 1.6.0: **metodología de SEO Skills integrada**, marcada **[SEO Skills 2026-10]**: auditoría con puntuación, robots.txt (RFC 9309 y 22 bots), HTML renderizado, procedimiento para title y metadescripción, umbrales de imágenes, auditoría del grafo de enlaces y mapa de clústeres frente al sitio; corrige además el ejemplo de `Allow: /` por bot de IA; ver `docs/CAMBIOS.md`). En la 1.6.0 (sobre la 1.5.0: **puerta SEO para sitios de servicios y páginas nuevas**, marcada **[Auditoría 2026-10]**, derivada de una auditoría real: principios 23 a 27, modo `gate`, referencia `service-site-seo-gate.md` y script `site_seo_gate.py`; ver `docs/CAMBIOS.md`). En la 1.5.0 (sobre la 1.4.0: segunda pasada por ClickUp, Obsidian y Drive, marcada **[ClickUp 2]**: contrato por fases y control de alcance, lanzamiento de sitio nuevo, e-commerce multipaís, SEO de oferta académica, trampas de medición y diagnóstico de caídas, criterio de hecho por hallazgo; ver `docs/CAMBIOS.md`). En la 1.4.0: higiene de archivos, retiro de datos, schema con Rank Math y sin precio, riesgo de ajustes globales, matriz con brief por hallazgo, YMYL. En la 1.3.0, Las marcas **[ClickUp]**, **[Obsidian]**, **[Sheets]** y **[Drive]** señalan lo que se añadió sobre la 1.2.0, a partir de la metodología interna de la agencia (anonimizada), de la bóveda del usuario, de 18 libros de Google Sheets del equipo y de Docs, Slides y .xlsx de su Drive (solo estructura). Todo lo que no lleva marca sigue igual. Detalle en [`docs/CAMBIOS.md`](docs/CAMBIOS.md).
 
 ## Protocolo gui-skills (obligatorio)
 
@@ -102,7 +102,7 @@ Elegir uno o varios modos:
 - `technical`: revisar rastreo, indexación, canonicals, rendimiento, renderizado y schema.
 - `local`: trabajar entidades, sedes, GBP y necesidades geográficas reales.
 - `programmatic`: diseñar páginas escalables con datos y utilidad diferenciada.
-- `social-search`: adaptar contenido a descubrimiento en plataformas sociales y video.
+- `social-search`: preparar lo que SEO entrega a redes y recoger lo que vuelve ([social-search-and-copywriting.md](references/social-search-and-copywriting.md)). Ganchos, guiones, captions, calendario y comunidad son de `social-content-system`.
 - `geo`: trabajar visibilidad y citación ante sistemas de inteligencia artificial (agrupadores, ecosistema, formatos).
 - `keyword-research`: recopilar, ampliar, validar, agrupar, mapear, priorizar y medir consultas con datos verificables y asistencia de IA.
 - `entity`: construir o corregir la entidad y su presencia en grafos de conocimiento (Wikidata, `sameAs`, perfiles).
@@ -228,6 +228,7 @@ Cuando aplique, incluir:
 - Ficha de entidad e identificadores (`sameAs`, Wikidata si aplica, perfiles de autor).
 - Autoría real, con credenciales y perfil verificable.
 - Formatos complementarios previstos (video, audio, PDF) y su enlace de vuelta.
+- Si el artículo va a salir a redes: el **paquete para redes** (URL, pregunta, intención, ideas clave, pruebas, lo que no cubre); se entrega a `social-content-system`.
 - Estado de evidencia de cada afirmación: dato propio, fuente primaria, estudio de terceros o hipótesis.
 
 Leer [on-page-metadata-and-urls.md](references/on-page-metadata-and-urls.md), [title-and-description-generation.md](references/title-and-description-generation.md) **[SEO Skills 2026-10]** (cómo producir title y metadescripción), [image-seo-and-accessibility.md](references/image-seo-and-accessibility.md) y [structured-data-and-search-features.md](references/structured-data-and-search-features.md).
@@ -323,6 +324,40 @@ La memoria de largo plazo vive en el repo (HANDOFF/HANDSHAKE y la carpeta `memor
 
 No cargar toda la memoria en cada tarea. Buscar por tema y leer solo notas pertinentes. Detalle en [memory-integration.md](references/memory-integration.md).
 
+## Conexiones con otras skills
+
+Mapa completo (cuándo, qué se pasa, qué vuelve, estado): [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md).
+
+| Modo | Cuándo | Qué se carga |
+|---|---|---|
+| **Solo SEO** | piden una página, un artículo, una auditoría o keywords | esta skill |
+| **Solo redes** | piden ganchos, guiones, posts, calendario o comunidad, sin artículo | `social-content-system` |
+| **Unidas** | un artículo da videos y posts que llevan a él, o lo que preguntan en redes mejora el artículo | las dos |
+
+Ninguna obliga a usar la otra. Al cerrar un artículo se ofrece el modo «unidas» en una línea, sin imponerlo. Además: imagen, láminas y PDF → `direct-visual-design`; video → `video-editing-ai-agent`; borrador o programación → `buffer-social-post`, con el registro de `contenido-sin-slop`; traspaso a otra IA o persona → `handoff-handshake-ia`. Al medir, las consultas que Search Console muestre de las cuentas de redes del dueño (propiedades de plataforma) se pasan a `social-content-system`.
+
+| Con quién y cuándo | Le paso | Recibo |
+|---|---|---|
+| `social-content-system`: artículo publicado que va a redes | paquete para redes: URL, pregunta, intención, ideas clave, pruebas, lo que no cubre | piezas con gancho propio y enlaces medidos |
+| `social-content-system`: piden contenido, ganchos o calendario sin página | negocio, audiencia y país | estrategia, fichas y guiones |
+| `social-content-system`: al medir, hay consultas de una cuenta de redes | consultas, clics, impresiones y periodo | ganchos o segundas partes con esas palabras |
+| `contenido-sin-slop`: antes de entregar o publicar | texto final y fuentes | publicar, reescribir o descartar |
+| `direct-visual-design`: imagen, láminas o PDF | texto aprobado, medidas y marca | piezas con `alt` propuesto |
+| `video-editing-ai-agent`: video del artículo | guion con fuentes | video horizontal y vertical |
+| `rea-reverse-engineer`: entender un competidor | URL y pregunta concreta | ficha de referencia |
+| `buffer-social-post`: post del artículo listo | texto, URL medida y fila del registro | borrador o programación |
+| `web-go-high-level-ia`: la página vive en el constructor | textos, metas, schema y enlaces | página verificada |
+| `handoff-handshake-ia`: traspaso | estado, decisiones y pendientes | traspaso con acuse |
+
+| Me llaman | Recibo | Devuelvo |
+|---|---|---|
+| `social-content-system`: elegir temas y saber qué se busca (exploración) | frases textuales con red, fecha y veces | temas, intención, etapa y evidencia, o «sin dato» |
+| `social-content-system`: una pregunta se repite y ninguna página la responde | pregunta, veces, redes, respuesta y prueba que funcionó | página nueva, sección o nada |
+| `social-content-system`: a los 14 o 28 días de las piezas de un artículo (`update`) | dudas sin resolver, correcciones y llegadas | artículo actualizado o el motivo para no hacerlo |
+| `video-aprender`: de un video salen temas para un artículo | ideas con cita y tiempo | intención y brief |
+| `web-go-high-level-ia`: una ruta necesita SEO | ruta y objetivo | title, metadescripción, H1 y schema |
+| `handoff-handshake-ia`: retomar contenido | ficha y registro de la puerta | trabajo retomado |
+
 ## Sub-skill: implementación web en el constructor de GoHighLevel
 
 `web-go-high-level-ia` es sub-skill propia de esta skill (y de `direct-visual-design`) para todo SEO que se **implementa dentro del constructor de IA de GoHighLevel** (AI Studio, TanStack Start): `head()` por ruta (title, description, canonical, og:*, schema JSON-LD), un solo `h1`, `noindex` mientras una página sea provisional, enlazado interno con `<Link>`, `alt` + `width/height` en imágenes (el CDN de Medios **renombra los archivos**: el nombre del archivo servido no aporta señal), `og:image` absoluta, medición por `data-track`. Esta skill decide **qué se escribe y se indexa**; `web-go-high-level-ia` decide **cómo se construye y transfiere** (ver `references/06-seo-en-ghl-ai-studio.md` de la skill externa `web-go-high-level-ia`). Cuando el trabajo SEO vaya a vivir en una web de GHL AI Studio, cargar también esa skill. Vive en este mismo repo: `skills/web-go-high-level-ia/`.
@@ -349,7 +384,7 @@ El formato `SKILL.md` es común. La instalación en Claude Code la hace el insta
 - Keyword research con herramientas sin pago: [keyword-research-free-tools.md](references/keyword-research-free-tools.md)
 - Cada cuánto repetir el keyword research y qué eventos adelantan una revisión: [keyword-research-cadence-and-triggers.md](references/keyword-research-cadence-and-triggers.md)
 - SEO local y programático: [programmatic-and-local-seo.md](references/programmatic-and-local-seo.md)
-- Social SEO: [social-search-and-copywriting.md](references/social-search-and-copywriting.md)
+- Redes: paquete que entrega SEO y lo que vuelve, [social-search-and-copywriting.md](references/social-search-and-copywriting.md); el método de redes está en `social-content-system`
 - Evidencia: [source-verification-and-evidence.md](references/source-verification-and-evidence.md)
 - Registro oficial: [official-source-register.md](references/official-source-register.md)
 

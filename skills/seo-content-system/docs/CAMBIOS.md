@@ -1,3 +1,16 @@
+# CAMBIOS v1.10.0 → v1.11.0 (2026-12-26)
+
+Origen: nace la skill hermana `social-content-system` y el dueño pide que sirvan por separado y también unidas.
+
+- **Tres modos** en `SKILL.md`: solo SEO, solo redes, unidas. Ninguno obliga a cargar la otra skill.
+- **Paquete para redes:** qué entrega esta skill al terminar un artículo y qué hace con lo que vuelve de comentarios y mensajes.
+- **`social-search-and-copywriting.md` reescrita:** ganchos, llamadas a la acción y adaptación por formato pasan a `social-content-system`. Se conserva la verificación de afirmaciones sobre algoritmos. El nombre del archivo no cambia, para no romper enlaces.
+- **Corrección en `blog-production-line.md`:** se quita «Instagram y TikTok no enlazan»; depende de la cuenta y del lugar, y se consulta en `social-content-system`.
+- **Mapa de conexiones:** se enlaza `shared/conexiones-skills.md`, fuente única.
+- **Guía mínima de redes** dentro de esa referencia, para entornos sin `social-content-system` (búsqueda social, adaptación, gancho, llamada a la acción y puerta de calidad).
+- **Versión web:** `build_hosted.py` reescribe los enlaces entre archivos al documento consolidado; lo que no viaja en el paquete queda como texto.
+- **Sin probar:** el recorrido artículo → redes → artículo en un caso real, ni el paquete web en un Project limpio.
+
 # CAMBIOS v1.9.0 → v1.10.0 (2026-12-26)
 
 Origen: una revisión de uso real de la 1.9.0 (ocho hallazgos) y una exploración de keywords repartida en tres ejecutores, cuyo método se resume sin datos del caso.

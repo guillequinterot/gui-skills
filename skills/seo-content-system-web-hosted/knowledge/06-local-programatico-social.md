@@ -1,8 +1,8 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 6e00f0db0ea9). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella bbd9b8e1e233). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # SEO local, programático y social search
 
-Entidades y necesidades geográficas reales, páginas escalables con datos, y adaptación de contenido a descubrimiento social.
+Entidades y necesidades geográficas reales, páginas escalables con datos, y qué se entrega a redes al terminar un artículo.
 
 ---
 
@@ -119,7 +119,7 @@ Usa una ficha de validación por variable, los atributos SÍ/NO y los productos 
 
 ## Ampliación [ClickUp 2]: publicación escalonada, logística de landings y GBP
 
-Origen: landings geolocalizadas por país y ciudad de dos cuentas y un programático de e-commerce (anonimizado). Referencias hermanas: [education-program-seo.md](education-program-seo.md) y [ecommerce-seo-multicountry.md](ecommerce-seo-multicountry.md).
+Origen: landings geolocalizadas por país y ciudad de dos cuentas y un programático de e-commerce (anonimizado). Referencias hermanas: [education-program-seo.md](06-local-programatico-social.md) y [ecommerce-seo-multicountry.md](04-seo-tecnico.md).
 
 ### Publicación escalonada por país o ciudad
 1. Subdirectorio por país con **hreflang** (`es-XX` + `x-default`) y **noindex hasta que el redactor edite** la página (evita que salga contenido de otro contexto).
@@ -145,7 +145,7 @@ Antes de optimizar una ficha: **documento de variables de la ficha** (categoría
 
 # SEO para oferta académica: programas como unidad de trabajo [ClickUp 2]
 
-Origen: tres años de listas de SEO de dos universidades (una con 98 programas), su rediseño web y sus landings de pauta (anonimizado). **Cobertura parcial:** quedaron sin leer las listas de otras universidades; las secuencias de rediseño salen en parte de títulos de tarea. Complementa [programmatic-and-local-seo.md](programmatic-and-local-seo.md), [editorial-pattern-long-form.md](editorial-pattern-long-form.md) y [migration-redirects-and-validation.md](migration-redirects-and-validation.md).
+Origen: tres años de listas de SEO de dos universidades (una con 98 programas), su rediseño web y sus landings de pauta (anonimizado). **Cobertura parcial:** quedaron sin leer las listas de otras universidades; las secuencias de rediseño salen en parte de títulos de tarea. Complementa [programmatic-and-local-seo.md](06-local-programatico-social.md), [editorial-pattern-long-form.md](02-redaccion-y-estilo.md) y [migration-redirects-and-validation.md](04-seo-tecnico.md).
 
 ## Índice
 
@@ -166,7 +166,7 @@ Origen: tres años de listas de SEO de dos universidades (una con 98 programas),
 
 1. **El programa académico es la unidad de optimización**, no la página suelta ni la keyword.
 2. El catálogo oficial vigente es la fuente de verdad para nombres, planes de estudio y créditos. Validar el catálogo **antes** de asignar tareas (apareció en una lista priorizada un programa que no existía).
-3. Quitar las promesas no sostenibles (p. ej. salariales) y mantener coherentes los avisos de acreditación, licencia y convocatoria; ver [editorial-quality-gates.md](editorial-quality-gates.md).
+3. Quitar las promesas no sostenibles (p. ej. salariales) y mantener coherentes los avisos de acreditación, licencia y convocatoria; ver [editorial-quality-gates.md](02-redaccion-y-estilo.md).
 4. Consistencia de tratamiento (tuteo o usted) en todos los textos: el cliente lo reclamó.
 
 ## Priorización por dato comercial
@@ -191,8 +191,8 @@ Orden implícito del sprint: (1) mapa de keywords por programa (insumo de todo) 
 ## Keyword, metadatos y schema por programa
 
 - **Keyword por programa:** principal + 2-4 secundarias = nivel + disciplina + modalidad + ciudad, con volumen y posición actual. Hoja: programa · URL · principal · secundarias · volumen · posición. KWR separado por nivel (pregrado, posgrado, virtual) y por marca/especialidades. **Release de keywords por convocatoria**: tanda 1 con la matriz táctica; tanda 2 con el resto de programas de la convocatoria.
-- **Metadatos:** reglas del cliente (en un caso: título 58 caracteres, metadescripción 140) en vez de un rango universal; ver [on-page-metadata-and-urls.md](on-page-metadata-and-urls.md). No tocar el nombre oficial del programa; un H1 duplicado se corrige en la plantilla.
-- **Schema:** `EducationalOccupationalProgram` (nombre, nivel, duración, modalidad, ciudad) en la **plantilla**, una sola vez, y `CollegeOrUniversity` en la home; validar todas las URLs **en lote** en el validador de schema.org. Ver [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md).
+- **Metadatos:** reglas del cliente (en un caso: título 58 caracteres, metadescripción 140) en vez de un rango universal; ver [on-page-metadata-and-urls.md](03-on-page-y-datos-estructurados.md). No tocar el nombre oficial del programa; un H1 duplicado se corrige en la plantilla.
+- **Schema:** `EducationalOccupationalProgram` (nombre, nivel, duración, modalidad, ciudad) en la **plantilla**, una sola vez, y `CollegeOrUniversity` en la home; validar todas las URLs **en lote** en el validador de schema.org. Ver [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md).
 - **FAQs:** 4-6 preguntas por programa a partir de **consultas de Search Console con impresiones que la página no responde**.
 
 ## Programas hermanos y canibalización
@@ -225,7 +225,7 @@ Tras un montaje masivo (decenas de concentraciones en pocas semanas) una auditor
 
 ## Contenido: entrevistas, artículos y ciclos propedéuticos
 
-- **Entrevista a un decano o experto = motor de contenido** con cinco salidas (blogpost, presentación, resumen ejecutivo, tabla de datos, infografía); ver [sme-interview-guide.md](../assets/templates/sme-interview-guide.md). **SEO revisa las preguntas antes de entregarlas** para sacar keywords naturales, dudas frecuentes y datos duros.
+- **Entrevista a un decano o experto = motor de contenido** con cinco salidas (blogpost, presentación, resumen ejecutivo, tabla de datos, infografía); ver [sme-interview-guide.md](11-plantillas.md). **SEO revisa las preguntas antes de entregarlas** para sacar keywords naturales, dudas frecuentes y datos duros.
 - **Ciclos propedéuticos** (técnico → tecnólogo → profesional, con homologación): añadir 2-3 rutas de formación al contenido. Bloque por ciclo: nombre de la salida · lo que sabrás hacer (3) · dónde podrás trabajar. Se puede explicar el valor de cada ciclo **sin mostrar el plan de estudios**. En una landing, el titular vende **al profesional**, no al técnico; nombrar los tres niveles; módulo bajo el pliegue; ocultar testimonios genéricos repetidos.
 - **Artículos de pregrado**: ángulo campo laboral, salario y perspectivas en el país + año (los pregrados no tienen especializaciones).
 - **Pipeline podcast → artículo** (una tarea por paso): ficha del episodio → imágenes de encabezado (web y LinkedIn) → ficha con botón de descarga de PDF → recursos del podcast (PDF) → versión artículo en el CMS → versión LinkedIn → programas relacionados.
@@ -239,14 +239,14 @@ Para programas replicados por país en un CMS donde la plantilla no se puede cam
 - Estructura: validadores de números (estudiantes, ciudades) · ciudades del país · testimonios y reseñas · industrias del país que más demandan el programa · FAQs geolocalizadas · mapa o tarjetas por país.
 - Guía de contenido por país: oportunidades comerciales, industrias y sectores con mayor impacto, quién cursa el programa, para qué sirve en el año actual.
 - Hoja de personalización: país · programa · responsable · fecha · documento · URL de la versión por país. Competidores: 2-3 por país.
-- **Publicación escalonada**: subdirectorio por país con hreflang (`es-XX` + `x-default`), **noindex hasta que el redactor edite** (evita residuos de contexto de otro país), tarea «Colocar INDEX» y luego «Indexar en GSC»; QA de residuos de contexto entre países. Detalle en [programmatic-and-local-seo.md](programmatic-and-local-seo.md).
+- **Publicación escalonada**: subdirectorio por país con hreflang (`es-XX` + `x-default`), **noindex hasta que el redactor edite** (evita residuos de contexto de otro país), tarea «Colocar INDEX» y luego «Indexar en GSC»; QA de residuos de contexto entre países. Detalle en [programmatic-and-local-seo.md](06-local-programatico-social.md).
 - Si el proveedor del CMS rompe traducciones (bloques huérfanos), abrir ticket y registrar el bloqueo con fecha.
 
 ## Matriz maestra de oferta académica
 
 Hoja con **una pestaña por nivel**; columnas: programa · URL actual · **URL de pruebas** (nuevo slug) · metatítulo · meta descripción · imagen. **Nuevas columnas siempre a la izquierda** (no rompe fórmulas). Una sola matriz sirve para redirecciones, metadatos e imágenes, y para el seguimiento de aprobación por color: **verde** aprobado · **azul** comentarios del cliente por atender · **naranja** ajustado y listo para reenviar · **amarillo/rojo/rosado** pendientes; más una columna «implementado». Las tareas apuntan a la pestaña, no copian datos.
 
-Reglas de imagen destacada: `.webp`, menos de 100 kB, nombre en minúscula sin tildes, `ñ`, símbolos ni espacios, palabras separadas por guion medio y **nombre = nombre del artículo**; enlace en una columna de la hoja para que SEO la implemente. Ver [image-seo-and-accessibility.md](image-seo-and-accessibility.md).
+Reglas de imagen destacada: `.webp`, menos de 100 kB, nombre en minúscula sin tildes, `ñ`, símbolos ni espacios, palabras separadas por guion medio y **nombre = nombre del artículo**; enlace en una columna de la hoja para que SEO la implemente. Ver [image-seo-and-accessibility.md](03-on-page-y-datos-estructurados.md).
 
 ## Rediseño con foco SEO
 
@@ -269,93 +269,90 @@ Secuencia observada: **auditoría base** (hoja) → talleres internos y con el c
 
 ## Fuente original: `social-search-and-copywriting.md`
 
-# Búsqueda social y copywriting
+# SEO y redes: qué se entrega y qué vuelve
 
-## Índice
+El método completo de redes (estrategia, ganchos, guiones, comunidad, calendario, medición) está en la skill `social-content-system`. Aquí queda la parte de SEO y, al final, una guía mínima para cuando esa skill no está disponible en el entorno.
 
-- Principio
-- Investigación
-- Adaptación
-- Hooks
-- CTA
-- Verificación
-- Medición
+## Tres modos
 
-## Principio
+- **Solo SEO:** página o artículo. No hace falta nada de redes.
+- **Solo redes:** no hay artículo. Se usa `social-content-system`; de aquí toma, si la pide, la intención del tema. Sin esa skill, la guía mínima.
+- **Unidas:** el artículo da piezas que llevan a él, y las preguntas de la gente mejoran el artículo.
 
-Las plataformas sociales también funcionan como sistemas de descubrimiento, pero sus señales y formatos cambian. Verificar documentación oficial y datos propios antes de establecer reglas.
+## Paquete para redes
 
-## Investigación
-
-Combinar:
-
-- Preguntas de audiencia.
-- Búsqueda interna de la plataforma.
-- Comentarios y soporte.
-- Tendencias con fecha.
-- Datos de retención y búsqueda.
-- Consultas de Search Console cuando el contenido también aparece en web.
-
-## Adaptación
-
-Mantener el significado y adaptar:
-
-- Apertura.
-- Duración.
-- Formato visual.
-- Subtítulos.
-- Densidad.
-- CTA.
-
-No copiar un artículo completo dentro de un carrusel.
-
-## Hooks
-
-Un hook puede:
-
-- Nombrar el problema.
-- Presentar un resultado.
-- Contrastar opciones.
-- Formular una pregunta real.
-- Mostrar una evidencia.
-
-No existe una fórmula ganadora universal ni una obligación rígida de “tres segundos”. Evitar promesas extremas y agitación artificial.
-
-## CTA
-
-Elegir según journey:
-
-- Guardar o compartir para utilidad recurrente.
-- Ver recurso para profundizar.
-- Comparar opciones.
-- Solicitar información.
-- Reservar o comprar.
-
-No usar “comenta una palabra” si no existe un flujo real de entrega.
-
-## Verificación
-
-Para afirmaciones sobre algoritmo:
+Se entrega al terminar un artículo que saldrá a redes, con la página **ya publicada y abierta**:
 
 ```text
-Plataforma:
-Fuente oficial:
-Fecha:
-Mercado:
-Tipo de cuenta:
-Hipótesis:
-Datos propios:
-Estado:
+URL y fecha en que se comprobó:
+Pregunta principal (como la dice la gente):
+Intención y etapa:
+Qué debe hacer quien lo lee:
+Ideas clave (3 a 7), cada una con:
+  - la sección del artículo donde está
+  - la prueba y su fuente
+  - lo propio que se puede mostrar (foto, caso, demostración)
+Lo que el artículo NO cubre:
+Avisos obligatorios (riesgo, salud, legal):
 ```
 
-## Medición
+Condiciones para que funcione:
 
-Relacionar alcance con:
+- Cada idea se entiende sin leer el resto. Si no, no sirve para una pieza.
+- El artículo tiene algo que la pieza no puede dar entera: tabla, pasos, comparación, plantilla o caso. Si no lo tiene, no hay razón para visitarlo: mejorarlo antes.
+- No se resume el artículo entero en un carrusel ni se promete lo que la página no trae.
 
-- Búsquedas.
-- Retención.
-- Visitas de perfil.
-- Clics.
-- Leads.
-- Conversiones.
-- Aparición en Google cuando corresponda.
+## Enlace y medición
+
+- Enlaces con `utm_source` (la red), `utm_medium=social`, `utm_campaign` (el artículo) y `utm_content` (la pieza). Nunca en enlaces internos ni con datos personales.
+- En Google Analytics se mira cuánta gente llegó desde cada red y qué hizo después. Un enlace compartido en el perfil no dice qué pieza trajo la visita.
+- Dónde se puede enlazar cambia por red y por cuenta: comprobarlo en la ayuda oficial antes de prometer «enlace en la descripción».
+- **Search Console** admite desde julio de 2026 propiedades de Instagram, TikTok, X y YouTube, que verifica el dueño de cada cuenta. Muestran cómo aparecen esos posts **en Google**, no dentro de la red ([ayuda oficial](https://support.google.com/webmasters/answer/17148418?hl=en), abierta el 2026-12-26).
+
+## Lo que vuelve al artículo
+
+| De redes llega | Decisión de SEO |
+|---|---|
+| Pregunta repetida sin respuesta en el artículo | añadir sección o pregunta frecuente |
+| Pregunta con vida propia | pasarla por exploración de keywords; no crear la página solo por eso |
+| La gente usa otras palabras | revisar subtítulos y título con datos de búsqueda |
+| Corrección o dato nuevo | verificar en la fuente, actualizar y poner fecha |
+| Una pieza lo explica mejor | incrustar el video en esa sección, con texto alrededor |
+
+Comentarios, vistas o «me gusta» **no son volumen de búsqueda**: se anotan como señal social, con red y fecha, y no se mezclan con las cifras de keywords.
+
+## Afirmaciones sobre algoritmos
+
+No se escriben como hecho sin: plataforma, fuente oficial, fecha, mercado y tipo de cuenta. Si falta algo, van como hipótesis.
+
+## Guía mínima de redes (sin `social-content-system`)
+
+Para buscar en redes o adaptar un artículo cuando solo está esta skill. Decir que es la versión reducida: no cubre estrategia, comunidad ni calendario.
+
+**1. Investigar la búsqueda social**
+
+- Reunir frases tal como las dice la gente: comentarios, mensajes y preguntas de venta propios; sugerencias del buscador de cada red, escritas a mano; consultas de Search Console.
+- Anotar cada frase con red, fecha y veces que apareció, sin nombres ni usuarios. Sin dato, se escribe «sin dato».
+- No automatizar la recolección ni copiar listas, comentarios o datos de las plataformas; revisar sus términos vigentes.
+
+**2. Adaptar el artículo**
+
+- Cada pieza responde **una** pregunta y se entiende sola: da una respuesta útil, dice qué falta y dónde está en el artículo.
+- Se adapta por red la apertura, la duración, el formato visual, los subtítulos, la densidad y la llamada a la acción.
+
+**3. Gancho**
+
+- Nombrar el problema, mostrar el resultado, contrastar opciones, hacer una pregunta real o enseñar la prueba. Imagen, texto en pantalla y primera frase apuntan a lo mismo.
+- Lo prometido está dentro de la pieza. Sin promesas extremas ni fórmulas «ganadoras»; la duración ideal se mide con datos propios.
+
+**4. Llamada a la acción:** una por pieza, según el momento: guardar o compartir, ver el artículo, comparar, pedir información, reservar o comprar. «Comenta una palabra» solo si existe de verdad la entrega.
+
+**5. Puerta de calidad (antes de entregar; si falla, se reescribe o se descarta)**
+
+- Se sabe para quién es y qué le resuelve.
+- Trae algo propio y comprobable (caso, dato, demostración); nada inventado.
+- Cada dato tiene fuente abierta y fecha.
+- Lo prometido está en la pieza y en el artículo publicado.
+- Una persona la leyó completa, con el texto, los medios y los subtítulos finales. Se anota pieza, versión, qué se corrigió, quién y la decisión; si algo cambia, se repite.
+
+**6. Medir:** comparar con lo propio, no con ajenos: retención, búsquedas, visitas de perfil, clics al artículo, contactos y ventas. Lo que no se puede atribuir a una pieza no se reparte.

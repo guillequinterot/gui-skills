@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 0c8654ad60e4). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 0c8654ad60e4). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Keyword research asistido por IA en entornos alojados
 
@@ -15,7 +15,7 @@ Documento de referencia para `seo-content-system` en entornos web alojados que n
 Fecha de revisión: 2026-08-26 (vigencia parcial y procedimiento: 2026-12-26)  
 Revisión recomendada: trimestral o cuando cambien las capacidades de ChatGPT, Claude o los conectores utilizados.
 
-Para la frecuencia con la que repetir cada tipo de keyword research (fundacional, revisión de mapa, minería de oportunidad) y qué eventos deben adelantar una revisión, ver [keyword-research-cadence-and-triggers.md](keyword-research-cadence-and-triggers.md).
+Para la frecuencia con la que repetir cada tipo de keyword research (fundacional, revisión de mapa, minería de oportunidad) y qué eventos deben adelantar una revisión, ver [keyword-research-cadence-and-triggers.md](01-estrategia-y-arquitectura.md).
 
 ## Índice
 
@@ -70,8 +70,8 @@ Agregar después de `### 3. Establecer la evidencia`:
 
 Antes de investigar keywords, comprobar capacidades reales de la sesión.
 
-- Si existe acceso autorizado al sistema de archivos, procesos locales, Obsidian, exportaciones locales o MCP local, leer [keyword-research-ia-local-desktop.md](keyword-research-ia-local-desktop.md).
-- Si la ejecución ocurre en ChatGPT.com, Claude.ai u otro entorno alojado sin acceso al equipo, leer [keyword-research-ia-web-hosted.md](keyword-research-ia-web-hosted.md).
+- Si existe acceso autorizado al sistema de archivos, procesos locales, Obsidian, exportaciones locales o MCP local, leer keyword-research-ia-local-desktop.md (`keyword-research-ia-local-desktop.md`, no incluido en este paquete).
+- Si la ejecución ocurre en ChatGPT.com, Claude.ai u otro entorno alojado sin acceso al equipo, leer [keyword-research-ia-web-hosted.md](09-keyword-research-hosted.md).
 - Si existen conectores remotos, verificar cada uno antes de usarlo.
 - No interpretar una aplicación de escritorio como acceso local cuando el conector se ejecuta desde la nube.
 - No afirmar acceso a una cuenta, archivo, Sheet, API, CMS, bóveda o rastreador hasta comprobarlo.
@@ -212,7 +212,7 @@ Solo se revisó lo de esta tabla; el resto de la referencia sigue con su fecha o
 | Google Trends API | alfa para pocos probadores, con solicitud | [anuncio](https://developers.google.com/search/blog/2025/07/trends-api) |
 | Ahrefs y Semrush por MCP | requieren plan de pago | [Ahrefs](https://docs.ahrefs.com/en/mcp/docs/introduction), [Semrush](https://developer.semrush.com/api/v4/semrush-mcp/overview/) |
 
-Qué se puede hacer sin pagar, con límites y comandos: [keyword-research-free-tools.md](keyword-research-free-tools.md).
+Qué se puede hacer sin pagar, con límites y comandos: [keyword-research-free-tools.md](09-keyword-research-hosted.md).
 
 ## Fuentes oficiales y URLs
 
@@ -419,13 +419,13 @@ seasonality
 buyer_persona
 ```
 
-`verdict` y `skip_reason` son el veredicto por keyword (`ir`, `quiza`, `saltar`, `sin_serp`) con su razón; en `assets/templates/keyword-veredicto.csv` son las columnas `veredicto`, `razon`, `tipos_serp`, `autoridad_mas_debil` y `metrica`. Ver [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+`verdict` y `skip_reason` son el veredicto por keyword (`ir`, `quiza`, `saltar`, `sin_serp`) con su razón; en `assets/templates/keyword-veredicto.csv` son las columnas `veredicto`, `razon`, `tipos_serp`, `autoridad_mas_debil` y `metrica`. Ver [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md).
 
 Usar `not_available` cuando falte un dato. No completar métricas mediante conocimiento general del modelo.
 
 ## Flujo SEO completo
 
-Este flujo es el **diagnóstico**. Si piden búsquedas que no conocen, o el alcance no está claro, declararlo y ofrecer antes el **descubrimiento** ([keyword-research-exploration.md](keyword-research-exploration.md)).
+Este flujo es el **diagnóstico**. Si piden búsquedas que no conocen, o el alcance no está claro, declararlo y ofrecer antes el **descubrimiento** ([keyword-research-exploration.md](09-keyword-research-hosted.md)).
 
 ### 1. Contexto
 
@@ -443,17 +443,17 @@ Procesar Search Console y GA4. Priorizar consultas reales y páginas que ya mues
 
 Usar Keyword Tool, Keyword Planner, Trends, Bing, competidores, SERP y lenguaje de usuarios. Marcar las ideas de IA como hipótesis hasta validarlas.
 
-Expansión y limpieza: secciones 2 y 5 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md). Sin ejecución de scripts, aplicar los mismos pasos a mano: descartes con motivo, una sola fuente de volumen y variantes sin sumar. No automatizar autocompletados.
+Expansión y limpieza: secciones 2 y 5 de [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md). Sin ejecución de scripts, aplicar los mismos pasos a mano: descartes con motivo, una sola fuente de volumen y variantes sin sumar. No automatizar autocompletados.
 
 ### 5. SERP e intención
 
 Consultar resultados actuales cuando la herramienta web lo permita. Registrar país, idioma, ubicación, dispositivo, fecha y tipos de resultados. No usar una SERP global para una estrategia local sin advertencia.
 
-Cerrar cada candidata con veredicto y razón (sección 7 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)); sin resultados capturados es `sin_serp`.
+Cerrar cada candidata con veredicto y razón (sección 7 de [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md)); sin resultados capturados es `sin_serp`.
 
 ### 6. Clustering
 
-Agrupar por respuesta, necesidad e intención. Separar cuando cambien entidad, ubicación, formato, profundidad o acción. No crear una URL por cada variación. Para decidir una o dos páginas, contar las URL comunes del top 10 contra el pilar (sección 8 de [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)).
+Agrupar por respuesta, necesidad e intención. Separar cuando cambien entidad, ubicación, formato, profundidad o acción. No crear una URL por cada variación. Para decidir una o dos páginas, contar las URL comunes del top 10 contra el pilar (sección 8 de [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md)).
 
 ### 7. Mapa de URLs
 
@@ -573,7 +573,7 @@ En cada prioridad: país, periodo, fuente y unidad, separando oportunidad observ
 
 # Keyword research: diagnóstico y descubrimiento
 
-Cuando piden «un keyword research» sin decir para qué, hay dos trabajos distintos. Este archivo fija cómo declararlo y cómo hacer el descubrimiento. El diagnóstico sigue la ruta local o web y [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+Cuando piden «un keyword research» sin decir para qué, hay dos trabajos distintos. Este archivo fija cómo declararlo y cómo hacer el descubrimiento. El diagnóstico sigue la ruta local o web y [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md).
 
 Las cifras marcadas **[Propuesta]** salen de una sola ejecución: son un punto de partida, no una regla.
 
@@ -609,7 +609,7 @@ Probar los siete y decir cuál no aplica y por qué:
 6. **Herramientas y recursos** que se buscan (calculadoras, listas de chequeo, plantillas, ejemplos): posibles imanes de clientes.
 7. **Momentos de negocio** que disparan la compra (lanzar, abrir sede, cambiar de marca, exportar) y ciudades.
 
-Fuentes sin pago y sus límites: [keyword-research-free-tools.md](keyword-research-free-tools.md). A terceros solo van términos genéricos: nunca el nombre, el dominio ni los clientes del dueño. No automatizar buscadores.
+Fuentes sin pago y sus límites: [keyword-research-free-tools.md](09-keyword-research-hosted.md). A terceros solo van términos genéricos: nunca el nombre, el dominio ni los clientes del dueño. No automatizar buscadores.
 
 ### 3. Minar competidores de su liga
 
@@ -662,7 +662,7 @@ En cada prioridad van **país, periodo, fuente y unidad**, y se separa lo observ
 
 ## Después del descubrimiento
 
-Los temas aprobados entran al flujo normal: SERP verificada, veredicto, una o dos páginas y brief ([keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md)). Si el pedido fue «ambos», aquí se cruza con lo que ya posiciona.
+Los temas aprobados entran al flujo normal: SERP verificada, veredicto, una o dos páginas y brief ([keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md)). Si el pedido fue «ambos», aquí se cruza con lo que ya posiciona.
 
 ---
 
@@ -670,7 +670,7 @@ Los temas aprobados entran al flujo normal: SERP verificada, veredicto, una o do
 
 # Keyword research: SERP y competidores
 
-Procedimientos para pasar de una semilla a una decisión por keyword. Complementa [keyword-research-and-query-mapping.md](keyword-research-and-query-mapping.md) (clústeres, mapa y canibalización). Con qué herramientas hacerlo sin pagar: [keyword-research-free-tools.md](keyword-research-free-tools.md).
+Procedimientos para pasar de una semilla a una decisión por keyword. Complementa [keyword-research-and-query-mapping.md](01-estrategia-y-arquitectura.md) (clústeres, mapa y canibalización). Con qué herramientas hacerlo sin pagar: [keyword-research-free-tools.md](09-keyword-research-hosted.md).
 
 ## Índice
 
@@ -726,7 +726,7 @@ DR y DA son métricas de proveedores distintos: no se comparan ni se convierten.
 
 ## 1. Encuadrar y sembrar
 
-Si el pedido no dice si quiere mejorar lo que ya posiciona o descubrir búsquedas nuevas, declararlo y ofrecerlo antes: [keyword-research-exploration.md](keyword-research-exploration.md).
+Si el pedido no dice si quiere mejorar lo que ya posiciona o descubrir búsquedas nuevas, declararlo y ofrecerlo antes: [keyword-research-exploration.md](09-keyword-research-hosted.md).
 
 1. Decir qué estudio es: sitio nuevo, sitio existente o una sola intención (V1 01:31).
 2. Por perfil de comprador: dolor, motivación, cómo se monetiza y si es viable atenderlo (V1 17:25–21:29). Preguntar qué acción deja dinero.
@@ -821,7 +821,7 @@ Script: `scripts/kwr_serp_agrupar.py`. El archivo `--pares` trae todas las parej
 
 ## 9. Priorizar
 
-Dos vistas opcionales. Ninguna sustituye la puntuación explicable de [keyword-research-and-query-mapping.md](keyword-research-and-query-mapping.md).
+Dos vistas opcionales. Ninguna sustituye la puntuación explicable de [keyword-research-and-query-mapping.md](01-estrategia-y-arquitectura.md).
 
 - **Viabilidad rápida:** competencia × visibilidad × rentabilidad, cada una de 1 a 3, siendo 3 lo favorable (competencia baja = 3) (V1 48:25–48:34; método de terceros). Plantilla: `assets/templates/keyword-viabilidad.csv`.
 - **Tamaño de la oportunidad:** volumen × intención × dificultad por clúster (V3 03:11), con tráfico potencial si una herramienta lo da (V2 12:29).
@@ -873,7 +873,7 @@ Los CSV de entrada van en UTF-8 con la cabecera en la primera línea; una export
 
 # Keyword research sin pagar: herramientas, conexión y límites
 
-**Límites y precios comprobados el 2026-12-26** (hora de Bogotá). Cambian: antes de depender de uno, abrir su fuente. Procedimiento: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+**Límites y precios comprobados el 2026-12-26** (hora de Bogotá). Cambian: antes de depender de uno, abrir su fuente. Procedimiento: [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md).
 
 ## Índice
 

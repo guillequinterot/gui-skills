@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 39bc61e14024). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 39bc61e14024). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # GEO: citación en IA, entidades y densidad de señales
 
@@ -119,7 +119,7 @@ La metodología sigue siendo válida a nivel de entidad y ecosistema. Deja de se
 3. **Diversidad multimedia.** Embeber videos, audios y resúmenes en PDF dentro del agrupador para enriquecer la retención.
 4. **Esquemas ricos.** Jerarquías impecables H1–H6 y marcado de datos estructurados (Schema, FAQ) para facilitar la eficiencia de recuperación.
 
-Complementar con [entity-presence-and-knowledge-graph.md](entity-presence-and-knowledge-graph.md), [channel-diversification-and-youtube-seo.md](channel-diversification-and-youtube-seo.md), [community-search-reddit-quora.md](community-search-reddit-quora.md) y [signal-density-methodology-and-kpi.md](signal-density-methodology-and-kpi.md) (taxonomía de señales, KPI Beta y roadmap 30-60-90 para ejecutar esto por fases).
+Complementar con [entity-presence-and-knowledge-graph.md](05-geo-y-citacion-ia.md), [channel-diversification-and-youtube-seo.md](05-geo-y-citacion-ia.md), [community-search-reddit-quora.md](05-geo-y-citacion-ia.md) y [signal-density-methodology-and-kpi.md](05-geo-y-citacion-ia.md) (taxonomía de señales, KPI Beta y roadmap 30-60-90 para ejecutar esto por fases).
 
 ## Errores frecuentes
 
@@ -192,7 +192,7 @@ Fuentes públicas que respaldan cada atributo:
 
 Regla de consistencia: el nombre, la descripción y los atributos deben coincidir **carácter por carácter** entre el sitio, Schema, Google Business Profile, LinkedIn, directorios y perfiles sociales. La incoherencia es lo que impide que el sistema fusione todas las menciones en una sola entidad.
 
-Ver también el umbral de coherencia y la lógica de agrupadores en [ai-citation-and-geo-playbook.md](ai-citation-and-geo-playbook.md).
+Ver también el umbral de coherencia y la lógica de agrupadores en [ai-citation-and-geo-playbook.md](05-geo-y-citacion-ia.md).
 
 ## Tripletas semánticas
 
@@ -241,10 +241,10 @@ Además de Wikidata, la entidad debe existir donde los sistemas la puedan resolv
 - **Google Business Profile** completo y consistente (si hay componente local).
 - **Perfiles verificados** de la organización y de sus personas clave, especialmente LinkedIn — el playbook de citación lo usa como anclaje de EEAT.
 - **Registros e identificadores sectoriales** propios del rubro (cámaras, asociaciones, catálogos, ORCID para autores académicos).
-- **Menciones coherentes en plataformas de terceros**, incluidas comunidades — ver [community-search-reddit-quora.md](community-search-reddit-quora.md).
-- **Formatos diversos** que hablen de la misma entidad — ver [channel-diversification-and-youtube-seo.md](channel-diversification-and-youtube-seo.md).
+- **Menciones coherentes en plataformas de terceros**, incluidas comunidades — ver [community-search-reddit-quora.md](05-geo-y-citacion-ia.md).
+- **Formatos diversos** que hablen de la misma entidad — ver [channel-diversification-and-youtube-seo.md](05-geo-y-citacion-ia.md).
 
-Cada presencia coherente es una señal adicional. La lógica del "cartón de bingo": más superficies consistentes, mayor probabilidad de coincidir cuando alguien pregunta por el tema. Para la taxonomía de tipos de señal, el KPI de seguimiento (Beta) y el roadmap de ejecución por fases, ver [signal-density-methodology-and-kpi.md](signal-density-methodology-and-kpi.md).
+Cada presencia coherente es una señal adicional. La lógica del "cartón de bingo": más superficies consistentes, mayor probabilidad de coincidir cuando alguien pregunta por el tema. Para la taxonomía de tipos de señal, el KPI de seguimiento (Beta) y el roadmap de ejecución por fases, ver [signal-density-methodology-and-kpi.md](05-geo-y-citacion-ia.md).
 
 ## Schema y `sameAs`
 
@@ -256,7 +256,7 @@ El puente entre el sitio y el grafo externo:
 - `author` real en cada artículo, enlazado a la ficha `Person`.
 - Coherencia entre lo que dice el Schema y lo que dice el texto visible. Si difieren, gana el texto visible y el marcado pierde credibilidad.
 
-Mantener visible y útil todo contenido descrito por datos estructurados. Ver [structured-data-and-search-features.md](structured-data-and-search-features.md) y, para la priorización de tipos y la técnica `@graph` orientadas a GEO, [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md).
+Mantener visible y útil todo contenido descrito por datos estructurados. Ver [structured-data-and-search-features.md](03-on-page-y-datos-estructurados.md) y, para la priorización de tipos y la técnica `@graph` orientadas a GEO, [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md).
 
 ## Errores frecuentes
 
@@ -284,8 +284,8 @@ Mantener visible y útil todo contenido descrito por datos estructurados. Ver [s
 
 - **Perfiles de equipo como páginas de autor:** una URL por persona con cargo, módulos de servicio o industria y enlaces a sus apariciones (conferencias, artículos). Es una señal de experiencia y autoría (E-E-A-T) y alimenta el grafo de entidades (`Person` con `sameAs`).
 - **Ficha o caja de autor en los artículos**, enlazada al perfil.
-- En sitios de educación, la misma lógica aplica a **docentes e investigadores**: página agrupadora + una interna por persona, solo con perfiles aprobados; ver [education-program-seo.md](education-program-seo.md).
-- Schema por tipo de entidad (programa, organización, persona) en la **plantilla**, una sola vez, y validado en lote; ver [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md).
+- En sitios de educación, la misma lógica aplica a **docentes e investigadores**: página agrupadora + una interna por persona, solo con perfiles aprobados; ver [education-program-seo.md](06-local-programatico-social.md).
+- Schema por tipo de entidad (programa, organización, persona) en la **plantilla**, una sola vez, y validado en lote; ver [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md).
 
 ---
 
@@ -310,7 +310,7 @@ Mantener visible y útil todo contenido descrito por datos estructurados. Ver [s
 
 ## Principio
 
-La Metodología de Densidad de Señales (Los Creativos) es un **framework propio de agencia** para operacionalizar la construcción de entidad ante LLMs: convierte el principio ya validado en [entity-presence-and-knowledge-graph.md](entity-presence-and-knowledge-graph.md) (la entidad, no la página, es la unidad de trabajo) en una taxonomía de señales, un KPI de seguimiento y un plan de ejecución por fases. No sustituye a [ai-citation-and-geo-playbook.md](ai-citation-and-geo-playbook.md) ni a `entity-presence-and-knowledge-graph.md`: los complementa con el "cómo ejecutar y medir".
+La Metodología de Densidad de Señales (Los Creativos) es un **framework propio de agencia** para operacionalizar la construcción de entidad ante LLMs: convierte el principio ya validado en [entity-presence-and-knowledge-graph.md](05-geo-y-citacion-ia.md) (la entidad, no la página, es la unidad de trabajo) en una taxonomía de señales, un KPI de seguimiento y un plan de ejecución por fases. No sustituye a [ai-citation-and-geo-playbook.md](05-geo-y-citacion-ia.md) ni a `entity-presence-and-knowledge-graph.md`: los complementa con el "cómo ejecutar y medir".
 
 Analogía central del propio framework (bingo): cada señal verificable de una entidad es un cartón adicional en juego. Más cartones (señales) distribuidos en más tableros (plataformas) no cambian las reglas del sorteo, pero sí aumentan la probabilidad de coincidencia cuando un usuario formula una consulta. Es la misma lógica que ya recoge `entity-presence-and-knowledge-graph.md` como "cartón de bingo"; este archivo aporta la taxonomía y la fórmula que faltaban.
 
@@ -488,7 +488,7 @@ El modelo operativo es un cubo con radios:
 - Todos apuntan al agrupador; el agrupador embebe o enlaza a todos.
 - Se refuerza la misma entidad y los mismos hechos en cada superficie.
 
-Ver [ai-citation-and-geo-playbook.md](ai-citation-and-geo-playbook.md) para el diseño del agrupador y [entity-presence-and-knowledge-graph.md](entity-presence-and-knowledge-graph.md) para la coherencia de entidad.
+Ver [ai-citation-and-geo-playbook.md](05-geo-y-citacion-ia.md) para el diseño del agrupador y [entity-presence-and-knowledge-graph.md](05-geo-y-citacion-ia.md) para la coherencia de entidad.
 
 ## Matriz de canales
 
@@ -498,7 +498,7 @@ Decidir por criterio, no por inercia:
 |---|---|---|
 | YouTube | Motor de búsqueda propio + alta citación en IA | Hay demanda demostrable de video en el tema |
 | LinkedIn | Señal de EEAT, perfiles de autores | B2B, servicios profesionales, educación |
-| Comunidades | Conversación real y citación | Ver [community-search-reddit-quora.md](community-search-reddit-quora.md) |
+| Comunidades | Conversación real y citación | Ver [community-search-reddit-quora.md](05-geo-y-citacion-ia.md) |
 | PDF / resumen | Formato descargable citable, embebible | Contenido de investigación o guía extensa |
 | Podcast | Retención y alcance en audio | Existe capacidad real de sostener cadencia |
 | TikTok / Reels | Descubrimiento en audiencias jóvenes | El tema admite formato corto sin distorsionarse |
@@ -610,7 +610,7 @@ Cifras reportadas por esos estudios, **con estado de evidencia "terceros / corre
 - Los 15 dominios más citados capturan alrededor del 68 % de la citación consolidada, frente a ~20 % en búsqueda orgánica de Google para consultas comparables.
 - Reddit, YouTube, LinkedIn, Quora, Stack Overflow y Facebook, sumados, superan la citación conjunta de los 20 grandes medios periodísticos.
 
-**Cómo usar estos números.** Son direccionales y cambian rápido. Sirven para justificar *dónde invertir esfuerzo*, no para prometer resultados. Al citarlos en un entregable, nombrar la fuente, la fecha y su condición de estudio de terceros. Ver [source-verification-and-evidence.md](source-verification-and-evidence.md).
+**Cómo usar estos números.** Son direccionales y cambian rápido. Sirven para justificar *dónde invertir esfuerzo*, no para prometer resultados. Al citarlos en un entregable, nombrar la fuente, la fecha y su condición de estudio de terceros. Ver [source-verification-and-evidence.md](08-fuentes-y-gobernanza.md).
 
 ## Realidad LATAM y en español
 

@@ -16,6 +16,7 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 | 2026-10-28 | Todo es borrador por defecto; publicar exige `--confirmo` y orden explícita del dueño | Guille (prueba «con mesura») | Publicar es una acción externa y visible |
 | 2026-10-28 | Tope de 8 solicitudes por ejecución | Claude Code | Cuota compartida por cuenta (plan gratuito: 150/15 min, 600/24 h, hasta 3.000/30 días) |
 | 2026-10-28 | Medios solo por URL pública https directa (la API no sube archivos) | Documentación de Buffer | Buffer descarga al publicar |
+| 2026-12-26 | Sin fila en el registro de `contenido-sin-slop` no se crea borrador ni se programa | el mantenedor (pidió que todo contenido de redes pase por la puerta) | Es el último punto donde se puede frenar una pieza |
 
 ## 4. Registro de trabajos
 
@@ -86,6 +87,14 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 - **Salió bien:** editPost sobre el mismo post permitio fijar la portada sin borrar ni recrear; comparacion antes y despues de toda la cola confirmo que solo cambiaron la portada, su miniatura y updatedAt.
 - **Salió mal / incidencia:** La pieza programada afirmaba un conteo de articulos que ya habia quedado viejo el mismo dia. Incidencia: Para cambiar solo la portada hay que reenviar el mismo video en el asset con metadata.thumbnailOffset (ms) y los metadatos de Instagram; texto, hora y modo se omiten para que se conserven.
 - **Regla candidata:** Antes de programar, revisar que las cifras de la pieza sigan siendo ciertas en la fecha de salida.
+- **Herramientas:** no indicadas
+
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** exige la puerta antes de borrador o programación
+- **Salió bien:** Buscar primero las coincidencias entre skills y pedir una segunda revisión a otra IA encontró conexiones anotadas que no existían
+- **Salió mal / incidencia:** Sin probar en un caso real; la puerta de la primera versión dejaba cambiar medios después de aprobar el texto
+- **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
 <!-- registro:fin -->

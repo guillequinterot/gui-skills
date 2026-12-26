@@ -72,6 +72,17 @@ python "<scripts>/video_aprender.py" FUENTE --modo contenido --goal "qué quiero
 | `reunion` | lo mismo + plantilla de decisiones, cambios solicitados con cita y minuto, pendientes y **plan de ejecución a confirmar** | traducir una reunión en cambios concretos sin inventar acuerdos |
 | `estilo` | `mapa/` (planos, hojas de contacto), `metricas.json`, `ficha-aprendizaje.md` | aprender el ritmo, el gancho y la voz de un video de referencia. **Si el objetivo es recrear su movimiento** (no solo aprender): separa **MOVES** (ritmo, cambios, la idea; del video) de **LOOK** (colores, fuentes; de la marca) y completa el desglose de 5 líneas Pace · Change · Type · Colour & light · la idea única; luego sigue `../video-editing-ai-agent/references/recrear-referencia.md` y comprueba el clon con `frame_compare.py` (v1.5, candidato). De la referencia se toma ritmo, cambios e idea: **jamás** logo, copy, colores ni personajes ajenos |
 
+## Conexiones
+**Conexiones con SEO y redes** (mapa: [`shared/conexiones-skills.md`](../../shared/conexiones-skills.md)):
+
+| Cuándo | Con quién | Entra | Sale |
+|---|---|---|---|
+| Un reel o video de referencia sirve para aprender (modo `estilo`) | me llama `social-content-system` | enlace o archivo y la pregunta | ritmo, gancho y estructura con marca de tiempo |
+| Hay que comprender un video largo | me llama `video-editing-ai-agent` | enlace o archivo | informe con evidencia |
+| Salen temas o preguntas para redes | llamo a `social-content-system` | ideas con cita y tiempo | fichas de tema |
+| Salen temas para un artículo | llamo a `seo-content-system` | ideas con cita y tiempo | intención y brief |
+| Se va a publicar un resumen o guion | llamo a `contenido-sin-slop` (obligatoria) | texto y marcas de tiempo | decisión y fila en `registro-puerta.csv` |
+
 ## Estado y límites conocidos (2026-10-16, actualizado en el 2.º uso real)
 - Probado: modo estilo con un archivo local y con un link real (*Big Buck Bunny*, 10 min); detector de pantalla con un video sintético de pizarra (6 de 6 estados, sin falsos positivos en una diapositiva estática muy comprimida; `--roi` y alineación con PDF con pruebas negativas); modo contenido con una clase sintética y con una clase real de MIT OCW (ver `references/procedimiento.md`, «Validación realizada»).
 - **Medido con una clase real de MIT** (8 min, desde el enlace): transcripción fiel; detección de diapositivas **no fiable en video de aula** (cámara(s) y 480p) → se resuelve con el PDF original; ecuaciones de ese PDF verificadas con Python. **Probado en el 2.º uso real (11 reels de Instagram, 25 min de audio):** descarga pública sin cookies, transcripción fiel salvo términos técnicos (corregidos con glosario), cifras de gráficos leídas del fotograma y recalculadas (GARCH, triple barrera, Sharpe deflactado); detector de estados estables **no sirve** con una cámara filmando un monitor (0–3 estados en reels con 6 gráficos) → muestreo de fotogramas. **Sin probar:** una reunión real con varias personas, grabaciones de pantalla reales (solo sintéticas), videos de más de 1 h, cookies, TikTok.

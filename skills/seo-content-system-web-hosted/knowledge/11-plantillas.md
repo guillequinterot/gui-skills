@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 286f89e8ef5d). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 286f89e8ef5d). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Plantillas de la skill
 
@@ -56,7 +56,7 @@ Plantillas reutilizables: brief de contenido, brief GEO/AEO, registro de fuente,
 
 # Brief GEO/AEO — Título
 
-> Nota: variante de [content-brief.md](content-brief.md) para piezas cuyo objetivo principal es visibilidad y citación ante LLMs (GEO/AEO), no solo ranking en buscadores. Completar junto con la ficha de entidad de `references/entity-presence-and-knowledge-graph.md`.
+> Nota: variante de [content-brief.md](11-plantillas.md) para piezas cuyo objetivo principal es visibilidad y citación ante LLMs (GEO/AEO), no solo ranking en buscadores. Completar junto con la ficha de entidad de `references/entity-presence-and-knowledge-graph.md`.
 
 ## Negocio y audiencia
 
@@ -325,7 +325,7 @@ URL: {url}
 
 # Brief de tarea GDD
 
-> Esqueleto observado en las tareas de la plantilla GDD (versión 2022 y versión 2025). La plantilla original **no trae criterio de hecho, «Qué NO hacer» ni prioridad**: este brief los añade. Para tareas que no son de GDD usa [task-brief.md](task-brief.md).
+> Esqueleto observado en las tareas de la plantilla GDD (versión 2022 y versión 2025). La plantilla original **no trae criterio de hecho, «Qué NO hacer» ni prioridad**: este brief los añade. Para tareas que no son de GDD usa [task-brief.md](11-plantillas.md).
 
 ## Versión base (2022, con las carencias corregidas)
 
@@ -425,7 +425,7 @@ Una celda concatena todos los campos (`=TEXTJOIN(CHAR(10)&CHAR(10);TRUE;…)`) e
 
 # Auditoría previa al lanzamiento (sitio en stage)
 
-> Tres frentes sobre el sitio en el entorno de pruebas, antes de migrar. Se socializa con el equipo y luego con el cliente. Complementa [launch-checklist-new-site.md](../../references/launch-checklist-new-site.md) y [migration-redirects-and-validation.md](../../references/migration-redirects-and-validation.md). Las horas son de una plantilla de referencia: medir las reales.
+> Tres frentes sobre el sitio en el entorno de pruebas, antes de migrar. Se socializa con el equipo y luego con el cliente. Complementa [launch-checklist-new-site.md](04-seo-tecnico.md) y [migration-redirects-and-validation.md](04-seo-tecnico.md). Las horas son de una plantilla de referencia: medir las reales.
 
 **Sitio en stage:** {url} · **Fecha:** {dd/mm/aaaa} · **Respaldo previo:** {sí/no}
 

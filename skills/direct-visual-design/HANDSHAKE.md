@@ -8,7 +8,7 @@
 | Versión | Sin versión numerada: estado del cierre 2026-10-09 + integración con las sub-skills hasta 2026-10-15 (ver `CHANGELOG.md`); migrada a gui-skills el 2026-10-16 |
 | Última actualización | 2026-12-26 por guille (preferencias aprobadas de movimiento: reel de `caso-reel-04` y 12 principios de animación). Antes: 2026-10-16, migración al repo |
 | Skill principal / padre | ninguna: es la skill principal y orquestadora de diseño |
-| Llama a | `canva-design`, `design-illustrator`, `design-logo-vector`, `web-go-high-level-ia`, `rea-reverse-engineer` (por porción) y las skills secundarias de su tabla de enrutamiento (`figma:*`, `impeccable`, `ui-ux-pro-max`, etc., solo las que existan en el equipo) |
+| Llama a | `canva-design`, `design-illustrator`, `design-logo-vector`, `web-go-high-level-ia`, `rea-reverse-engineer` (por porción), `contenido-sin-slop` (obligatoria en piezas de redes o blog), `social-content-system`, `seo-content-system` y las skills secundarias de su tabla de enrutamiento (`figma:*`, `impeccable`, `ui-ux-pro-max`, etc., solo las que existan en el equipo) |
 | La llaman | Todo trabajo de diseño la activa primero (regla del `CLAUDE.md` global del usuario); `seo-content-system` y `web-go-high-level-ia` la consultan para dirección visual |
 
 ## Siguiente paso recomendado

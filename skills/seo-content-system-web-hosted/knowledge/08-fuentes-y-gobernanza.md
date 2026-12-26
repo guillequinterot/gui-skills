@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella a03a4f43fba5). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella a03a4f43fba5). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Fuentes, evidencia y gobernanza de actualizaciones
 
@@ -115,7 +115,7 @@ Un contenido antiguo no es automáticamente incorrecto; una fuente reciente no e
 - Google Trends: https://trends.google.com/trends/
 
 ## Keyword research sin pago
-Límites, precios y estado de cada herramienta, con su fecha de comprobación (2026-12-26): [keyword-research-free-tools.md](keyword-research-free-tools.md). Es la única copia de esas cifras; revisarlas allí.
+Límites, precios y estado de cada herramienta, con su fecha de comprobación (2026-12-26): [keyword-research-free-tools.md](09-keyword-research-hosted.md). Es la única copia de esas cifras; revisarlas allí.
 
 - Search Console API, límites: https://developers.google.com/webmaster-tools/limits
 - Google Ads API, niveles de acceso: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
@@ -144,7 +144,7 @@ Límites, precios y estado de cada herramienta, con su fecha de comprobación (2
 - Antigravity skills: https://codelabs.developers.google.com/antigravity/how-to-create-agent-skills-for-antigravity-cli
 
 ## Terceros (metodología, no documentación oficial)
-- SEO Skills, de Jorge Jaramillo: https://seo-skills.com (skills `internal-linking`, `robots`, `crawler`, `no-slop`, `title-generator`, `description-generator`, `keyword-cluster`) y https://github.com/jorgejaramillo/seoskills (`images`, `basic-audit`). Consultadas el 2026-10-30. Sin licencia declarada: se reformula, no se copia. Los umbrales son criterio de su autor (valores iniciales) y no deben presentarse como regla de Google. Dónde se usan: [audit-scoring-and-weights.md](audit-scoring-and-weights.md), [robots-txt-audit-and-generation.md](robots-txt-audit-and-generation.md), [rendered-html-crawl.md](rendered-html-crawl.md), [title-and-description-generation.md](title-and-description-generation.md) y las secciones marcadas "SEO Skills, 2026-10-30" de las referencias de imágenes, enlazado y keywords.
+- SEO Skills, de Jorge Jaramillo: https://seo-skills.com (skills `internal-linking`, `robots`, `crawler`, `no-slop`, `title-generator`, `description-generator`, `keyword-cluster`) y https://github.com/jorgejaramillo/seoskills (`images`, `basic-audit`). Consultadas el 2026-10-30. Sin licencia declarada: se reformula, no se copia. Los umbrales son criterio de su autor (valores iniciales) y no deben presentarse como regla de Google. Dónde se usan: [audit-scoring-and-weights.md](04-seo-tecnico.md), [robots-txt-audit-and-generation.md](04-seo-tecnico.md), [rendered-html-crawl.md](04-seo-tecnico.md), [title-and-description-generation.md](03-on-page-y-datos-estructurados.md) y las secciones marcadas "SEO Skills, 2026-10-30" de las referencias de imágenes, enlazado y keywords.
 
 ## Política de uso
 
@@ -305,13 +305,13 @@ Ciclo de crecimiento (variante GDD): Entendimiento → Estrategia → Launchpad 
 
 ## Ampliación [ClickUp 2]
 
-Origen: lectura de listas de tres años, de un contrato por fases y de plantillas GDD (anonimizado; cobertura parcial, ver `docs/INVESTIGACION-CLICKUP-SEO.md` §23). Detalle en [contract-phases-and-scope-control.md](contract-phases-and-scope-control.md), [launch-checklist-new-site.md](launch-checklist-new-site.md), [ecommerce-seo-multicountry.md](ecommerce-seo-multicountry.md) y [education-program-seo.md](education-program-seo.md).
+Origen: lectura de listas de tres años, de un contrato por fases y de plantillas GDD (anonimizado; cobertura parcial, ver `docs/INVESTIGACION-CLICKUP-SEO.md` §23). Detalle en [contract-phases-and-scope-control.md](08-fuentes-y-gobernanza.md), [launch-checklist-new-site.md](04-seo-tecnico.md), [ecommerce-seo-multicountry.md](04-seo-tecnico.md) y [education-program-seo.md](06-local-programatico-social.md).
 
 ### Fases de un contrato (variante observada)
 Accesos y entendimiento → investigación en paralelo (~2 semanas: KWR, benchmark, competidores, auditoría UX, dashboard, GSC/GA4 en subdominios) → cronograma de estrategia y OKR → socialización → optimización de lo existente (metadatos, encabezados, rendimiento, 404, sitemap, enlazado, CTA, mapas de calor) → producción de landings (geolocalizadas, por industria, por evento) → gobernanza (reunión semanal, SEO quincenal, informes) → capacitación al equipo que despliega. Una reunión de revisión interna **antes** de mostrar entregables al cliente.
 
 ### Reparto y secuencia de un sprint de lanzamiento
-SEO de contenido (keywords, textos, metas, alt) separado de SEO técnico + analítica (especificación, medición, QA); el texto bloquea al diseño; validar el render con desarrollo antes del prototipo; entrega al cliente y revisión a los 7 días. Ver [launch-checklist-new-site.md](launch-checklist-new-site.md).
+SEO de contenido (keywords, textos, metas, alt) separado de SEO técnico + analítica (especificación, medición, QA); el texto bloquea al diseño; validar el render con desarrollo antes del prototipo; entrega al cliente y revisión a los 7 días. Ver [launch-checklist-new-site.md](04-seo-tecnico.md).
 
 ### Contenido y venta
 - **Artículo + versión LinkedIn** como entregable estándar por artículo propio; **pipeline podcast/episodio → artículo → imágenes → LinkedIn → PDF de recursos → programas relacionados**.
@@ -325,7 +325,7 @@ SEO de contenido (keywords, textos, metas, alt) separado de SEO técnico + anal�
 - Artículo de nota de prensa en variante larga (1.400-1.700 palabras) con enlaces obligatorios y opcionales.
 - **Cadena de publirreportajes:** plan de compra → plan de redacción → redacción → revisión → compra → registro, con presupuesto por enlace y plataforma. Estimar con holgura: el esfuerzo se subestimó varias veces.
 - **Alerta de política de enlaces:** un ranking propio con enlace *do-follow* con UTM hacia terceros, o un enlace pagado, puede ser esquema de enlaces; usar `rel="sponsored"` o `nofollow` y documentarlo.
-- Plan de medios de bajo costo por país (ver [contract-phases-and-scope-control.md](contract-phases-and-scope-control.md)); antes de comprar enlaces, consolidar el mercado piloto.
+- Plan de medios de bajo costo por país (ver [contract-phases-and-scope-control.md](08-fuentes-y-gobernanza.md)); antes de comprar enlaces, consolidar el mercado piloto.
 
 ### Estimaciones (orden de magnitud, no compromiso)
 Título/meta de un lote 1-2 h; KWR 2,5-3 h; benchmark 2 h; competidores 0,5-3 h; auditoría UX 6 h; mapas de calor 4 h; optimización de contenido por URL 1 h; artículo + versión LinkedIn ~2,3 h; optimización semántica ≥ 2 h por artículo; montar un programa en el CMS ~40 min; dashboard 15 h + 2 ajustes de 1 h. Las tareas de «ajustes» se reabren: dar holgura.
@@ -336,7 +336,7 @@ Título/meta de un lote 1-2 h; KWR 2,5-3 h; benchmark 2 h; competidores 0,5-3 h;
 
 # Contrato por fases y control de alcance [ClickUp 2]
 
-Origen: una carpeta de contrato con cinco listas, sus descripciones y campos personalizados, más tareas de otros contratos (anonimizado). **Evidencia parcial:** la carpeta se creó el 2026-10-16 y casi no tiene tareas reales; el modelo sale de las descripciones de lista y de los campos, no de meses de operación. Tratarlo como **modelo propuesto y verificado en estructura**, no como práctica probada. Complementa [clickup-task-operating-model.md](clickup-task-operating-model.md) y [agency-operating-methodology.md](agency-operating-methodology.md).
+Origen: una carpeta de contrato con cinco listas, sus descripciones y campos personalizados, más tareas de otros contratos (anonimizado). **Evidencia parcial:** la carpeta se creó el 2026-10-16 y casi no tiene tareas reales; el modelo sale de las descripciones de lista y de los campos, no de meses de operación. Tratarlo como **modelo propuesto y verificado en estructura**, no como práctica probada. Complementa [clickup-task-operating-model.md](08-fuentes-y-gobernanza.md) y [agency-operating-methodology.md](08-fuentes-y-gobernanza.md).
 
 ## Índice
 
@@ -426,7 +426,7 @@ Cuando dos cuentas relacionadas comparten decisiones, una lista aparte solo para
 - Una tarea estancada lleva: bloqueada por quién, quién la destraba y fecha de reintento. Las obsoletas se archivan con una nota («qué se alcanzó y por qué quedó abierta»), no se marcan «hacer caso omiso».
 - Una lista «del año» sigue recibiendo tareas años después: abrir listas por fase, no por año, o cerrar la del año.
 - Criterio de hecho **verificable** en toda tarea. Sin él, la misma tarea se reabre una y otra vez (caso observado: una tarea de menú de navegación repetida cinco veces).
-- Todo hallazgo de una auditoría viaja como tarea con su criterio de hecho; ver [technical-audit-by-finding.md](technical-audit-by-finding.md).
+- Todo hallazgo de una auditoría viaja como tarea con su criterio de hecho; ver [technical-audit-by-finding.md](04-seo-tecnico.md).
 
 ---
 
@@ -490,7 +490,7 @@ Etiquetas típicas: `entregable`, `recurrente`, `esperando-cliente`, `fuera-de-a
 
 ## Ampliación [ClickUp 2]: higiene, prefijos, pedidos white-label y briefs
 
-Origen: lectura a fondo de unas 600 tareas de una cuenta de tres años y de varias listas de contrato (anonimizado). Para el modelo de contrato por fases y los campos de alcance, ver [contract-phases-and-scope-control.md](contract-phases-and-scope-control.md).
+Origen: lectura a fondo de unas 600 tareas de una cuenta de tres años y de varias listas de contrato (anonimizado). Para el modelo de contrato por fases y los campos de alcance, ver [contract-phases-and-scope-control.md](08-fuentes-y-gobernanza.md).
 
 ### Prefijos de título operativos
 `URGENTE ·`, `HOY ·`, `[EN PAUSA]` (con estado estancado), `Repr <cliente> |` para el reproceso derivado de una auditoría de QA, y una **tarea madre mensual** («Ajustes sitio web (CMS) - <mes año>») con una hija por URL como contenedor de la cola de cambios del cliente. Nombres sin erratas ni mayúsculas inconsistentes: dificultan filtrar y reportar.

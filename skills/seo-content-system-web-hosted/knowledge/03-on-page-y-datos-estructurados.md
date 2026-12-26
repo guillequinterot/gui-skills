@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella bbc01a902865). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella bbc01a902865). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # On-page, imágenes y datos estructurados
 
@@ -124,7 +124,7 @@ No redirigir muchas páginas diferentes a una home genérica.
 
 
 ## Procedimiento de redacción (SEO Skills, 2026-10-30)
-Para producir title y metadescripción de forma repetible (tres opciones, conteo de caracteres, reglas de puntuación, límites por tanda y salida estructurada), ver [title-and-description-generation.md](title-and-description-generation.md). Ojo con los rangos: uno es el de **auditoría** (title 30 a 60, descripción 70 a 160) y otro el de **redacción** (title 45 a 55, descripción 150 a 160, nunca más de 165). La regla del cliente manda sobre ambos.
+Para producir title y metadescripción de forma repetible (tres opciones, conteo de caracteres, reglas de puntuación, límites por tanda y salida estructurada), ver [title-and-description-generation.md](03-on-page-y-datos-estructurados.md). Ojo con los rangos: uno es el de **auditoría** (title 30 a 60, descripción 70 a 160) y otro el de **redacción** (title 45 a 55, descripción 150 a 160, nunca más de 165). La regla del cliente manda sobre ambos.
 
 ---
 
@@ -253,7 +253,7 @@ Complementa la sección "Rendimiento" con una revisión ordenada y una puntuaci�
 Las correcciones de marcado se entregan como **antes y después**.
 
 ### Puntuación (valores iniciales)
-Parte de 100 y resta: −20 si la imagen LCP tiene carga diferida · −15 si más del 30 % no tiene dimensiones · −10 si más del 20 % no tiene alt · −10 si hay imágenes de más de 500 KB · −5 si más del 50 % está en formato antiguo · −5 sin `srcset` en las grandes · −3 por nombres genéricos. Mínimo 0. Si se integra en una auditoría general, ver [audit-scoring-and-weights.md](audit-scoring-and-weights.md).
+Parte de 100 y resta: −20 si la imagen LCP tiene carga diferida · −15 si más del 30 % no tiene dimensiones · −10 si más del 20 % no tiene alt · −10 si hay imágenes de más de 500 KB · −5 si más del 50 % está en formato antiguo · −5 sin `srcset` en las grandes · −3 por nombres genéricos. Mínimo 0. Si se integra en una auditoría general, ver [audit-scoring-and-weights.md](04-seo-tecnico.md).
 
 ---
 
@@ -273,11 +273,11 @@ Parte de 100 y resta: −20 si la imagen LCP tiene carga diferida · −15 si m�
 - Formato de salida
 - Lista de revisión
 
-Complementa [on-page-metadata-and-urls.md](on-page-metadata-and-urls.md) (qué es un buen title y una buena metadescripción) con **cómo producirlos de forma repetible**, sobre todo en lotes. Úsalo cuando una auditoría ([audit-scoring-and-weights.md](audit-scoring-and-weights.md)) marque títulos o descripciones ausentes, fuera de rango o duplicados, o cuando se pida "escribe el title / sugiere metadescripciones / mejora este title".
+Complementa [on-page-metadata-and-urls.md](03-on-page-y-datos-estructurados.md) (qué es un buen title y una buena metadescripción) con **cómo producirlos de forma repetible**, sobre todo en lotes. Úsalo cuando una auditoría ([audit-scoring-and-weights.md](04-seo-tecnico.md)) marque títulos o descripciones ausentes, fuera de rango o duplicados, o cuando se pida "escribe el title / sugiere metadescripciones / mejora este title".
 
 ## Estado de la evidencia
 
-Procedimiento tomado de las skills `title-generator` y `description-generator` de `seo-skills.com` (Jorge Jaramillo, consultadas el 2026-10-30; sin licencia declarada, por eso está reformulado). Los rangos de caracteres y las reglas de puntuación son **criterio editorial de esos autores para español de Colombia**, no una regla de Google: los buscadores pueden mostrar otro título y otro fragmento. **La regla del cliente manda** sobre los valores de aquí (ver el rango de [on-page-metadata-and-urls.md](on-page-metadata-and-urls.md) y la nota "Longitudes: regla por cliente"). Los ejemplos de marca de las fuentes (una cadena de farmacias) no se incluyen.
+Procedimiento tomado de las skills `title-generator` y `description-generator` de `seo-skills.com` (Jorge Jaramillo, consultadas el 2026-10-30; sin licencia declarada, por eso está reformulado). Los rangos de caracteres y las reglas de puntuación son **criterio editorial de esos autores para español de Colombia**, no una regla de Google: los buscadores pueden mostrar otro título y otro fragmento. **La regla del cliente manda** sobre los valores de aquí (ver el rango de [on-page-metadata-and-urls.md](03-on-page-y-datos-estructurados.md) y la nota "Longitudes: regla por cliente"). Los ejemplos de marca de las fuentes (una cadena de farmacias) no se incluyen.
 
 Resumen de rangos para no confundirlos:
 
@@ -310,7 +310,7 @@ Resumen de rangos para no confundirlos:
 - Frase natural y completa, no una lista de palabras clave.
 - Consulta principal primero; después un complemento (público, uso, opciones, lugar).
 - Evitar separadores `|` y `–`. Se admiten dos puntos con moderación y **como único signo de ese tipo** en el title.
-- Mayúscula normal: solo la inicial y los nombres propios (ver [spanish-style-and-capitalization.md](spanish-style-and-capitalization.md)). Nada de mayúscula en cada palabra ni de todo en mayúsculas.
+- Mayúscula normal: solo la inicial y los nombres propios (ver [spanish-style-and-capitalization.md](02-redaccion-y-estilo.md)). Nada de mayúscula en cada palabra ni de todo en mayúsculas.
 - Sin emojis ni símbolos decorativos. Ortografía y tildes correctas; signo de apertura en las preguntas.
 
 **Reglas de contenido**
@@ -447,12 +447,12 @@ Usar Schema.org para vocabulario y la documentación del buscador para compatibi
 
 - No existe un schema especial obligatorio para AI Overviews o AI Mode.
 - `Article` describe autoría, fechas y publicación; no certifica E-E-A-T.
-- `FAQPage` puede ser semánticamente válido aunque Google limite su rich result — **retirado por completo el 7 de mayo de 2026**, incluida la excepción que quedaba para sitios de gobierno y salud (verificado externamente, ver fuentes en [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md)). El vocabulario sigue siendo válido; lo que desaparece es el despliegue visual en Google, no la utilidad para otros sistemas.
+- `FAQPage` puede ser semánticamente válido aunque Google limite su rich result — **retirado por completo el 7 de mayo de 2026**, incluida la excepción que quedaba para sitios de gobierno y salud (verificado externamente, ver fuentes en [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md)). El vocabulario sigue siendo válido; lo que desaparece es el despliegue visual en Google, no la utilidad para otros sistemas.
 - `HowTo` no debe prometer un rich result que ya no existe (descontinuado desde septiembre de 2023).
 - `Speakable` tiene disponibilidad limitada.
 - `DefinedTerm` describe conceptos; no garantiza visibilidad especial.
 
-Verificar siempre el estado actual antes de recomendar una implementación. Para priorización de tipos orientada a GEO/citación en LLMs (Organization, Article, FAQPage, HowTo, Service, Person y la técnica `@graph`), ver [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md).
+Verificar siempre el estado actual antes de recomendar una implementación. Para priorización de tipos orientada a GEO/citación en LLMs (Organization, Article, FAQPage, HowTo, Service, Person y la técnica `@graph`), ver [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md).
 
 ## Validación
 
@@ -517,7 +517,7 @@ No retirar marcado útil solo porque no produce una función visual, si sigue de
 
 ## Principio
 
-El Schema markup no crea señales por sí solo (ver [structured-data-and-search-features.md](structured-data-and-search-features.md)): **traduce** las señales que ya existen —un caso de éxito, un artículo, la vocería de una persona— a un formato que un sistema de recuperación puede interpretar sin ambigüedad. Una señal que el modelo no entiende bien cuenta menos dentro de la Densidad de Señales (ver [signal-density-methodology-and-kpi.md](signal-density-methodology-and-kpi.md)). El schema es el empaque técnico de la evidencia, no la evidencia misma.
+El Schema markup no crea señales por sí solo (ver [structured-data-and-search-features.md](03-on-page-y-datos-estructurados.md)): **traduce** las señales que ya existen —un caso de éxito, un artículo, la vocería de una persona— a un formato que un sistema de recuperación puede interpretar sin ambigüedad. Una señal que el modelo no entiende bien cuenta menos dentro de la Densidad de Señales (ver [signal-density-methodology-and-kpi.md](05-geo-y-citacion-ia.md)). El schema es el empaque técnico de la evidencia, no la evidencia misma.
 
 ## Estado de la evidencia
 

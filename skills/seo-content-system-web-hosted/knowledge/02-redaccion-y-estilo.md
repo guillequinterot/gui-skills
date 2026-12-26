@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 4db1fb959912). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella ef7b5ed2af40). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Redacción, estilo y calidad editorial
 
@@ -394,7 +394,7 @@ Comparar el borrador con tres muestras aprobadas:
 
 ## Principio
 
-Este patrón describe la estructura y la voz de un artículo de investigación divulgativa que funciona como **agrupador citable**. Se documentó midiendo un artículo real cuyo enfoque es coherente con los hallazgos de [ai-citation-and-geo-playbook.md](ai-citation-and-geo-playbook.md): autoridad humana declarada, prosa natural y valor resolutivo concentrado en una sola URL.
+Este patrón describe la estructura y la voz de un artículo de investigación divulgativa que funciona como **agrupador citable**. Se documentó midiendo un artículo real cuyo enfoque es coherente con los hallazgos de [ai-citation-and-geo-playbook.md](05-geo-y-citacion-ia.md): autoridad humana declarada, prosa natural y valor resolutivo concentrado en una sola URL.
 
 No es una plantilla para rellenar. Es un conjunto de decisiones editoriales con su razón.
 
@@ -482,9 +482,9 @@ Antes de usarlo, verificar:
 - ¿El tema justifica varios miles de palabras en una sola URL?
 - ¿Se puede sostener la honestidad sobre los límites?
 
-Si alguna respuesta es no, elegir otro formato. Ver [content-brief-and-architecture.md](content-brief-and-architecture.md).
+Si alguna respuesta es no, elegir otro formato. Ver [content-brief-and-architecture.md](01-estrategia-y-arquitectura.md).
 
-Adaptar además la voz a la marca del proyecto: este patrón es el de una agencia que divulga investigación. Ver [brand-voice-and-language-variants.md](brand-voice-and-language-variants.md).
+Adaptar además la voz a la marca del proyecto: este patrón es el de una agencia que divulga investigación. Ver [brand-voice-and-language-variants.md](02-redaccion-y-estilo.md).
 
 ## Errores frecuentes
 
@@ -515,13 +515,13 @@ El H1 lleva una afirmación cuantificada, el H2 el sustento con estudio y cita t
 ## Ampliación [ClickUp 2]: artículo-entrevista y páginas de ranking
 
 ### Artículo-entrevista desde una conferencia o podcast
-Estructura observada: introducción con **enlaces a los perfiles** de las personas, ~300 palabras indirectas de contexto, **transcripción entrecomillada con subtítulos** (la cita textual funciona como señal de experiencia y autoridad), enlace a la presentación y formatos derivados (versión LinkedIn, PDF de recursos). Seleccionar la conferencia por su relevancia para el nicho. Pipeline completo por episodio en [education-program-seo.md](education-program-seo.md).
+Estructura observada: introducción con **enlaces a los perfiles** de las personas, ~300 palabras indirectas de contexto, **transcripción entrecomillada con subtítulos** (la cita textual funciona como señal de experiencia y autoridad), enlace a la presentación y formatos derivados (versión LinkedIn, PDF de recursos). Seleccionar la conferencia por su relevancia para el nicho. Pipeline completo por episodio en [education-program-seo.md](06-local-programatico-social.md).
 
 ### Páginas de ranking o «mejores X en <lugar>»
 Patrón: lista reducida a lo defendible, **criterios visibles**, tabla comparativa, reputación en Google Business Profile, autoridad o tráfico como dato y, si la marca propia aparece, **con transparencia** de que es el autor. Evitar el enlace *do-follow* pagado o de intercambio sin `rel` adecuado. Una pieza de este tipo comprada que no posiciona se puede reoptimizar con dos banners que enlacen al cliente.
 
 ### Optimización semántica para modelos de lenguaje
-La receta observada: no agregar más texto, sino **encabezados en forma de pregunta, listas, tablas, checklist y fuentes citadas**, y evaluar el comportamiento tanto en Google como en asistentes de IA; reservar ≥ 2 h por artículo. Coherente con [ai-citation-and-geo-playbook.md](ai-citation-and-geo-playbook.md): sin ingeniería lingüística forzada.
+La receta observada: no agregar más texto, sino **encabezados en forma de pregunta, listas, tablas, checklist y fuentes citadas**, y evaluar el comportamiento tanto en Google como en asistentes de IA; reservar ≥ 2 h por artículo. Coherente con [ai-citation-and-geo-playbook.md](05-geo-y-citacion-ia.md): sin ingeniería lingüística forzada.
 
 ---
 
@@ -650,9 +650,9 @@ Origen: feedback real de clientes sobre contenido y una ola de reproceso tras un
 - Promesas residuales retiradas (salarios, resultados) en todas las páginas, no solo en las revisadas.
 - Una **captura de evidencia por punto** al devolver una corrección.
 
-Gate de QA completo para páginas de programa: [education-program-seo.md](education-program-seo.md#gate-de-qa-de-páginas-de-programa).
+Gate de QA completo para páginas de programa: [education-program-seo.md](06-local-programatico-social.md#gate-de-qa-de-páginas-de-programa).
 
-**Contenido de recaudación y causas sociales (YMYL ligero):** no inventar cifras, testimonios ni beneficios tributarios; `[PENDIENTE]` solo en el borrador, nunca en producción; cifras oficiales «por validar»; pie de foto que aclare que son proyectos anteriores. Ver [launch-checklist-new-site.md](launch-checklist-new-site.md).
+**Contenido de recaudación y causas sociales (YMYL ligero):** no inventar cifras, testimonios ni beneficios tributarios; `[PENDIENTE]` solo en el borrador, nunca en producción; cifras oficiales «por validar»; pie de foto que aclare que son proyectos anteriores. Ver [launch-checklist-new-site.md](04-seo-tecnico.md).
 
 **Seguridad en tareas y hojas:** no pegar credenciales ni direcciones IP de infraestructura del cliente en tareas, comentarios ni hojas; usar un gestor de contraseñas y registrar solo «acceso concedido sí/no».
 
@@ -671,7 +671,7 @@ La skill `contenido-sin-slop` tiene una escala 1 a 100 por bloque y una lista de
 1. **Comillas rectas dobles (" ")** en el texto: no usar las comillas angulares « » ni las curvas “ ” (parecen francesas o inglesas al lector hispano de la marca). En YAML (`title`, `heroImageAlt`…) y en atributos HTML (`alt="..."`) no se puede usar la comilla recta sin escaparla: ahí evitar las comillas o escapar (`\"` / `&quot;`).
 2. **Título con gancho de lista cuando el contenido lo es:** número + año («6 decisiones clave en 2026 para…»). **El número es el real** (cuántas decisiones o consejos hay), no se infla (un título de «27 consejos» funciona, pero no hace falta llegar a 27 ni inventar relleno). Conservar la palabra clave principal al inicio, `seoTitle` ≤ 60 caracteres, y revisar el año cada enero. Ojo: cambiar el título de un artículo ya indexado puede mover el CTR; anotar la fecha del cambio para medirlo.
 3. **Un dato verificado con su fuente por cada consejo o decisión** (una cifra con enlace, o una tabla de datos con la columna «fuente»). Abrir la fuente y comprobar la cifra, el año, la muestra y lo que SÍ dice (no el titular de un blog que la repite); si es antigua o de otro sector, decirlo en la misma frase. Si no se encuentra un dato verificable, **no se inventa**: se deja el consejo sin cifra y se anota como pendiente. Preferir datos del país y del mercado del lector (p. ej. cuota de móvil del país de la marca) sobre promedios mundiales.
-4. **Estructura (schema) — OBLIGATORIO (puerta que bloquea, reforzado el 2026-11-08):** cada página lleva **un solo bloque JSON-LD con `@graph`** y las entidades **conectadas por `@id`** (organización, persona, sitio, página, artículo, video, migas de pan, preguntas frecuentes), con referencias `{"@id": "..."}` en vez de objetos copiados; todo `@id` referenciado debe estar definido en el grafo y ser estable en todo el sitio. **Nunca bloques sueltos por tipo** (ni FAQPage por un lado ni VideoObject por otro). El schema del artículo es un **dato derivado** de lo visible (preguntas y video), se genera con una función y se regenera al publicar; no se escribe a mano. Con un plugin de SEO que ya emite `@graph`, los nodos del artículo se **funden** en ese grafo (fragmento: `assets/blog-kit/wordpress-schema-unico.php`; instalarlo es un cambio en vivo y pide aprobación). Puertas: `scripts/check_schema_single_block.py` sobre la fuente (`--cuerpo`) y sobre la página en vivo. Detalle en [blog-production-line.md](blog-production-line.md), sección 5.
+4. **Estructura (schema) — OBLIGATORIO (puerta que bloquea, reforzado el 2026-11-08):** cada página lleva **un solo bloque JSON-LD con `@graph`** y las entidades **conectadas por `@id`** (organización, persona, sitio, página, artículo, video, migas de pan, preguntas frecuentes), con referencias `{"@id": "..."}` en vez de objetos copiados; todo `@id` referenciado debe estar definido en el grafo y ser estable en todo el sitio. **Nunca bloques sueltos por tipo** (ni FAQPage por un lado ni VideoObject por otro). El schema del artículo es un **dato derivado** de lo visible (preguntas y video), se genera con una función y se regenera al publicar; no se escribe a mano. Con un plugin de SEO que ya emite `@graph`, los nodos del artículo se **funden** en ese grafo (fragmento: `assets/blog-kit/wordpress-schema-unico.php`; instalarlo es un cambio en vivo y pide aprobación). Puertas: `scripts/check_schema_single_block.py` sobre la fuente (`--cuerpo`) y sobre la página en vivo. Detalle en [blog-production-line.md](02-redaccion-y-estilo.md), sección 5.
 5. **Foco local:** si el servicio es de un país, el contenido debe nombrar **ciudades e industrias reales de ese país** (con datos verificados), no solo hablar a «Latinoamérica»; si no, compite con toda la región. Decidir con la evidencia de keywords si se localiza el artículo pilar o se crean satélites por ciudad/industria (sin canibalizar la palabra clave principal de otra URL).
 6. **Estructura escaneable (consejo de SEO recibido por el usuario, 2026-10-26: «tablas, datos, enlaces y estructurarlo como lista»):** cada artículo lleva listas para pasos y criterios, una **tabla resumen** al inicio (p. ej. las decisiones de un vistazo: decisión · pregunta · qué debes tener) y una **tabla de datos** con columnas «dato · fuente enlazada · qué significa», y enlaces a las fuentes en el texto. Las tablas resumen no añaden hechos nuevos; la tabla de datos solo contiene cifras verificadas en la fuente original. No repetir en la tabla lo que el texto ya explica sin añadir estructura útil.
 7. **E-E-A-T con voces reales:** incluir **frases del propio autor y de colegas con experiencia**, cada una **citada con nombre, cargo y enlace a su LinkedIn** (`rel="noopener noreferrer"`), en bloque de cita, máximo una por sección y sin repetir lo que dice el texto. **Solo con permiso y con la frase textual de la persona**: nunca se inventan frases, nombres, cargos ni enlaces; el enlace lo confirma la persona. Se piden con preguntas concretas de 1 o 2 frases (ver `blog-automation/entrevistas/PREGUNTAS-PARA-COLEGAS.md` como modelo) y se guardan con su permiso en el banco de experiencia. Si no responde nadie, el artículo se publica sin cita.
@@ -684,7 +684,7 @@ La skill `contenido-sin-slop` tiene una escala 1 a 100 por bloque y una lista de
 # Línea de producción de artículos de blog (formato probado)
 
 > Origen: caso `caso-migracion-01` (2026-11), 16 artículos convertidos o nuevos con este mismo formato, video, PDF, carrusel y publicación en redes. Se pidió el 2026-11-08 que **cuando el usuario pida artículos de blog en otra tarea salgan muy parecidos**: mismo esqueleto, mismas puertas, mismos componentes, mismo orden de trabajo. Lo que cambia entre proyectos son los **parámetros** (sección 1), no el método.
-> Se usa junto con [blog-article-writing-rules.md](blog-article-writing-rules.md) (reglas de redacción), [editorial-quality-gates.md](editorial-quality-gates.md), la puerta anti-slop (`contenido-sin-slop`) y [schema-markup-for-ai-citation.md](schema-markup-for-ai-citation.md).
+> Se usa junto con [blog-article-writing-rules.md](02-redaccion-y-estilo.md) (reglas de redacción), [editorial-quality-gates.md](02-redaccion-y-estilo.md), la puerta anti-slop (`contenido-sin-slop`) y [schema-markup-for-ai-citation.md](03-on-page-y-datos-estructurados.md).
 
 ## 0. Reglas que no se negocian
 
@@ -734,14 +734,14 @@ Reglas de forma: comillas rectas dobles; título con número real y año cuando 
 **Cómo se cumple en un CMS con plugin de SEO** (WordPress + Rank Math u otro que ya emita su `@graph`):
 1. **El schema del artículo es un dato derivado.** Una función lo arma desde lo que el lector ve: `FAQPage` desde las preguntas visibles y `VideoObject` desde el video incrustado (nunca a mano). Cada nodo lleva `@id` = `{url}#faq`, `{url}#video` y `isPartOf` → `{url}#webpage` (el WebPage que emite el plugin de SEO). El plugin ya emite Organization, WebSite, WebPage, BreadcrumbList, Person y Article: **no se duplican** en el cuerpo.
 2. **Se regenera siempre al publicar** (idempotente), así que nunca queda desfasado de las preguntas o del video.
-3. **La página final queda con un solo script** fundiendo esos nodos dentro del `@graph` del plugin de SEO y quitando el bloque del cuerpo. Fragmento de referencia, sin marca: [`assets/blog-kit/wordpress-schema-unico.php`](../assets/blog-kit/wordpress-schema-unico.php) (filtro `rank_math/json_ld` y `the_content`). **Instalarlo en el sitio es un cambio en vivo: pide aprobación escrita.** Mientras no esté instalado, la puerta de la página en vivo avisa «hay N bloques»; no se declara cumplido.
+3. **La página final queda con un solo script** fundiendo esos nodos dentro del `@graph` del plugin de SEO y quitando el bloque del cuerpo. Fragmento de referencia, sin marca: `assets/blog-kit/wordpress-schema-unico.php` (`wordpress-schema-unico.php`, no incluido en este paquete) (filtro `rank_math/json_ld` y `the_content`). **Instalarlo en el sitio es un cambio en vivo: pide aprobación escrita.** Mientras no esté instalado, la puerta de la página en vivo avisa «hay N bloques»; no se declara cumplido.
 4. Si el sitio **no** tiene plugin de SEO que emita schema, el artículo lleva un único bloque propio que incluye también Organization, WebSite, WebPage, BreadcrumbList, Person y Article.
 
 **Puertas (las dos):**
 - Fuente del artículo (antes de publicar): `python scripts/check_schema_single_block.py lotes/<id>/articulo.html --cuerpo` (y la puerta del proyecto: 1 bloque, `@graph`, `@id` únicos, FAQPage = las mismas preguntas que se ven, VideoObject = el video incrustado, sin VideoObject si no hay video).
 - Página en vivo (después de publicar): `python scripts/check_schema_single_block.py https://…/articulo/` debe dar **PASA** (1 bloque, referencias resueltas, sin Organization/WebPage duplicados).
 
-Implementación de referencia lista para copiar: [`assets/blog-kit/schema_unico.py`](../assets/blog-kit/schema_unico.py).
+Implementación de referencia lista para copiar: `assets/blog-kit/schema_unico.py` (`schema_unico.py`, no incluido en este paquete).
 
 ## 6. Puertas de calidad (mecánicas; no sustituyen la revisión de fondo)
 
@@ -759,7 +759,7 @@ Un artículo nuevo al mes sin autorización extra; las redirecciones 301 y las d
 - **PDF de apoyo:** 3 páginas, solo contenido del artículo, casillas, aviso de riesgo.
 - **Carrusel:** 8 láminas 1080×1350 (portada, 5 o 6 ideas, aviso de riesgo, cierre con una sola llamada a la acción), con control automático de solapes.
 - **Video:** guion → voz → palabras con tiempos → composición → revisión. **Horizontal 16:9** para YouTube y **vertical 1080×1920 recompuesto** (no un recorte del horizontal) para Shorts, Reels y TikTok, con la misma voz y música. Zona segura vertical: contenido entre y=250 y y=1300, subtítulos en 1330–1480. Volumen −16…−14 LUFS con pico ≤ −1 dBTP (normalizar si el render sale más bajo). Marca de contenido hecho con IA si hay voz sintética.
-- **Redes:** un texto propio por red, aviso de riesgo, una sola llamada a la acción; Instagram y TikTok no enlazan («enlace en la bio»). Publicar con `buffer-social-post`: un video por día en cada canal, sin solapar lo ya programado (listar la cola antes de programar), medios temporales borrados después de `sent`.
+- **Redes:** entregar el paquete para redes ([social-search-and-copywriting.md](06-local-programatico-social.md)) a `social-content-system`, que saca varias piezas con pregunta y gancho propios y dice dónde se puede enlazar en cada red (si no está en el entorno, usar la guía mínima de ese archivo). Un texto propio por red, aviso de riesgo, una sola llamada a la acción. Cada pieza pasa por `contenido-sin-slop` con su fila en el registro (sin esa skill, por la puerta de la guía mínima). Publicar con `buffer-social-post`: un video por día en cada canal, sin solapar lo ya programado (listar la cola antes de programar), medios temporales borrados después de `sent`.
 
 ## 9. Lo que no se hace
 

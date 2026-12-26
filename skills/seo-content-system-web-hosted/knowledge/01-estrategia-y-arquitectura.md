@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.10.0, huella 9c3a32c41f18). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.11.0, huella 9c3a32c41f18). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Estrategia, arquitectura y keyword research
 
@@ -121,7 +121,7 @@ Separar en páginas distintas cuando:
 - Query fan-out
 - Entregable
 
-Para la planificación de arquitectura a nivel de sitio completo (antes de llegar al clustering de una sección puntual), ver [topical-map-and-content-architecture.md](topical-map-and-content-architecture.md). Para el flujo asistido por IA en entornos con acceso local o alojados, ver [keyword-research-ia-local-desktop.md](keyword-research-ia-local-desktop.md) y [keyword-research-ia-web-hosted.md](keyword-research-ia-web-hosted.md). Para cada cuánto repetir esta investigación, ver [keyword-research-cadence-and-triggers.md](keyword-research-cadence-and-triggers.md).
+Para la planificación de arquitectura a nivel de sitio completo (antes de llegar al clustering de una sección puntual), ver [topical-map-and-content-architecture.md](01-estrategia-y-arquitectura.md). Para el flujo asistido por IA en entornos con acceso local o alojados, ver keyword-research-ia-local-desktop.md (`keyword-research-ia-local-desktop.md`, no incluido en este paquete) y [keyword-research-ia-web-hosted.md](09-keyword-research-hosted.md). Para cada cuánto repetir esta investigación, ver [keyword-research-cadence-and-triggers.md](01-estrategia-y-arquitectura.md).
 
 ## Orden de fuentes
 
@@ -173,7 +173,7 @@ Dos consultas pertenecen al mismo clúster cuando:
 
 Separarlas cuando exigen un formato, entidad, ubicación, profundidad o acción diferente.
 
-Para decidirlo con evidencia, comparar el top 10: con muchas URL comunes (la skill usa 3 o 4) es una página; con casi ninguna, dos; en el caso intermedio **decide una persona**. Una frase más larga con la misma SERP («falsa long tail») no es más fácil ni merece URL propia. Detalle y script: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+Para decidirlo con evidencia, comparar el top 10: con muchas URL comunes (la skill usa 3 o 4) es una página; con casi ninguna, dos; en el caso intermedio **decide una persona**. Una frase más larga con la misma SERP («falsa long tail») no es más fácil ni merece URL propia. Detalle y script: [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md).
 
 ## Priorización
 
@@ -250,7 +250,7 @@ Usa una pestaña por programa con bloques *Keyword · VOL/M · Dificultad* y una
 
 ## Mapa de clústeres frente al sitio: cobertura y acción por clúster (SEO Skills, 2026-10-30)
 
-Origen: skill `keyword-cluster` de `seo-skills.com` (Jorge Jaramillo), reformulada; el repositorio no declara licencia. Cruza una lista de keywords con las páginas existentes y deja una acción por clúster. No sirve para optimizar el title de una sola página ([title-and-description-generation.md](title-and-description-generation.md)) ni para una auditoría completa ([audit-scoring-and-weights.md](audit-scoring-and-weights.md)).
+Origen: skill `keyword-cluster` de `seo-skills.com` (Jorge Jaramillo), reformulada; el repositorio no declara licencia. Cruza una lista de keywords con las páginas existentes y deja una acción por clúster. No sirve para optimizar el title de una sola página ([title-and-description-generation.md](03-on-page-y-datos-estructurados.md)) ni para una auditoría completa ([audit-scoring-and-weights.md](04-seo-tecnico.md)).
 
 ### Qué fuente de keywords hay
 - **Lista del usuario** (Search Console, Semrush, Ahrefs, Keyword Planner o manual): lo ideal, porque trae volumen y dificultad.
@@ -315,7 +315,7 @@ Hallazgos típicos: clúster de alto volumen sin página; página transaccional 
 
 ## Principio
 
-"Hacer keyword research" no es un evento único ni una tarea de calendario fijo idéntica para todos los proyectos: la frecuencia correcta depende de qué tipo de investigación es, de la velocidad de publicación del sitio, de la volatilidad del sector y de señales concretas de rendimiento — no de un número universal de meses. Este archivo cierra ese hueco: aplica tanto en la ruta local ([keyword-research-ia-local-desktop.md](keyword-research-ia-local-desktop.md)) como en la ruta alojada ([keyword-research-ia-web-hosted.md](keyword-research-ia-web-hosted.md)).
+"Hacer keyword research" no es un evento único ni una tarea de calendario fijo idéntica para todos los proyectos: la frecuencia correcta depende de qué tipo de investigación es, de la velocidad de publicación del sitio, de la volatilidad del sector y de señales concretas de rendimiento — no de un número universal de meses. Este archivo cierra ese hueco: aplica tanto en la ruta local (keyword-research-ia-local-desktop.md (`keyword-research-ia-local-desktop.md`, no incluido en este paquete)) como en la ruta alojada ([keyword-research-ia-web-hosted.md](09-keyword-research-hosted.md)).
 
 ## Estado de la evidencia
 
@@ -417,7 +417,7 @@ Disparadores activados desde la última revisión:
 - **Release de keywords por convocatoria o temporada**: en tandas priorizadas, primero la matriz táctica (los programas o productos con prioridad comercial) y luego el resto.
 - **KWR de lo que ha caído** como disparador de optimización: tomar los programas, URLs o productos que perdieron tráfico o resultados y hacer su KWR antes de reescribir.
 - **KWR de prospecto «de lo general a lo específico»** por línea de negocio y un archivo por país; tipos pedidos: informativo / transaccional / mixto, cruzados con geolocalización / categoría / producto específico.
-- **KWR por país** con una herramienta de pago si existe, más extracción de las keywords de las URLs de los competidores (una pestaña por sitio). Ver [onboarding-and-initial-audit.md](onboarding-and-initial-audit.md) para los cuatro tipos de KWR.
+- **KWR por país** con una herramienta de pago si existe, más extracción de las keywords de las URLs de los competidores (una pestaña por sitio). Ver [onboarding-and-initial-audit.md](01-estrategia-y-arquitectura.md) para los cuatro tipos de KWR.
 - **Depuración previa** de la lista de keywords cuando el contenido se genera a partir de un prompt acordado (p. ej. páginas de evento estacional).
 - El game plan de contenido se rebalancea por escuela o tipo de producto y por país según dónde está la captación; la columna de URL es la fuente de verdad para publicar.
 
@@ -442,7 +442,7 @@ Disparadores activados desde la última revisión:
 
 ## Principio
 
-El mapa temático es la capa de planificación **por encima** del brief de una página individual (ver [content-brief-and-architecture.md](content-brief-and-architecture.md)) y del clustering de keywords (ver [keyword-research-and-query-mapping.md](keyword-research-and-query-mapping.md)): responde qué temas cubre el sitio completo, cómo se relacionan entre sí y en qué orden se abordan, antes de que exista un calendario editorial o un brief puntual. Sin este documento, el clustering de keywords tiene insumos pero no un techo que le dé forma de conjunto.
+El mapa temático es la capa de planificación **por encima** del brief de una página individual (ver [content-brief-and-architecture.md](01-estrategia-y-arquitectura.md)) y del clustering de keywords (ver [keyword-research-and-query-mapping.md](01-estrategia-y-arquitectura.md)): responde qué temas cubre el sitio completo, cómo se relacionan entre sí y en qué orden se abordan, antes de que exista un calendario editorial o un brief puntual. Sin este documento, el clustering de keywords tiene insumos pero no un techo que le dé forma de conjunto.
 
 ## Estado de la evidencia
 
@@ -501,7 +501,7 @@ Regla práctica: si un subtema puntúa bajo en al menos dos de las cuatro dimens
 
 ## Priorización de ejecución
 
-Un mapa que se queda en documento es inútil. Tipos de tarea que resultan: crear páginas pilar faltantes, crear artículos nuevos, actualizar contenido existente con más profundidad, consolidar contenido redundante, implementar enlazado interno dentro de cada cluster (ver [internal-linking-and-conversion-paths.md](internal-linking-and-conversion-paths.md)).
+Un mapa que se queda en documento es inútil. Tipos de tarea que resultan: crear páginas pilar faltantes, crear artículos nuevos, actualizar contenido existente con más profundidad, consolidar contenido redundante, implementar enlazado interno dentro de cada cluster (ver [internal-linking-and-conversion-paths.md](01-estrategia-y-arquitectura.md)).
 
 Orden de prioridad sugerido:
 
@@ -674,7 +674,7 @@ No agregar enlaces solo para alcanzar una cuota.
 
 ### Por qué distribuir autoridad interna importa (lógica de fondo)
 
-Google ya no publica un valor público de PageRank, pero sigue usando indicadores de autoridad equivalentes: un enlace entrante es, en esencia, una recomendación, y esa autoridad se reparte entre los enlaces salientes de una página — más enlaces en una página, menor autoridad relativa transmitida por cada uno. Esto explica por qué la arquitectura pilar↔clúster de este archivo y del mapa temático (ver [topical-map-and-content-architecture.md](topical-map-and-content-architecture.md)) importa: concentrar enlaces relevantes hacia las páginas que sí deben posicionar, en vez de enlazar todo hacia todo, es lo que hace efectiva la distribución.
+Google ya no publica un valor público de PageRank, pero sigue usando indicadores de autoridad equivalentes: un enlace entrante es, en esencia, una recomendación, y esa autoridad se reparte entre los enlaces salientes de una página — más enlaces en una página, menor autoridad relativa transmitida por cada uno. Esto explica por qué la arquitectura pilar↔clúster de este archivo y del mapa temático (ver [topical-map-and-content-architecture.md](01-estrategia-y-arquitectura.md)) importa: concentrar enlaces relevantes hacia las páginas que sí deben posicionar, en vez de enlazar todo hacia todo, es lo que hace efectiva la distribución.
 
 **Advertencia — técnica obsoleta a evitar:** ocultar o "enmascarar" enlaces con JavaScript como alternativa a `rel="nofollow"` (técnica de "PageRank sculpting" de la era 2008-2012) **no** es una práctica recomendada actualmente. Google rastrea y ejecuta JavaScript de forma rutinaria, por lo que no oculta nada del análisis del motor, y la intención de manipular artificialmente el reparto de autoridad por esa vía es contraria al espíritu de las directrices de enlaces de Google — puede leerse como un intento de manipulación de PageRank. Usar en su lugar los atributos que Google sí documenta oficialmente: `rel="nofollow"`, `rel="sponsored"` (enlaces pagados/afiliados) y `rel="ugc"` (contenido generado por usuarios).
 
@@ -757,7 +757,7 @@ Medir no solo clics, sino calidad del paso:
 - **Módulos dinámicos por carpeta** (se actualizan solos al añadir URLs), **artículos relacionados en cuatro grupos**, **menú replicado en el pie** y un **libro maestro de URLs por tipología** como insumo del enlazado.
 - Flujo de trabajo observado: categorizar los artículos del blog por temática (una pestaña por temática) → enlazar **artículo ↔ artículo** y **artículo → producto o programa** (empezando por el área prioritaria) → enlazado con **banners** → ajustes. Hoja de implementación: URL origen · texto ancla y dónde ubicarlo · casilla «implementado».
 - **Programas, productos o páginas con pocos enlaces:** con un rastreo, contar los entrantes por URL; añadir enlaces con ancla descriptiva desde la home, admisiones o categorías y 3-5 artículos con tráfico; medir antes y después (esfuerzo bajo, impacto alto). Requiere permisos de edición en las páginas de origen.
-- Un bloque de «relacionados» sin taxonomía ni orden concentra el enlazado en unas pocas URLs: ver [measurement-traps-and-diagnosis.md](measurement-traps-and-diagnosis.md).
+- Un bloque de «relacionados» sin taxonomía ni orden concentra el enlazado en unas pocas URLs: ver [measurement-traps-and-diagnosis.md](07-medicion-y-decisiones.md).
 - **Sitio sin menú ni pie** (home por perfiles): compensar con páginas agrupadoras y enlaces en el cuerpo.
 - Páginas agrupadoras de entidades (docentes, investigadores): una URL agrupadora y una interna por persona, con un módulo «carreras donde imparte» que enlace hacia la oferta; publicar solo perfiles aprobados.
 
@@ -819,7 +819,7 @@ Origen: el Doc interno "Onboarding SEO" y unas 60 tareas de auditoría leídas a
 Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md` (ver `technical-audit-by-finding.md`).
 
 ## 3. Keyword research inicial
-- Antes de buscar, encuadrar: sitio nuevo, existente o una sola intención; por perfil de comprador, dolor, motivación, forma de monetizar y viabilidad; qué acción deja dinero. Procedimiento completo: [keyword-research-serp-and-competitors.md](keyword-research-serp-and-competitors.md).
+- Antes de buscar, encuadrar: sitio nuevo, existente o una sola intención; por perfil de comprador, dolor, motivación, forma de monetizar y viabilidad; qué acción deja dinero. Procedimiento completo: [keyword-research-serp-and-competitors.md](09-keyword-research-hosted.md).
 - Se parte de una semilla genérica más el país. Se sacan las relacionadas y las **preguntas**.
 - Columnas mínimas: `KW · Volumen mensual · Dificultad`. Se colorean las que tienen buena relación volumen/dificultad.
 - **Cuatro tipos de KWR** (cada uno va a una pestaña):
@@ -858,7 +858,7 @@ Cada fila de la matriz pasa a ser una tarea con `assets/templates/task-brief.md`
 - **Competidores:** variables a comparar = autoridad de dominio, palabras clave, nº de backlinks, dominios de referencia, tráfico mensual promedio; con varios países, 2-3 competidores por país.
 - **Auditoría inicial:** añadir el ítem «revisar con Search Console las páginas clave para optimizar textos y keywords con consultas reales y rendimiento orgánico», y hacerla **por país** si hay varios mercados.
 - **Benchmark y competencia de un sitio de oferta educativa:** extraer tipos de módulos, enlazado interno, uso de formularios y FAQs de los 3 mejores competidores por programa; el hallazgo alimenta a SEO y UX.
-- **Auditoría comercial de un prospecto** y **exploración de un CMS ajeno**: ver [agency-operating-methodology.md](agency-operating-methodology.md).
+- **Auditoría comercial de un prospecto** y **exploración de un CMS ajeno**: ver [agency-operating-methodology.md](08-fuentes-y-gobernanza.md).
 
 ---
 
@@ -905,7 +905,7 @@ Origen: lectura de las listas de la plantilla GDD y de su versión ligera (anoni
 - **Clasificación funcional de URLs:** navegación · conversión · interacción; las URLs de mayor interacción alimentan la arquitectura y el plan de redirecciones.
 - **Contenido del cliente:** taller de inducción al equipo de contenido + tres talleres de revisión + cuatro criterios de revisión (encabezados, caracteres por módulo, keywords, narrativa frente al objetivo del módulo).
 - **Prototipo para desarrollo:** imágenes nombradas con keywords desde el diseño, exportación por página y activos descargables.
-- **Auditoría en stage** antes del lanzamiento, en tres frentes (SEO, UX, Front), con la verificación de que la analítica está conectada. Ver [launch-checklist-new-site.md](launch-checklist-new-site.md).
+- **Auditoría en stage** antes del lanzamiento, en tres frentes (SEO, UX, Front), con la verificación de que la analítica está conectada. Ver [launch-checklist-new-site.md](04-seo-tecnico.md).
 - **Mejoras continuas en cinco pasos:** línea base de métricas → cinco tareas de implementación por rol → scorecard → reporte. El UX audita Clarity en esta fase.
 - **Dashboard:** objetivos del cliente → GA → GSC → Core Web Vitals; duplicar la plantilla, vincular GA4/GSC/ads y dar dos capacitaciones al cierre.
 - **Handoff de operaciones (versión ligera):** una lista propia; las tres tareas de accesos e insumos quedan fundidas en una; tarea «Cliente - tiempo de entrega de insumos» como marcador del retraso del cliente; kick-off de socialización y cronograma GDD.
