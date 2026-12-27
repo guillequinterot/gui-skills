@@ -1,3 +1,15 @@
+# CAMBIOS v1.12.0 → v1.12.1 (2026-12-26, QA)
+
+Origen: QA pedido por el dueño tras publicar la 1.12.0. No cambia decisiones de versiones anteriores; solo corrige defectos.
+
+- **`references/blog-production-line.md` §7:** «Un artículo nuevo al mes sin autorización extra» podía leerse como permiso para publicar sin aprobación. Ahora dice que entra en el alcance acordado, pero publicarlo sigue exigiendo la aprobación escrita del dueño (coherente con §0.2 y el principio 14).
+- **`scripts/gsc_solo_lectura.mjs`:** la comprobación de `--salida` se saltaba con un nombre que empieza por `..` (por ejemplo «..x.csv») y a través de un enlace a la carpeta de la skill. Ahora resuelve la ruta real, rechaza la salida dentro de la skill y, si la skill vive en el repo, dentro del repo; tampoco deja que la salida sea la credencial (o un enlace duro a ella) ni quede dentro de su carpeta si es una carpeta, ni que la salida sea un enlace. La raíz del repo solo cuenta si tiene `.git`. Pruebas nuevas en `test_gsc_solo_lectura.mjs`.
+- **`scripts/kwr_veredicto.py`:** `proporcion_domina` con tres decimales («0.625», «0,625») se leía como 625 y se rechazaba. Ahora se lee como decimal. Pruebas nuevas en `test_kwr.py`.
+- **`references/seo-strategy-and-maintenance-cycle.md`:** la tabla de la revisión trimestral y la frase de sitios pequeños se alinean con el «Encaje» (exploración, competidores y mapa según la tabla por tipo de sitio; «más seguido» en vez de «frecuencia mayor»).
+- **`references/keyword-research-exploration.md`:** se aclara que `--descartes` acepta un solo archivo y que las listas se unen antes.
+- **HANDSHAKE.md:** capacidades confirmadas al día (22 modos, 62 referencias, 51 archivos de plantilla). **WEB-ASSISTANT-PROMPT.md:** la lista de modos incluye todos los del flujo maestro.
+- **Versión web:** regenerada con `tools/build_hosted.py`.
+
 # CAMBIOS v1.11.0 → v1.12.0 (2026-12-26)
 
 Origen: el dueño pide unir la exploración de keywords con la estrategia SEO y con el mantenimiento mensual o cada tres meses.

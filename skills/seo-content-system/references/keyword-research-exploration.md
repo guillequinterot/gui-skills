@@ -27,7 +27,7 @@ El error que evita: en descubrimiento, **no partir de los servicios del sitio ni
 
 ### 1. Excluir lo conocido
 
-Reunir las keywords, URLs y estudios previos, incluida la [lista de temas vistos](seo-strategy-and-maintenance-cycle.md#lista-de-temas-vistos) (`temas-vistos.csv`) si existe, y usarlos **solo para excluir o marcar**. Con ellos se arma un CSV `keyword,motivo` («ya conocida») para `kwr_limpiar.py --descartes`. El script solo reconoce la misma frase; las variantes triviales se descartan a juicio y se anotan.
+Reunir las keywords, URLs y estudios previos, incluida la [lista de temas vistos](seo-strategy-and-maintenance-cycle.md#lista-de-temas-vistos) (`temas-vistos.csv`) si existe, y usarlos **solo para excluir o marcar**. Con ellos se arma un CSV `keyword,motivo` («ya conocida») para `kwr_limpiar.py --descartes`. `--descartes` acepta un solo archivo: si hay varias listas (lo conocido y `temas-vistos.csv`), se unen antes en un único CSV `keyword,motivo`. El script solo reconoce la misma frase; las variantes triviales se descartan a juicio y se anotan.
 
 ### 2. Recorrer los ángulos
 

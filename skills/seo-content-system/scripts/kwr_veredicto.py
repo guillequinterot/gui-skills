@@ -41,6 +41,15 @@ TIPOS_RESULTADO = ("editorial", "categoria", "producto", "fabricante", "servicio
 CAMPOS = ["keyword", "volumen", "proveedor", "intencion", "formato", "veredicto", "razon", "cluster", "pilar",
           "url_destino", "lectura_provisional", "revisado_por", "tipos_serp", "autoridad_mas_debil", "metrica",
           "serp_calidad", "serp_fuente", "evidencia", "limitaciones"]
+def proporcion(valor):
+    """Proporción entre 0 y 1: el punto o la coma es decimal («0.625», «0,625»), nunca separador de miles."""
+    s = str(valor if valor is not None else "").strip().replace(" ", "").replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
 PARAMETROS = ("tipo_sitio", "autoridad_max_debil", "metrica", "top_n_debil", "proporcion_domina",
               "saltar_sin_editorial", "volumen_min", "motor")
 
@@ -62,7 +71,7 @@ def leer_parametros(ruta: str | None, por_linea: dict) -> dict:
         raise c.ErrorKwr(f"tipo_sitio es obligatorio: {', '.join(TIPOS_SITIO)}")
     for k in ("autoridad_max_debil", "proporcion_domina", "volumen_min", "top_n_debil"):
         if p.get(k) is not None:
-            n = c.numero(p[k])
+            n = proporcion(p[k]) if k == "proporcion_domina" else c.numero(p[k])
             if n is None:
                 raise c.ErrorKwr(f"{k} debe ser un número, no {p[k]!r}")
             p[k] = n

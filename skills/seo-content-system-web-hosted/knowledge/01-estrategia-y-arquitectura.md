@@ -1,4 +1,4 @@
-<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.12.0, huella 7fdafb891262). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
+<!-- GENERADO por tools/build_hosted.py desde skills/seo-content-system (v1.12.1, huella 2e01f1edeb76). NO EDITAR A MANO: cambia la skill o hosted-src/ y regenera con `python tools/build_hosted.py`. -->
 
 # Estrategia, arquitectura y keyword research
 
@@ -493,7 +493,7 @@ La siguiente exploración la pasa a `kwr_limpiar.py --descartes`. El script solo
 | Cada cuánto | Qué se mira | Con qué | Qué se decide | Qué se entrega | Cuánto tarda |
 |---|---|---|---|---|---|
 | **Mensual** (revisión corta) | Search Console contra el periodo anterior, consultas nuevas, caídas, oportunidades, 14 y 28 días, errores técnicos | `scripts/gsc_solo_lectura.mjs` o exportación; indexación y rastreo | qué actualizar, escribir, corregir o no tocar | informe de una página y registro | no consta |
-| **Cada 3 meses** (revisión a fondo) | el trimestre, exploración sin lo visto, SERP prioritarias, competidores, mapa | exploración, SERP y mapa temático | qué entra, sale o se reintenta; OKR y roadmap siguientes | resumen de exploración, mapa, OKR, roadmap y lista de vistos | total: no consta. Partes, como orden de magnitud: KWR 2,5-3 h y competidores 0,5-3 h ([estimaciones](08-fuentes-y-gobernanza.md#estimaciones-orden-de-magnitud-no-compromiso)) |
+| **Cada 3 meses** (revisión a fondo) | el trimestre; SERP prioritarias; exploración sin lo visto, competidores y mapa según la tabla por tipo de sitio (ver «Encaje» más abajo) | exploración, SERP y mapa temático | qué entra, sale o se reintenta; OKR y roadmap siguientes | OKR y roadmap; resumen de exploración, mapa y lista de vistos cuando toque según la tabla | total: no consta. Partes, como orden de magnitud: KWR 2,5-3 h y competidores 0,5-3 h ([estimaciones](08-fuentes-y-gobernanza.md#estimaciones-orden-de-magnitud-no-compromiso)) |
 | **Fuera de calendario** | lo que activó el [disparador](01-estrategia-y-arquitectura.md#disparadores-que-fuerzan-una-revisión-fuera-de-calendario) | según el caso | alcance [focalizado](01-estrategia-y-arquitectura.md#cómo-decidir-el-alcance-de-cada-revisión) | nota en el registro | no consta |
 
 ### Revisión mensual
@@ -532,7 +532,7 @@ Proyecto · periodo · comparado con · país · fuente
 ### Sitios pequeños o con poco tráfico
 
 - **Cada mes** se revisa que nada se haya roto: indexación, errores, que el sitio responda, caídas bruscas; lo que cumple 14 o 28 días se anota sin concluir. No es minería de oportunidad.
-- **Cada trimestre** (o con la frecuencia mayor que diga la tabla) se decide con datos: qué actualizar, qué escribir, mapa y OKR.
+- **Cada trimestre** (o más seguido, si la tabla por tipo de sitio pide revisiones más frecuentes) se decide con datos: qué actualizar, qué escribir y OKR; el mapa, con la frecuencia de la tabla por tipo de sitio.
 - **[Propuesta]** «poco tráfico» es cuando un mes no da señal suficiente para comparar; no hay un umbral numérico.
 - Una rotura o un disparador se atiende cuando aparece.
 
