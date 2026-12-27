@@ -73,9 +73,10 @@ Toda pieza de redes (guion, caption, carrusel, post, historia o correo de una se
 | `lo_propio` | caso, dato, prueba o criterio de la marca, y de dónde sale |
 | `fuentes_abiertas` | enlaces de los datos y fecha en que se abrieron; `sin datos` si no afirma ninguno |
 | `detector` | restos / síntomas (`0/2`), o `no aplica` si no hay texto |
-| `que_se_corrigio` | qué cambió y por qué; `nada` también es respuesta |
+| `que_se_corrigio` | qué cambió y por qué, o qué falta y a quién se le pidió; `nada` también es respuesta |
 | `reviso_ia`, `reviso_persona` | quién hizo cada revisión; la persona, con su fecha |
-| `decision` | `publicar`, `reescribir` o `descartar` |
+| `decision` | `publicar`, `reescribir`, `descartar` o `pendiente` |
+| `semaforo` | color final del documento (`verde`, `amarillo`, `rojo`) y los bloques que no quedaron en verde; `no aplica` si no hay texto |
 
 **Componentes de una pieza:** texto o caption; cada imagen, video o PDF; miniatura o portada; subtítulos; y un archivo
 de metadatos con lo demás que sale publicado (título, primer comentario, texto alternativo, enlace, marca de IA). Todo lo
@@ -97,3 +98,10 @@ El segundo comando responde `OK` o `NO_PASA` (manda la última fila de la pieza)
 3. **Las piezas de una tanda se leen juntas:** el mismo inicio, cierre o ejemplo repetido se corrige aunque cada una pase sola.
 4. **Gancho y contenido coinciden:** lo prometido en la portada o en la primera frase está dentro de la pieza.
 5. Las descartadas también quedan anotadas, con el motivo.
+6. **Cada pieza tiene su propio juego de archivos:** no se meten dos piezas en un mismo archivo, porque un cambio en una
+   invalidaría la huella de la otra. La misma pieza en dos redes es una sola, con todos sus archivos en la misma fila.
+7. **`pendiente`: falta un dato o un permiso que solo tiene el dueño.** No se produce ni se programa (el cotejo responde
+   `NO_PASA`); cuando llega, se hace otra pasada con su fila. Que nadie la haya leído no es esto: es `reviso_persona` vacío.
+8. **Del semáforo a la fila:** la decisión sigue el color del documento
+   ([`06-semaforo-por-parrafo.md`](06-semaforo-por-parrafo.md), sección 5). Si lo que impide pasar es un dato del dueño,
+   es `pendiente`.

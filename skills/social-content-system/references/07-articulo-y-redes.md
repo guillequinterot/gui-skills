@@ -57,9 +57,11 @@ https://ejemplo.example/precio-cocina/?utm_source=instagram&utm_medium=social&ut
 | Parámetro | Valor |
 |---|---|
 | `utm_source` | la red, siempre escrita igual: `instagram`, `youtube`, `linkedin`, `tiktok` |
-| `utm_medium` | `social` (Google Analytics lo agrupa en Organic Social) |
+| `utm_medium` | el que el proyecto ya use; si no hay, `social` (Google Analytics lo agrupa en Organic Social) |
 | `utm_campaign` | el artículo, igual en todas las piezas |
 | `utm_content` | la pieza o el lugar: `reel-bisagra`, `historia-1`, `perfil` |
+
+**Antes de crear un enlace, mirar cómo están hechos los anteriores.** Si el proyecto ya tiene una convención (p. ej. `social_carrusel`, `social_short`), se respeta y no se mezclan dos: cambiarla parte el histórico. Con un medio distinto de `social`, comprobar en Google Analytics en qué canal caen esas visitas.
 
 Minúsculas, sin tildes ni espacios, y **sin datos personales**. No usar estos parámetros en enlaces internos del sitio. Al pasar el detector de `contenido-sin-slop`, los enlaces propios con `utm_*` se corren con `--ignorar utm`.
 

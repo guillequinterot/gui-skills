@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 1.3.0 |
-| Última actualización | 2026-12-26 por guille (1.3.0: puerta obligatoria para redes con registro por pieza; antes, 2026-10-30, 1.2.0: puntaje 1 a 100 por bloque y excepciones SEO) |
+| Versión | 1.3.1 |
+| Última actualización | 2026-12-26 por guille (1.3.1: registro de redes con un juego de archivos por pieza, decisión `pendiente` y columna `semaforo`; 1.3.0: puerta obligatoria para redes con registro por pieza; antes, 2026-10-30, 1.2.0: puntaje 1 a 100 por bloque y excepciones SEO) |
 | Skill principal / padre | ninguna (skill de calidad transversal) |
 | Llama a | ninguna (el detector es un script propio sin dependencias) |
 | La llaman | `seo-content-system`, `social-content-system`, `buffer-social-post`, `canva-design`, `video-aprender` y cualquier flujo de publicación automática. `direct-visual-design` y `video-editing-ai-agent` **deben** llamarla, pero su `SKILL.md` aún no lo dice (pendiente; ver `shared/conexiones-skills.md`) |
@@ -31,8 +31,9 @@ Estados: `verificado` · `falla` · `sin probar` · `no aplica en Mac/Windows`.
 
 ## Pendientes abiertos
 
-- [ ] (1.3.0) Usar el registro por pieza en una tanda real de redes y ver si alguna columna sobra. Hoy está **sin probar**.
-- [ ] (1.3.0) `scripts/puerta_huella.py` (huella de todos los componentes): 9 pruebas con datos inventados; sin usar en una tanda real. `buffer_api.py` no lo llama: lo corre quien programa.
+- [ ] (1.3.0) Ver si alguna columna del registro por pieza sobra. Se usó en una prueba de dos piezas, solo la pasada de texto.
+- [ ] (1.3.1) `semaforo`, `pendiente` y la regla de un juego de archivos por pieza: **sin probar** en una tanda.
+- [ ] (1.3.0) `scripts/puerta_huella.py` (huella de todos los componentes): 10 pruebas con datos inventados; usado en una prueba de dos piezas (pasada de texto), no con medios terminados ni al programar. `buffer_api.py` no lo llama: lo corre quien programa.
 - [ ] (1.3.0) Escribir la llamada a esta puerta en `direct-visual-design` y `video-editing-ai-agent`.
 
 - [ ] (1.2.0) Probar el puntaje 1 a 100 (`references/07-puntaje-por-bloque-y-excepciones-seo.md`) en un artículo real y anotar si discrepa del semáforo; hasta entonces la equivalencia entre ambos es una propuesta.

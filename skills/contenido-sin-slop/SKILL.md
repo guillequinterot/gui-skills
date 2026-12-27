@@ -103,6 +103,7 @@ en [`references/02-sintomas-de-texto.md`](references/02-sintomas-de-texto.md). P
 - **Publicar** si pasa 1 a 3 y no quedan restos objetivos.
 - **Reescribir** (volver al paso 2) si falta sustancia: se añade lo propio, se quita lo genérico, se reduce.
 - **Descartar** si no hay nada propio que decir ni fuente para decirlo: esa pieza no se publica.
+- En piezas de redes existe además **`pendiente`** (falta un dato o permiso del dueño): [`references/04-integracion.md`](references/04-integracion.md), sección 5.
 - Dejar en el registro del trabajo: qué falló, qué se añadió, quién revisó, cuántas piezas se descartaron.
 
 ## Semáforo por párrafo (modo revisión)

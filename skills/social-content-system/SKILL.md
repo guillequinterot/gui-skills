@@ -5,7 +5,7 @@ description: "Sistema de contenido para redes sociales que crea comunidad y pued
 
 # Social Content System
 
-> **Versión 0.1.0 · SIN PROBAR.** Ningún caso real la ha recorrido entera. Lo marcado **[V]** viene solo de videos de formación y es hipótesis; **[P]** es propuesta propia; lo que se afirma de una plataforma está en [`references/08-fuentes.md`](references/08-fuentes.md) con su fecha.
+> **Versión 0.1.1 · SIN PROBAR entera.** Una sola prueba llegó hasta el texto (con la 0.1.0, sin producir ni publicar); las correcciones de la 0.1.1 no se han probado. Lo marcado **[V]** viene solo de videos de formación y es hipótesis; **[P]** es propuesta propia; lo que se afirma de una plataforma está en [`references/08-fuentes.md`](references/08-fuentes.md) con su fecha.
 
 ## Protocolo gui-skills (obligatorio)
 
@@ -46,7 +46,7 @@ Ninguna obliga a usar la otra. Si el pedido no lo aclara y ya existe un artícul
 
 | Piden | Leer | Rellenar |
 |---|---|---|
-| Estrategia, empezar de cero, ritmo, canales | [01-estrategia.md](references/01-estrategia.md) | `templates/calendario.csv` |
+| Estrategia, empezar de cero, ritmo, canales | [01-estrategia.md](references/01-estrategia.md) | `templates/estrategia.md`, `templates/calendario.csv` |
 | Temas, ideas, qué busca la gente | [02-investigacion-y-busqueda.md](references/02-investigacion-y-busqueda.md) | `templates/ficha-tema.csv` |
 | Guion, gancho, portada, primera línea | [03-ganchos.md](references/03-ganchos.md) | `templates/registro-ganchos.csv` |
 | Comunidad, comentarios, llevar a la venta | [04-comunidad-y-venta.md](references/04-comunidad-y-venta.md) | |
@@ -58,7 +58,9 @@ Las plantillas se copian a la carpeta del proyecto; nunca se rellenan dentro de 
 
 ## Flujo de una pieza
 
-1. **Ficha del tema:** pregunta textual, intención y etapa (clasificación mínima de [02](references/02-investigacion-y-busqueda.md), sección 2), trabajo de la pieza, prueba disponible y destino. Sin pregunta real o sin nada propio que aportar, no hay pieza: la ficha queda `por validar`.
+**Antes de llenar el calendario, inventario** de lo programado, producido y publicado ([01](references/01-estrategia.md), sección 3).
+
+1. **Ficha del tema:** pregunta textual, intención y etapa (clasificación mínima de [02](references/02-investigacion-y-busqueda.md), sección 2), trabajo de la pieza, prueba disponible y destino. Sin pregunta `oída` o `buscada` (sección 6) o sin nada propio que aportar, no hay pieza: la ficha queda `por validar`.
 2. **Texto o guion** con el gancho en tres capas.
 3. **PUERTA · `contenido-sin-slop`** sobre el texto, antes de gastar en diseño o grabación. Deja registro.
 4. **Producción:** `direct-visual-design` (láminas, portada) o `video-editing-ai-agent` (video).
@@ -76,6 +78,7 @@ Las plantillas se copian a la carpeta del proyecto; nunca se rellenan dentro de 
 5. No automatizar búsquedas, descargas ni lecturas de las redes: se mira a mano o por la vía oficial de cada plataforma.
 6. No publicar ni responder en nombre de nadie sin su orden.
 7. Ritmo según las horas reales de la persona. Si falta algo que decir, se publica menos.
+8. Un ejemplo, caso o gancho ya publicado o programado no se presenta como nuevo: si se repite a propósito, se anota en `reutiliza` y la pieza responde otra pregunta **[P]**.
 
 ## Cuando me llaman
 
