@@ -22,6 +22,9 @@ Lectura de resultados:
 Límites: un golpe de efecto bajo música densa puede quedar tapado por la música (el onset es de la MEZCLA); el detector no sabe QUÉ suena.
 """
 import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _entorno import asegurar_numpy  # noqa: E402
+asegurar_numpy(__name__)
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

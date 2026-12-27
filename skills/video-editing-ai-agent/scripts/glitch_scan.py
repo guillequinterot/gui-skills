@@ -15,6 +15,9 @@ Los umbrales vienen de las fuentes y no están calibrados con nuestro material; 
 Uso: python glitch_scan.py pieza.mp4 [--freeze 1.0] [--loop] [--json salida.json]
 """
 import argparse, json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _entorno import asegurar_numpy  # noqa: E402
+asegurar_numpy(__name__)
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -15,6 +15,9 @@ Códigos de salida: 0 = todo bien (los AVISOS no fallan), 1 = algún FALLO, 2 = 
 Lo que NO verifica: que el tono SE VEA bien (compara números con la intención declarada), el movimiento, ni que el audio SUENE bien.
 """
 import argparse, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _entorno import asegurar_numpy  # noqa: E402
+asegurar_numpy(__name__)
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

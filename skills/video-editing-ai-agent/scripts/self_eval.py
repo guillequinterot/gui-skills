@@ -10,6 +10,9 @@ Imprime un informe y lista las imagenes a revisar a ojo (Read). Maximo 3 pasadas
 Lo que NO puede verificar (sincronia fina, calidad percibida) lo dice explicitamente.
 """
 import argparse, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _entorno import asegurar_numpy  # noqa: E402
+asegurar_numpy(__name__)
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))

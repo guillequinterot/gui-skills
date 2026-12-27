@@ -276,6 +276,14 @@ Relación con otras skills:
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Code, ffmpeg (solo medir), audio.cpp (solo ayuda), Python
 
+### 2026-12-26 · banco-pruebas-audio-reel · guille
+
+- **Qué se hizo:** Reel de prueba de 13 s con motion en EffectCraft, voz, dos musicas y efectos; dos versiones medidas. Rama aporte sin publicar.
+- **Salió bien:** verify_entrega, self_eval, glitch_scan y motion_energy pasan; loudness -16 LUFS. selftest 52/54 (fallan yt-dlp y fitz, ajenas).
+- **Salió mal / incidencia:** Cinco scripts de QA sin numpy en el Python del sistema (corregido con _entorno.py). No hay script de mezcla de voz, musica y efectos. EffectCraft no ve la tipografia de marca y no se advierte. Audio sin oir.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

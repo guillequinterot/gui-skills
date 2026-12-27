@@ -80,6 +80,46 @@ def t_voz_idioma():
     return lang == "es-419" and pasado == "es" and vl.whisper_lang("es") == "es", f"Kokoro {lang}; Whisper recibe {pasado}"
 
 
+def t_voz_python_whisper():
+    vl = importlib.import_module("voz_local")
+    elegido = vl.python_con_whisper(["base", "venv"], tiene=lambda p: p == "venv")
+    ninguno = vl.python_con_whisper(["base"], tiene=lambda p: False)
+    return elegido == "venv" and ninguno is None and bool(vl.candidatos_whisper()), f"base sin faster-whisper -> {elegido}; ninguno -> {ninguno}"
+
+
+def t_numpy_relanza():
+    e = importlib.import_module("_entorno")
+    llamadas = []
+    def lanzar(cmd, env=None):
+        llamadas.append((cmd, env))
+        return 7
+    previo = os.environ.pop("VEA_REEJECUTADO", None)
+    try:
+        e.asegurar_numpy("__main__", tiene=True, lanzar=lanzar)
+        e.asegurar_numpy("sync_audit", tiene=False, lanzar=lanzar)      # importado: no relanza
+        codigo = None
+        try:
+            e.asegurar_numpy("__main__", tiene=False, lanzar=lanzar)
+        except SystemExit as x:
+            codigo = x.code
+    finally:
+        if previo is not None:
+            os.environ["VEA_REEJECUTADO"] = previo
+    if not e.python_del_entorno():
+        return codigo is None and not llamadas, "sin entorno de voz en este PC: no relanza"
+    ok = codigo == 7 and len(llamadas) == 1 and llamadas[0][0][0] == e.python_del_entorno() and llamadas[0][1]["VEA_REEJECUTADO"] == "1"
+    return ok, "sin numpy se relanza una vez con el entorno de voz"
+
+
+def t_voz_computo():
+    v = importlib.import_module("voz")
+    previo = {"segundos_de_computo": 189.0, "huella": "a"}
+    f = v.segundos_de_computo
+    ok = (f(previo, False, 0.3, "a") == 189.0 and f(previo, True, 12.04, "a") == 12.0
+          and f(previo, False, 0.3, "b") == 0.3 and f({}, False, 0.3, "a") == 0.3)
+    return ok, "de cache conserva 189 s solo si es el mismo audio; si no, anota lo medido"
+
+
 def t_voz_orden():
     v = importlib.import_module("voz")
     orden = [x["clave"] for x in v.VOCES]
@@ -138,6 +178,9 @@ def t_efectos():
 
 AUDIO_TESTS = [
     ("voz_local: latino por defecto y Whisper recibe 'es'", t_voz_idioma),
+    ("voz_local: --align busca un python que tenga faster-whisper", t_voz_python_whisper),
+    ("qa: sin numpy, los scripts se relanzan con el entorno de voz", t_numpy_relanza),
+    ("voz: rehacer desde la cache no pisa el tiempo real de generacion", t_voz_computo),
     ("voz: respeta el orden de voces, el genero y las muestras aprobadas", t_voz_orden),
     ("voz: la voz disenada se genera en una sola llamada", t_voz_bloques),
     ("musica revisar: detecta cola muda, pico y falta de duracion", t_musica_revision),
