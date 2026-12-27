@@ -10,6 +10,7 @@ Uso (Python base; Kokoro y Chatterbox corren en su propio entorno, que el script
 
 Guion: la sintaxis de align_script.py ([#marca], [pause 0.6], {mostrado|hablado}, lineas `> nota`, linea en blanco = parrafo).
 Salida: salida/voz.wav (24 kHz mono, -16 LUFS), voz-meta.json (voz, semilla, ajustes) y con --align los tiempos por palabra y el SRT.
+Codigo 4: la voz se genero, pero Whisper oyo algo distinto al guion (queda en salida/ALERTA-VOZ.txt): escuchar antes de entregar.
 Semilla: audio.cpp y Chatterbox eligen una al azar si no se pasa. Aqui SIEMPRE se fija una y se guarda en voz-meta.json: para repetir
 una toma aprobada se usa la misma carpeta de salida o --seed N.
 Rutas de este PC (~/.gui-skills/config.json, nunca en el repo): audio_cpp_voz_cli, qwen_customvoice_dir, qwen_voicedesign_dir,
@@ -46,6 +47,8 @@ MIN_POR_MIN = {"kokoro": 1, "qwen-custom": 17, "qwen-design": 17, "chatterbox": 
 KOKORO_PY = os.path.join(voz_local.KDIR, "venv", "Scripts", "python.exe")
 LOUDNORM = "loudnorm=I=-16:TP=-1.5:LRA=11"
 SR = 24000
+ALERTA_GUION = 4                       # la voz salio, pero Whisper oyo algo distinto al guion: no es un fallo
+ARCHIVO_ALERTA = "ALERTA-VOZ.txt"      # viaja junto a voz.wav para que el aviso no se quede en un registro
 
 
 def elegir(clave=None, genero=None):
@@ -225,17 +228,20 @@ def comparar_guion(texto, palabras):
 def revisar_transcripcion(guion, final, out, lang):
     codigo = voz_local.alinear(guion, final, out, lang)
     if codigo:
-        return codigo
+        return 1 if codigo == ALERTA_GUION else codigo
     with open(guion, encoding="utf-8") as f:
         texto = f.read()
     with open(os.path.join(out, "voz-words.json"), encoding="utf-8") as f:
         palabras = json.load(f)[os.path.basename(final)]
     faltan, sobran = comparar_guion(texto, palabras)
     if faltan or sobran:
-        print("ALERTA: Whisper detecto diferencias con el guion; NO ENTREGAR hasta escuchar y corregir.")
-        print("No confirmadas: " + (" ".join(faltan) or "ninguna"))
-        print("Posibles palabras adicionales: " + (" ".join(sobran) or "ninguna"))
-        return 1
+        aviso = ["ALERTA: Whisper detecto diferencias con el guion; NO ENTREGAR hasta escuchar y corregir.",
+                 "No confirmadas: " + (" ".join(faltan) or "ninguna"),
+                 "Posibles palabras adicionales: " + (" ".join(sobran) or "ninguna")]
+        print("\n".join(aviso))
+        with open(os.path.join(out, ARCHIVO_ALERTA), "w", encoding="utf-8") as f:
+            f.write("\n".join(aviso) + "\n")
+        return ALERTA_GUION
     print("Whisper no detecto diferencias; escuchar igualmente antes de entregar.")
     return 0
 
@@ -346,6 +352,8 @@ def main():
             partes.append((listo, it["pausa"]))
         unir(partes, unido)
     ff(["-i", unido, "-af", LOUDNORM, "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", final])
+    if os.path.exists(os.path.join(a.out, ARCHIVO_ALERTA)):          # el aviso era de la toma anterior
+        os.remove(os.path.join(a.out, ARCHIVO_ALERTA))
     with open(meta_path, "w", encoding="utf-8") as f:
         json.dump({"voz": v["clave"], "motor": v["motor"], "seed": None if v["motor"] == "kokoro" else seed,
                    "ajustes": {k: v[k] for k in ("instruct", "speaker", "voice", "atempo", "exaggeration") if k in v},

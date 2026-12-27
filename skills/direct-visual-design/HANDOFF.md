@@ -317,6 +317,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-27 · caso-reel-02 · guille
+
+- **Qué se hizo:** Rediseño de las escenas del video: barra de capítulos, una imagen por frase, objeto 3D de continuidad, subtítulos grandes y portada apta para recorte 3:4
+- **Salió bien:** El usuario aprobó el conjunto; la hoja antes y después con las decisiones por tomar sirvió para aprobar
+- **Salió mal / incidencia:** La versión anterior tenía texto ilegible en teléfono y decoración ajena al tema; la nueva no se vio en un teléfono antes de la aprobación
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

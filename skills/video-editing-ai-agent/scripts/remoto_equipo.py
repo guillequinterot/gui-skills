@@ -328,8 +328,9 @@ def resolver(cfg, token):
 def entorno(cfg, path_inicial, temporal=None):
     propios = [os.path.dirname(cfg[c]) for c in (CLAVES.get(p, p) for p in PROGRAMAS) if cfg.get(c) and os.path.isfile(cfg[c])]
     env = dict(os.environ, PATH=os.pathsep.join(propios + [path_inicial or os.environ.get("PATH", "")]),
-               VEA_KOKORO_DIR=dir_kokoro(cfg), PYTHONUTF8="1", PYTHONUNBUFFERED="1")
-    if temporal:        # los temporales y caches del trabajo quedan dentro de su carpeta
+               VEA_KOKORO_DIR=dir_kokoro(cfg), PYTHONUTF8="1", PYTHONUNBUFFERED="1",
+               HYPERFRAMES_RENDER_DETACHED="1")   # el padre (WMI) se cierra: sin esto HyperFrames cancela el render
+    if temporal:       # los temporales y caches del trabajo quedan dentro de su carpeta
         env.update(TEMP=temporal, TMP=temporal, LOCALAPPDATA=temporal)
     return env
 
@@ -370,7 +371,13 @@ def correr(ruta):
             error = "%s: %s" % (type(e).__name__, e)
             log.write((error + "\n").encode("utf-8", "replace"))
     borrar_arbol(temporal, ignorar=True)
-    estado.update(estado="terminado" if codigo == 0 else "fallo", codigo=codigo, fin=ahora(), error=error)
+    final = "terminado" if codigo == 0 else "fallo"
+    alerta = ficha.get("alerta")          # codigo con el que un motor dice "hay resultado, pero revisalo"
+    if alerta and codigo == alerta["codigo"] and not error:
+        exige = [os.path.join(ruta, *x.split("/")) for x in alerta["exige"]]
+        if all(os.path.isfile(x) and os.path.getsize(x) for x in exige):
+            final = "alerta"
+    estado.update(estado=final, codigo=codigo, fin=ahora(), error=error)
     escribir_json(os.path.join(ruta, ESTADO), estado)
     return codigo
 

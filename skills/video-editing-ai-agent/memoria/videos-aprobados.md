@@ -338,3 +338,29 @@ Etiquetas: estilo-preferido, reel, vertical, voz, musica, sfx, motion-graphics, 
 - El QA posterior halló 4 diferencias con los videos de origen: en arcos el segundo salto cae de cabeza; el aplauso lento va a 26 cuadros y no a 35; la carrera era una caminata; faltaba la cadena del brazo. Se corrigieron en una versión aparte y la aprobada no se tocó
 
 Etiquetas: effectcraft, principios-animacion, personajes, didactico
+
+## V017 · Video educativo vertical caso-reel-02 (pieza 1234, segunda versión) · 2026-12-27
+
+- **Pieza:** Reel/Short 9:16 educativo de seguridad digital con voz, música y efectos · 1080x1920 · 51.6 s · ruta `motion-graphics` · motor hyperframes + voz Qwen + ffmpeg (voz, música, render y mezcla en el equipo remoto) · proyecto `<carpeta-del-proyecto>/caso-reel-02`
+- **Mensaje:** Antes de usar criptomonedas, sabe quién controla tus claves: custodia, envío y acceso
+- **Aprobado por Guille:** «Ufff brutal  cualquier música está bien puedes subirla»
+- **Aprobado explícitamente:** el video nuevo completo, para subirlo (aprobación general: no señaló ningún elemento)
+- **Sin decidir (no usar como preferencia):** voz: aceptó la del video (Qwen, descripción de hombre colombiano) sin comentarla; no escogió entre las 3 muestras; música: le da igual A (compuesta por código) o B (ACE-Step); no es preferencia por ninguna; volumen a -14 LUFS, duración, diseño de cada escena y objeto 3D: no se comentaron por separado
+- **Estructura:** gancho en pregunta > billetera > plataforma > frase de recuperación > envío > acceso > engaño > riesgo > cierre con web
+- **Receta:** Guion hablado. Barra de 3 capítulos (custodia, envío, acceso); título de dos pesos con la idea clave en el color de marca; una tarjeta-imagen por frase; un objeto 3D (llave) recorre todo el video; subtítulos palabra por palabra de 56 px con la palabra activa en color; cierre con logo, aclaración de no custodia, botón, web y aviso de riesgo; música bajo la voz y efectos CC0; etiqueta de voz sintética en los textos de publicación.
+- **Medido:** 1080x1920, 30 fps, 51.6 s; -14.1 LUFS y -1.6 dBTP (música A), -14.0 y -1.6 (B); revisión de HyperFrames sin errores, contraste 73/73; sin tramos quietos de 0.8 s o más; sin huecos en los 8 cortes. No se vio en un teléfono antes de entregar.
+
+**Lo bueno (repetir)**
+- Lo que cambió frente al anterior (el usuario elogió el conjunto, no cada punto): subtítulos y aviso legal grandes y legibles
+- Cada frase tiene su imagen y un mismo objeto 3D da continuidad
+- Guion reescrito más hablado, con fuentes anotadas, y cierre con riesgo y web en pantalla
+- Transcripción de control del audio ya mezclado contra el guion en las dos versiones de música
+
+**Lo malo (evitar)**
+- Versión anterior: subtítulos y aviso legal ilegibles en teléfono y palabras sin decir casi invisibles (costo: rehacer el video)
+- Versión anterior: gráficos de trading en un tema de seguridad, lista sin sentido, tarjetas repetidas, tramos quietos y títulos montados en las transiciones
+- Versión anterior: la voz deletreaba un dominio en voz alta
+- Primer render remoto cancelado al codificar porque el proceso padre se cerraba (costo: repetir render; arreglado en remoto_equipo.py)
+- Voz generada bien pero marcada como fallo por una alerta de Whisper sobre la marca (costo: traer archivos a mano; arreglado)
+
+Etiquetas: reel, motion, voz, musica, educativo, vertical

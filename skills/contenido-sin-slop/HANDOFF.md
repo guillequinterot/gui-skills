@@ -106,6 +106,14 @@ publicación automática. Es transversal: la llaman `seo-content-system`, `direc
 - **Regla candidata:** ninguna
 - **Herramientas:** puerta_huella.py y sus pruebas
 
+### 2026-12-27 · caso-reel-02 · guille
+
+- **Qué se hizo:** Puerta de contenido del video antes de entregar: guion con fuentes abiertas, aviso de riesgo, voz sintética declarada en los textos
+- **Salió bien:** Quedó registro de la puerta en verde y el usuario aprobó la pieza
+- **Salió mal / incidencia:** Al entregar, la revisión humana seguía marcada como pendiente en el registro del proyecto; falta anotar allí la aprobación
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

@@ -76,6 +76,8 @@ python scripts/remoto.py limpiar TRABAJO --si-borrar             # solo un traba
 - **Cómo lanzar desde aquí:** con `--esperar` y el comando en segundo plano; al terminar imprime `LLEGO: <ruta>` (dásela al usuario) y sigue el autoexamen, como con cualquier salida. Sin `--esperar` deja una espera propia sin ventana y el archivo llega a `--destino` o a `<Escritorio>/Audio-y-Render/recibidos/AAAA-MM-DD-tema/`.
 - **Proyectos:** `--proyecto` manda el `.mlt` o `.ecproj` con los archivos que usa (reescribe una copia) y se niega si falta alguno. **No viajan** las fuentes de letra ni los plug-ins: si la pieza usa fuentes propias, compruébalo en un fotograma.
 - Para mezclar, sube también los archivos que van junto a la voz (palabras `.json`, SRT, cues). `lanzar voz` y `lanzar musica`: ver sus sub-skills.
+- **Estado `alerta` (voz, código 4):** la voz se generó pero Whisper oyó algo distinto al guion. **No es un fallo:** los archivos llegan igual, con `ALERTA-VOZ.txt` al lado, y **no se entregan sin escucharlos** (un nombre de marca suele disparar la alerta). No la regeneres solo por el aviso: escucha primero.
+- **HyperFrames remoto:** el trabajo corre con `HYPERFRAMES_RENDER_DETACHED=1` (lo pone `remoto_equipo.py`); sin eso el render se cancela al cerrarse el proceso padre.
 - **Probado (2026-12-26)** con piezas de 2–10 s en los 11 motores que lista `comprobar`; **sin probar** piezas largas. Allá tardan de otra forma: ACE-Step ~3,5 min por 10 s de música; HyperFrames ~1 min por 2 s de video; mandar el trabajo y traerlo añade unos 10–20 s.
 
 ## Entender un video (v1.2)

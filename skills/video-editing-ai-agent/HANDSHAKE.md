@@ -93,6 +93,13 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 - Un `.py` con una ruta de Windows pegada puede corromperse (`\v` → tabulador vertical): se detectó y corrigió en esta migración (`fetch_reference.py`, `video_understand.py`, `install-shotcut-stack.ps1`).
 - Rutas y comandos de `install/` y de `engine-hyperframes.md` están escritos para Windows.
 
+## 2026-12-27 Bogotá - Claude Pro CLI - render remoto y alerta de voz
+
+- **HyperFrames remoto:** `HYPERFRAMES_RENDER_DETACHED=1` ya va en `remoto_equipo.py`. Verificado con un render real de 51 s (con la misma línea en una copia de los scripts) y con prueba de que el motor recibe la variable.
+- **Voz con aviso de Whisper:** estado `alerta` (código 4) en vez de `fallo`; la entrega llega con `ALERTA-VOZ.txt`. Verificado en el equipo remoto real con una voz Kokoro corta (25 s) y con prueba de regresión.
+- **Pruebas:** las de `remoto` y `voz` del selftest, 17/17, y `test_qa_remoto.py`, 3/3. El `selftest.py` completo no se corrió (renderiza en la laptop).
+- **Equipo remoto ya usado en una pieza real** (voz Qwen, ACE-Step, música de Claude, HyperFrames y mezcla) de 51 s, aprobada por el usuario (V017). Sigue sin probar un equipo que se suspende o reinicia a mitad.
+
 ## 2026-12-26 22:30 Bogota - Codex - QA remoto parcial
 
 No publicar aun: los argumentos libres de los motores no estan aislados y pueden escribir fuera del trabajo; falta cerrar y probar ese limite. La entrega rechaza salidas vacias y enlaces, y el cotejo de voz detecta omisiones y palabras adicionales. Ver el registro de trabajos.

@@ -17,6 +17,7 @@ Todos admiten --dry-run (dice que haria, sin conectarse).
 El resultado llega SOLO: `lanzar` deja en este equipo un proceso sin ventana que espera y lo trae a --destino (sin el,
 <recibidos>/AAAA-MM-DD-tema). Con --esperar `lanzar` no devuelve hasta que llega; con --sin-traer no se trae.
 Se comprueban tamano y sha256, nunca se sobrescribe y el original queda alla hasta `limpiar`.
+Estado `alerta` (codigo 4, solo voz): la voz llega igual, con ALERTA-VOZ.txt, porque Whisper oyo algo distinto al guion.
 Con --proyecto viajan los archivos que el proyecto usa (se reescribe una copia); las fuentes de letra no viajan.
 
 `comprobar` sale siempre con 0; la primera palabra dice que hacer: LISTO (va al equipo remoto) o, para hacerlo local,
@@ -246,6 +247,7 @@ def preparar(a):
         cmd = ["{python}", "scripts/voz.py", "entrada/" + os.path.basename(a.guion), "-o", "salida", "--voz", v["clave"], "--lang", a.lang]
         w["cmd"] = cmd + (["--seed", str(a.seed)] if a.seed is not None else []) + (["--align"] if a.align else [])
         w["entradas"] = [a.guion]
+        w["ficha"] = {"alerta": {"codigo": voz.ALERTA_GUION, "exige": ["salida/voz.wav", "salida/" + voz.ARCHIVO_ALERTA]}}
         return w
     if a.tipo == "musica":
         w["req"] = pedidos("musica", motor=a.motor)
@@ -504,7 +506,8 @@ def recibir(c, nombre, destino, apartar=False):
     r = t.agente({"op": "archivos", "trabajos": c["trabajos"], "nombre": nombre}, 600)
     local = remoto_equipo.leer_json(ficha_local(nombre)) or {}
     destino = os.path.abspath(destino or local.get("destino") or os.path.join(c["recibidos"], nombre))
-    bien = r["estado"] == "terminado"
+    alerta = r["estado"] == "alerta"            # hay resultado y se entrega, pero una persona debe revisarlo
+    bien = r["estado"] == "terminado" or alerta
     salidas = [dict(f, destino=f["rel"][len("salida/"):]) for f in r["archivos"] if f["rel"].startswith("salida/")]
     if not bien:        # de un trabajo fallido solo sirve el registro, y no va a la carpeta de entregables
         salidas = []
@@ -574,7 +577,13 @@ def recibir(c, nombre, destino, apartar=False):
         tiempos.append(f"total desde lanzar {time.time() - local['lanzado']:.0f} s")
     print(f"  {len(llegaron)} archivo(s), {sum(f['bytes'] for f in salidas) / 1e6:.2f} MB, tamano y sha256 comprobados"
           + (f" ({estaban} ya estaban)" if estaban else "") + ("; " + ", ".join(tiempos) if tiempos else ""), flush=True)
-    return 0
+    if not alerta:
+        return 0
+    aviso = os.path.join(destino, voz.ARCHIVO_ALERTA)
+    print(f"ALERTA {nombre}: los archivos llegaron, pero NO los entregues sin escucharlos. Detalle: {aviso}")
+    with contextlib.suppress(OSError), open(aviso, encoding="utf-8", errors="replace") as f:
+        print("".join("  | " + x for x in f.readlines()[:6]).rstrip(), flush=True)
+    return voz.ALERTA_GUION
 
 
 def estado(a, c):
@@ -596,6 +605,9 @@ def estado(a, c):
         print(f"  destino en este equipo: {local['destino']}")
     for linea in r["registro"]:
         print("  | " + linea)
+    if r["estado"] == "alerta":
+        print("  ALERTA: hay resultado, pero hay que escucharlo antes de entregar (salida/" + voz.ARCHIVO_ALERTA + ")")
+        return voz.ALERTA_GUION
     return 0 if r["estado"] in ("en_cola", "corriendo", "terminado") else 1
 
 
