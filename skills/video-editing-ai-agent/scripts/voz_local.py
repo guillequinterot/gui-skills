@@ -133,7 +133,8 @@ def alinear(guion, wav, outdir, lang):
     if not py:
         sys.exit("ERROR al transcribir: ningun python importa faster_whisper (probados: " + ", ".join(candidatos_whisper()) + ")")
     words = os.path.join(outdir, "voz-words.json")
-    r = subprocess.run(cmd_transcribir(py, wav, lang, words), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = subprocess.run(cmd_transcribir(py, wav, lang, words), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env=dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1"))
     if r.returncode != 0:
         sys.exit("ERROR al transcribir: " + (r.stderr or r.stdout)[-300:])
     r = subprocess.run([py, os.path.join(HERE, "align_script.py"), guion, words, "--key", os.path.basename(wav), "-o", os.path.join(outdir, "guion-words.json"),

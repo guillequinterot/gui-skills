@@ -41,3 +41,7 @@ Estados: `verificado` · `falla` · `sin probar`.
 - No oye: la voz la aprueba una persona.
 - Qwen y Chatterbox son lentos en CPU (ver tiempos en `SKILL.md`).
 - Acento: el que se le pide al modelo; no está verificado de oído salvo por la elección del usuario.
+
+## 2026-12-26 22:30 Bogota - Codex
+
+Cotejo automatico de voz con Whisper disponible, tambien remoto; resultados con diferencias requieren escucha y correccion. Pruebas sinteticas; la escucha humana sigue siendo necesaria. Rama de QA sin publicar.

@@ -43,6 +43,14 @@ Sub-skill de `video-editing-ai-agent` para la voz en off: orden de voces aprobad
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-qa-remoto · Codex
+
+- **Qué se hizo:** Cotejo automatico de voz con guion mediante Whisper cuando esta disponible
+- **Salió bien:** Las pruebas sinteticas detectan omisiones y texto adicional
+- **Salió mal / incidencia:** Transcripcion automatica no reemplaza escucha y cotejo humano
+- **Regla candidata:** ninguna
+- **Herramientas:** Python y Whisper
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

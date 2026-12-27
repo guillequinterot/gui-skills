@@ -23,6 +23,7 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 | Herramienta / MCP | Estado | Verificado el | Notas |
 |---|---|---|---|
 | Shotcut 26.8.1 + MLT 7.41.0 | verificado | 2026-09-21 | `winget install --id Meltytech.Shotcut`; el ffmpeg incluido **no** trae `drawtext`/`ass`/`subtitles` |
+| `scripts/remoto.py` (render y audio en otro PC por SSH) | **activo** | 2026-12-26 | Verificado contra un segundo PC Windows con un trabajo corto por motor: voz (Qwen custom y design, Chatterbox, Kokoro con `--align`), ACE-Step (Vulkan), música de Claude, ffmpeg, `mezclar`, HyperFrames, Shotcut (`melt`) y EffectCraft (`effectcraft-cli render`). El resultado llega solo, con tamaño y sha256 comprobados, y ningún proceso abre ventana. **Sin probar:** piezas largas, PC que se suspende o reinicia a mitad, proyectos con fuentes propias o con proxies de Shotcut reales |
 | `shotcut-mcp` 1.5.6 (MIT) | verificado | 2026-09-21 | Registrado a mano (`claude mcp add-json --scope user shotcut …`); `/plugin install` no dejó el plugin. `shotcut_doctor` → `tested` |
 | ffmpeg n8.1.2 (el de Shotcut) | verificado | 2026-10-15 | Tres bloqueos conocidos: `alimiter` tras `amix`, `sidechaincompress` con duraciones distintas, dos grafos `asplit+amix` (ver `logs/UPDATE-LOG.md`) |
 | HyperFrames 0.8.162 (Apache-2.0) | verificado en Windows | 2026-10-16 | `npx --yes hyperframes@0.8.162`; requiere Node ≥ 22, headless shell de Playwright, FFmpeg por variable de entorno, telemetría desactivada (`references/engine-hyperframes.md`) |
@@ -91,3 +92,11 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 - Sin diarización: no se sabe quién habla.
 - Un `.py` con una ruta de Windows pegada puede corromperse (`\v` → tabulador vertical): se detectó y corrigió en esta migración (`fetch_reference.py`, `video_understand.py`, `install-shotcut-stack.ps1`).
 - Rutas y comandos de `install/` y de `engine-hyperframes.md` están escritos para Windows.
+
+## 2026-12-26 22:30 Bogota - Codex - QA remoto parcial
+
+No publicar aun: los argumentos libres de los motores no estan aislados y pueden escribir fuera del trabajo; falta cerrar y probar ese limite. La entrega rechaza salidas vacias y enlaces, y el cotejo de voz detecta omisiones y palabras adicionales. Ver el registro de trabajos.
+
+## 2026-12-26 22:47 Bogota - Claude Team CLI - guardas del equipo remoto
+
+Cerrados los cuatro riesgos del QA de Codex, como guarda contra descuidos (no es una frontera de seguridad): los argumentos de `lanzar render` no salen de la carpeta del trabajo, un .cmd no recibe caracteres que cmd.exe ejecute, los enlaces no se siguen y la espera termina sola y no se duplica. selftest 68/70 (yt-dlp y fitz, ya fallaban). Rama sin publicar; lo decide el usuario.

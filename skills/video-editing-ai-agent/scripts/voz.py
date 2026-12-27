@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from _common import FFMPEG, config_valor  # noqa: E402
 import voz_local  # noqa: E402
+import align_script  # noqa: E402
 
 # Orden de uso aprobado por el usuario (2026-12-26): 1 Qwen, 2 Chatterbox, 3 Kokoro, 4 ElevenLabs por Magnific.
 # Las descripciones (instruct), las voces fijas y el atempo son EXACTAMENTE los de las muestras que se oyeron y aprobaron.
@@ -207,6 +208,37 @@ def segundos_de_computo(previo, generados, medido, huella):
     return round(medido, 1)
 
 
+
+def comparar_guion(texto, palabras):
+    """Detecta omisiones y palabras adicionales; Whisper puede equivocarse, requiere escucha."""
+    tokens, _, _ = align_script.parse_script(texto)
+    esperado = [w for t in tokens for w in t["spoken"]]
+    oido = []
+    for p in palabras:
+        oido.extend(align_script.expand_digits(p["w"]) or ([align_script.fold(p["w"])] if align_script.fold(p["w"]) else []))
+    pares = align_script.align(esperado, oido)
+    usados = {j for par in pares if par is not None for j in range(par[0], par[1] + 1)}
+    return ([w for w, par in zip(esperado, pares) if par is None],
+            [w for j, w in enumerate(oido) if j not in usados])
+
+
+def revisar_transcripcion(guion, final, out, lang):
+    codigo = voz_local.alinear(guion, final, out, lang)
+    if codigo:
+        return codigo
+    with open(guion, encoding="utf-8") as f:
+        texto = f.read()
+    with open(os.path.join(out, "voz-words.json"), encoding="utf-8") as f:
+        palabras = json.load(f)[os.path.basename(final)]
+    faltan, sobran = comparar_guion(texto, palabras)
+    if faltan or sobran:
+        print("ALERTA: Whisper detecto diferencias con el guion; NO ENTREGAR hasta escuchar y corregir.")
+        print("No confirmadas: " + (" ".join(faltan) or "ninguna"))
+        print("Posibles palabras adicionales: " + (" ".join(sobran) or "ninguna"))
+        return 1
+    print("Whisper no detecto diferencias; escuchar igualmente antes de entregar.")
+    return 0
+
 def build_parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("guion", nargs="?")
@@ -269,6 +301,7 @@ def main():
 
     final = os.path.join(a.out, "voz.wav")
     if v["motor"] == "kokoro":
+        items = []                                # sin bloques propios: voz_local.py lleva su cache
         cmd = [KOKORO_PY, os.path.join(HERE, "voz_local.py"), a.guion, "-o", os.path.join(a.out, "kokoro"), "--voice", v["voice"], "--lang", a.lang]
         if a.dry_run:
             print(subprocess.list2cmdline(cmd))
@@ -319,9 +352,10 @@ def main():
                    "idioma": a.lang, "huella": huella,
                    "segundos_de_computo": segundos_de_computo(previo, generados, time.monotonic() - t0, huella)}, f, ensure_ascii=False, indent=1)
     print(f"voz.wav ({v['clave']}) -> {final}\nNadie la ha oido: que una persona la escuche antes de usarla.")
-    if a.align:
-        return voz_local.alinear(a.guion, final, a.out, a.lang)
-    return 0
+    if voz_local.python_con_whisper():
+        return revisar_transcripcion(a.guion, final, a.out, a.lang)
+    print("AVISO: Whisper no esta disponible; voz sin cotejar. Escuchar y comparar con el guion antes de entregar.")
+    return 1 if a.align else 0
 
 
 if __name__ == "__main__":
