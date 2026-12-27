@@ -35,6 +35,14 @@ Sub-skill de `video-editing-ai-agent` para la música: ACE-Step en local (1) y c
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Code, ffmpeg (solo medir), audio.cpp (solo ayuda), Python
 
+### 2026-12-26 · banco-pruebas-audio-reel · guille
+
+- **Qué se hizo:** Primera corrida de ACE-Step y de la musica de Claude para un video nuevo.
+- **Salió bien:** ACE-Step: 350 s para 18 s; la correccion automatica de cola y pico funciono. Ambas sin problemas medibles.
+- **Salió mal / incidencia:** musica_claude calida exige 9 cortes y la estructura del reel original. La estimacion de tiempo de ACE (12 min por 20 s) esta desfasada en este equipo. Sin oir.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

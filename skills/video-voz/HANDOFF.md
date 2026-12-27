@@ -35,6 +35,14 @@ Sub-skill de `video-editing-ai-agent` para la voz en off: orden de voces aprobad
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Code, ffmpeg (solo medir), audio.cpp (solo ayuda), Python
 
+### 2026-12-26 · banco-pruebas-audio-reel · guille
+
+- **Qué se hizo:** Primera voz real con la voz 1 (Narradora) y alineacion de subtitulos.
+- **Salió bien:** Voz limpia alineada 20 de 20; 189 s de computo para 9,4 s.
+- **Salió mal / incidencia:** align usaba el Python base sin faster-whisper y la cache pisaba segundos_de_computo (ambos corregidos en la rama). dry-run muestra una semilla distinta a la real. El SRT no admite desfase.
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

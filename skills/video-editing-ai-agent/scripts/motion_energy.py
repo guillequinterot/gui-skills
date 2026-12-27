@@ -9,6 +9,9 @@ Uso:
   python motion_energy.py video.mp4 [video_B.mp4] [--quiet 0.1] [--min-run 0.5] [--json salida.json]
 """
 import argparse, json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _entorno import asegurar_numpy  # noqa: E402
+asegurar_numpy(__name__)
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

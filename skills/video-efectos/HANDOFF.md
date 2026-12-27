@@ -35,9 +35,18 @@ Sub-skill de `video-editing-ai-agent` para los efectos de sonido: elegir de la b
 - **Regla candidata:** ninguna
 - **Herramientas:** Claude Code, ffmpeg (solo medir), audio.cpp (solo ayuda), Python
 
+### 2026-12-26 · banco-pruebas-audio-reel · guille
+
+- **Qué se hizo:** efectos.py sobre 9 cues y sync_audit en la mezcla.
+- **Salió bien:** Pista de efectos sola: 8 de 9 en ventana, desfase mediano 0 ms.
+- **Salió mal / incidencia:** La categoria transition trae sonidos de scroll y uno sono como clic. efectos.py no coloca ni mezcla.
+- **Regla candidata:** Excluir sonidos de scroll de transition y volver a transcribir la mezcla final contra el guion.
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
 
 | Regla | Visto en (casos) | Estado |
 |---|---|---|
+| Excluir sonidos de scroll de transition y volver a transcribir la mezcla final contra el guion. | banco-pruebas-audio-reel | candidata |

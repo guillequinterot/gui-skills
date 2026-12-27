@@ -96,8 +96,8 @@ def doctor():
     except Exception as e:  # noqa
         ok = False
         print("FALTA kokoro_onnx en este python:", e, "-> usa el python de ~/.gui-skills/kokoro/venv")
-    base = os.path.join(sys.base_prefix, "python.exe")
-    print(("OK  " if os.path.exists(base) else "AVISO ") + "python base para Whisper:", base)
+    py = python_con_whisper()
+    print(("OK  python con faster-whisper para alinear: " + py) if py else "AVISO ningun python de este PC importa faster_whisper: --align no funcionara")
     return 0 if ok else 1
 
 
@@ -110,10 +110,28 @@ def cmd_transcribir(py, wav, lang, salida):
     return [py, os.path.join(HERE, "transcribe_words.py"), wav, "--lang", whisper_lang(lang), "--out", salida]
 
 
+def candidatos_whisper():
+    """Pythons donde puede vivir faster-whisper: el base, el que ejecuta esto y el del entorno de Kokoro."""
+    venv = os.path.join(KDIR, "venv")
+    rutas = [os.path.join(sys.base_prefix, "python.exe"), sys.executable,
+             os.path.join(venv, "Scripts", "python.exe"), os.path.join(venv, "bin", "python")]
+    return list(dict.fromkeys(p for p in rutas if p and os.path.exists(p)))
+
+
+def _importa_whisper(py):
+    return subprocess.run([py, "-c", "import faster_whisper"], capture_output=True).returncode == 0
+
+
+def python_con_whisper(candidatos=None, tiene=_importa_whisper):
+    """Primer candidato que puede importar faster_whisper, o None."""
+    return next((p for p in (candidatos_whisper() if candidatos is None else candidatos) if tiene(p)), None)
+
+
 def alinear(guion, wav, outdir, lang):
     """Re-transcribe la voz con Whisper local y la alinea con el guion. Devuelve el codigo de salida de align_script."""
-    base = os.path.join(sys.base_prefix, "python.exe")
-    py = base if os.path.exists(base) else sys.executable
+    py = python_con_whisper()
+    if not py:
+        sys.exit("ERROR al transcribir: ningun python importa faster_whisper (probados: " + ", ".join(candidatos_whisper()) + ")")
     words = os.path.join(outdir, "voz-words.json")
     r = subprocess.run(cmd_transcribir(py, wav, lang, words), capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
