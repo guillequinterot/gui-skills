@@ -8,6 +8,7 @@
 - Voz en off: sub-skill [`video-voz`](../../video-voz/SKILL.md). Efectos: [`video-efectos`](../../video-efectos/SKILL.md).
 - Al codificar AAC con ffmpeg 9.1 usa `-aac_tns 0`: sin él una mezcla salió con un pico de +3 dB. Mide el MP4 entregado.
 - Medir siempre; no adivinar.
+- **Voz + música + efectos sobre un video: `python scripts/mezclar.py`** (`--help`). Aplica estas reglas (música 15 LU bajo la voz con el EQ fijo, 9 LU en los huecos de 0,8 s o más, sin sidechain) y mide el MP4 ya codificado.
 
 ## caso-video-02 Reel #02 (referencia real)
 - Voz cruda: −22.9 / −27.3 LUFS → +5 dB (picos −7…−10 dBFS, sin distorsión).

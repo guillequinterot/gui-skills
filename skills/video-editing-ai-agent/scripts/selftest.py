@@ -20,7 +20,7 @@ import argparse, glob, importlib, json, os, re, shutil, subprocess, sys, tempfil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from _common import FFMPEG, FFPROBE  # noqa: E402
+from _common import FFMPEG, FFPROBE, measure_loudness, probe_duration  # noqa: E402
 
 RESULTS = []
 
@@ -176,6 +176,126 @@ def t_efectos():
     return ok, f"{len(set(archivos))} tomas distintas en 6 cues; 'cursor' sin sonido"
 
 
+# ---------------- mezclar.py (material sintetico; necesita numpy en algun python, como sync_audit)
+
+def _mz_material(tmp):
+    """Video mudo de 6 s, voz de dos tramos (0-1 s y 2.5-3.3 s del archivo), musica continua, palabras, SRT, cues."""
+    r = lambda n: os.path.join(tmp, n)
+    ff(["-f", "lavfi", "-i", "testsrc=s=320x240:r=30:d=6", "-c:v", "libx264", "-pix_fmt", "yuv420p", r("video.mp4")])
+    ff(["-f", "lavfi", "-i", "sine=f=220:d=3.3:sample_rate=24000", "-af", "volume='0.6*(lt(t,1)+gt(t,2.5))':eval=frame", "-ac", "1", r("voz.wav")])
+    ff(["-f", "lavfi", "-i", "anoisesrc=d=6:c=pink:a=0.3:seed=3:r=48000", "-ac", "2", r("musica.wav")])
+    with open(r("voz-words.json"), "w", encoding="utf-8") as f:
+        json.dump({"voz.wav": [{"s": 0.0, "e": 1.0, "w": "uno"}, {"s": 2.5, "e": 3.3, "w": "dos"}]}, f)
+    with open(r("guion.srt"), "w", encoding="utf-8") as f:
+        f.write("1\n00:00:00,000 --> 00:00:01,000\nuno\n\n2\n00:00:02,500 --> 00:00:03,300\ndos\n")
+    with open(r("cues.json"), "w", encoding="utf-8") as f:
+        json.dump([{"t": 2.0, "type": "appear", "id": "a"}, {"t": 4.8, "type": "reveal", "id": "b"}], f)
+    return r
+
+
+def _mz(args):
+    return run([os.path.join(HERE, "mezclar.py")] + args, timeout=600)
+
+
+def _mz_nivel(ruta, ini, dur):
+    e = subprocess.run([FFMPEG, "-hide_banner", "-ss", str(ini), "-t", str(dur), "-i", ruta, "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    return float(re.search(r"mean_volume: (-?\d+\.?\d*) dB", e).group(1))
+
+
+def _mz_md5(ruta):
+    return subprocess.run([FFMPEG, "-v", "error", "-i", ruta, "-map", "0:v:0", "-c", "copy", "-f", "md5", "-"], capture_output=True, text=True).stdout.strip()
+
+
+def t_mezclar_completa():
+    tmp = tempfile.mkdtemp(prefix="vea_mz_")
+    try:
+        r = _mz_material(tmp)
+        args = ["--video", r("video.mp4"), "--voz", r("voz.wav"), "--voz-desfase", "0.5", "--musica", r("musica.wav"), "--cues", r("cues.json"),
+                "-o", r("salida.mp4"), "--pistas", r("pistas")]
+        p = _mz(args)
+        if p.returncode:
+            return False, (p.stderr or p.stdout)[-200:]
+        rep = json.load(open(r("salida.mezcla.json"), encoding="utf-8"))
+        srt = open(r("salida.srt"), encoding="utf-8").read()
+        lufs, pico = measure_loudness(r("salida.mp4"))
+        bajo, hueco = _mz_nivel(r("pistas/musica.wav"), 0.6, 0.7), _mz_nivel(r("pistas/musica.wav"), 2.1, 0.6)
+        fin, medio = _mz_nivel(r("pistas/musica.wav"), 5.8, 0.2), _mz_nivel(r("pistas/musica.wav"), 4.5, 0.2)
+        ok = (abs(lufs + 16) <= 0.8 and pico <= -1.5 and hueco - bajo >= 4 and medio - fin >= 8
+              and _mz_md5(r("video.mp4")) == _mz_md5(r("salida.mp4")) and abs(probe_duration(r("salida.mp4")) - 6) < 0.1
+              and "00:00:00,500 --> 00:00:01,500" in srt and "00:00:03,000 --> 00:00:03,800" in srt
+              and rep["voz"]["tiempos"] == "voz-words.json" and len(rep["efectos"]) == 2 and rep["voz_sobre_fondo"]["mediana_db"] > 8
+              and rep["lufs"] == lufs and not rep["tramos_voz_tapada"])
+        return ok, f"{lufs} LUFS, pico {pico}; musica sube {hueco - bajo:.1f} dB en el hueco; SRT +0.5; video intacto"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_mezclar_no_sobrescribe():
+    tmp = tempfile.mkdtemp(prefix="vea_mz_")
+    try:
+        r = _mz_material(tmp)
+        with open(r("salida.mp4"), "w") as f:
+            f.write("original")
+        p = _mz(["--video", r("video.mp4"), "--musica", r("musica.wav"), "-o", r("salida.mp4")])
+        intacto = open(r("salida.mp4")).read() == "original" and not os.path.exists(r("salida.mezcla.json"))
+        d = _mz(["--video", r("video.mp4"), "--voz", r("voz.wav"), "--musica", r("musica.wav"), "-o", r("nueva.mp4"), "--pistas", r("pistas"), "--dry-run"])
+        seco = d.returncode == 0 and "PLAN" in d.stdout and all(not os.path.exists(r(n)) for n in ("nueva.mp4", "nueva.mezcla.json", "nueva.srt", "pistas"))
+        with open(r("efectos.json"), "w", encoding="utf-8") as f:
+            json.dump({"biblioteca": r("no-existe"), "efectos": [{"t": 1.0, "id": "a", "categoria": "pop", "archivo": "pop/fs-467951-ui-button-click.ogg"}]}, f)
+        c = _mz(["--video", r("video.mp4"), "--efectos", r("efectos.json"), "--cues", r("cues.json"), "-o", r("fx.mp4"), "--dry-run"])
+        manda = c.returncode == 0 and "2.00 s  pop" in c.stdout and "cues sin efecto" in c.stdout
+        return p.returncode != 0 and "ya existe" in p.stderr and intacto and seco and manda, "no sobrescribe; --dry-run no escribe; el cue manda sobre efectos.json"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_mezclar_salidas_coincidentes():
+    tmp = tempfile.mkdtemp(prefix="vea_mz_")
+    try:
+        r = _mz_material(tmp)
+        for informe in (r("salida.mp4"), r("salida.srt")):
+            p = _mz(["--video", r("video.mp4"), "--voz", r("voz.wav"), "-o", r("salida.mp4"), "--informe", informe])
+            if p.returncode == 0 or "mismo archivo" not in p.stderr or any(os.path.exists(r(n)) for n in ("salida.mp4", "salida.srt")):
+                return False, "la colisión no se rechazó antes de escribir"
+        return True, "informe coincidente con video o SRT rechazado sin escribir"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_mezclar_una_fuente():
+    tmp = tempfile.mkdtemp(prefix="vea_mz_")
+    try:
+        r = _mz_material(tmp)
+        hechas = {}
+        for nombre, extra in (("voz", ["--voz", r("voz.wav")]), ("musica", ["--musica", r("musica.wav")]), ("efectos", ["--cues", r("cues.json")])):
+            p = _mz(["--video", r("video.mp4"), "-o", r(nombre + ".mp4")] + extra)
+            if p.returncode:
+                return False, f"{nombre}: " + (p.stderr or p.stdout)[-160:]
+            hechas[nombre] = measure_loudness(r(nombre + ".mp4"))
+        ok = all(abs(hechas[k][0] + 16) <= 0.8 for k in ("voz", "musica")) and all(v[1] <= -1.5 for v in hechas.values())
+        return ok, "; ".join(f"{k} {v[0]} LUFS pico {v[1]}" for k, v in hechas.items())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_mezclar_avisa_tapada():
+    """Musica demasiado fuerte y sin tiempos por palabra: tramos sacados de la energia y aviso con el segundo."""
+    tmp = tempfile.mkdtemp(prefix="vea_mz_")
+    try:
+        r = _mz_material(tmp)
+        os.remove(r("voz-words.json"))
+        p = _mz(["--video", r("video.mp4"), "--voz", r("voz.wav"), "--musica", r("musica.wav"), "--bajo-voz", "-6", "-o", r("salida.mp4")])
+        if p.returncode:
+            return False, (p.stderr or p.stdout)[-200:]
+        rep = json.load(open(r("salida.mezcla.json"), encoding="utf-8"))
+        t = rep["tramos_voz_tapada"]
+        ok = rep["voz"]["tiempos"] == "energía de la voz" and len(rep["voz"]["tramos_s"]) == 2 and bool(t) and t[0]["desde_s"] < 1.0 and any("sobresale" in a for a in rep["avisos"])
+        return ok, f"{len(t)} tramos tapados, el primero en {t[0]['desde_s'] if t else None} s"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 AUDIO_TESTS = [
     ("voz_local: latino por defecto y Whisper recibe 'es'", t_voz_idioma),
     ("voz_local: --align busca un python que tenga faster-whisper", t_voz_python_whisper),
@@ -185,6 +305,11 @@ AUDIO_TESTS = [
     ("voz: la voz disenada se genera en una sola llamada", t_voz_bloques),
     ("musica revisar: detecta cola muda, pico y falta de duracion", t_musica_revision),
     ("musica recordar: exige la cita del usuario", t_musica_memoria),
+    ("mezclar: nivel, pico, musica en huecos, SRT, video", t_mezclar_completa),
+    ("mezclar: no sobrescribe y --dry-run no escribe", t_mezclar_no_sobrescribe),
+    ("mezclar: rechaza salidas coincidentes antes de escribir", t_mezclar_salidas_coincidentes),
+    ("mezclar: funciona con una sola fuente", t_mezclar_una_fuente),
+    ("mezclar: avisa con el segundo si la voz queda tapada", t_mezclar_avisa_tapada),
     ("efectos: varia la toma y no sonoriza lo que no toca", t_efectos),
 ]
 

@@ -39,7 +39,7 @@ Sub-skill de [`video-editing-ai-agent`](../video-editing-ai-agent/SKILL.md). Her
 python <scripts>/efectos.py elegir --cues cues.json -o efectos.json --credits CREDITS.txt
 ```
    Varía la toma y nunca repite la misma muestra dos veces seguidas en una categoría; otra `--seed` da otra selección. `efectos.py lista --categoria pop` para escoger a mano.
-4. **Colocar** con el motor de la pieza (Shotcut, FilmCraft, HyperFrames o ffmpeg), cada efecto 3–10 dB sobre la cama de música.
+4. **Colocar y mezclar:** `python <scripts>/mezclar.py --video imagen.mp4 --efectos efectos.json --cues cues.json [--voz …] [--musica …] -o pieza.mp4`. El cue manda sobre el instante; `--efectos-db` sube o baja todos. Comprueba en la sincronía y el informe que no queden tapados. Si la pieza se monta en otro motor, cada efecto 3–10 dB sobre la cama de música.
 5. **Medir:** `python <scripts>/sync_audit.py pieza.mp4 --cues cues.json` y entregar los 5 instantes para escuchar con audífonos. Claude no oye.
 
 ## Ampliar la biblioteca
@@ -58,4 +58,4 @@ python <scripts>/efectos.py elegir --cues cues.json -o efectos.json --credits CR
 CC0 declarado por el autor de la biblioteca; no se re-verificó sonido por sonido. Para un anuncio o TV, abre la página de cada sonido (`CREDITS.txt` la trae).
 
 ## Sin probar
-Ningún efecto se ha oído desde aquí; `efectos.py` elige y da créditos, **no mezcla**; no se ha usado todavía en una pieza real.
+Ningún efecto se ha oído desde aquí; `efectos.py` elige y da créditos; quien mezcla es `mezclar.py`; no se ha usado todavía en una pieza real.
