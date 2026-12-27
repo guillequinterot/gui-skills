@@ -70,6 +70,7 @@ Si tras recortar no alcanza la duración pedida, **no la estires ni la rellenes 
 `--tempo`, `--tono` y `--duracion` la varían. Para algo nuevo, compón otra función en `musica_claude.py` (instrumentos en `musica_sinte.py`) en vez de repetir siempre las tres. Los acentos salen de los cortes reales de la pieza, no de números tecleados de memoria.
 
 ## Montar
+Sobre el video, con `mezclar.py`: `python <scripts>/mezclar.py --video imagen.mp4 --musica <proyecto>/musica/ace.wav -o pieza.mp4` (con `--voz`, la música baja mientras se habla y sube en los huecos; `--bajo-voz` y `--en-huecos` ajustan cuánto). Para comparar ACE-Step y Claude, dos corridas con salidas distintas.
 `audio-mix.md` y `sound-design.md` de la skill de video (rejilla con `beat_grid.py`, corte por compases con `music_edit.py`, carve bajo voz). Al codificar AAC con ffmpeg 9.1 usa `-aac_tns 0` (sin él metió un pico de +3 dB) y mide el MP4 entregado.
 
 ## Qué no se puede afirmar
