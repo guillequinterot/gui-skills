@@ -98,6 +98,14 @@ publicación automática. Es transversal: la llaman `seo-content-system`, `direc
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** 1.3.1: en el registro por pieza, un juego de archivos por pieza, decisión pendiente cuando falta un dato del dueño y columna semaforo ligada a la decisión; una prueba nueva del cotejo
+- **Salió bien:** El cotejo ya bloqueaba cualquier decisión distinta de publicar: no hubo que cambiar el código
+- **Salió mal / incidencia:** Sin usar en una tanda real; el detector sigue sin ver novedad ni verdad
+- **Regla candidata:** ninguna
+- **Herramientas:** puerta_huella.py y sus pruebas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

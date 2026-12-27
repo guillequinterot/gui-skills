@@ -37,6 +37,14 @@ Método de contenido para redes: estrategia, temas, ganchos, comunidad, venta y 
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-redes-sociales · guille
+
+- **Qué se hizo:** 0.1.1: corregidos los 12 fallos de la primera prueba: evidencia mínima para redactar, horas por formato, inventario previo, columnas nuevas en calendario y ficha, estados, ganchos sin voz, plantilla de estrategia, elección de canal, modo arranque, menos opciones de gancho, decisión pendiente y respeto de la convención de enlaces
+- **Salió bien:** Cada fallo tenía un caso concreto de la prueba, así que el cambio se pudo acotar; las plantillas solo suman columnas al final
+- **Salió mal / incidencia:** Las correcciones no se han usado en ningún caso; las horas por formato son estimadas y no medidas; la guía mínima de redes de la skill de SEO sigue fijando su propio medio de enlace
+- **Regla candidata:** ninguna
+- **Herramientas:** Python y pruebas del repo
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
