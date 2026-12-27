@@ -89,6 +89,14 @@ Nace de analizar el sistema de código abierto **Helix** (MIT, de Marta Conde) y
 - **Regla candidata:** Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia.
 - **Herramientas:** Claude Code, Figma MCP, Playwright
 
+### 2026-12-27 · caso-ds-01 · guille
+
+- **Qué se hizo:** Kit del diseño publicado (perfil website, gobierno individual): 18 modulos con estados y capa para IA generados desde el codigo, 11 contratos minimos sin aprobar, QA y correccion en local de foco, hover y presionado. Las incoherencias quedaron como 9 decisiones con opciones, sin cambiar lo actual.
+- **Salió bien:** Forzar los estados con clases dentro de la vista previa permitio verlos juntos; medir estilos computados antes y despues por tipo de control encontro fallos que las capturas no mostraban; comparar la biblioteca con la pagina real destapo dos fallos propios del kit.
+- **Salió mal / incidencia:** La pagina de la biblioteca tomaba ejemplos de una pagina borrador sin publicar; se cambiaron por paginas publicadas. La biblioteca anterior seguia en linea describiendo el diseño viejo. Incidencia: extraer_modulo.py pone cada hijo en su linea y mete un espacio entre un enlace y la puntuacion que le sigue, tambien en el HTML que se copia; se corrigio desde el generador del proyecto, no en el script. La biblioteca generada no trae JSON-LD y un linter SEO que lo exige en toda pagina falla.
+- **Regla candidata:** Los ejemplos de una biblioteca publica salen solo de paginas publicadas: comprobar que cada pagina de origen responde en vivo.
+- **Herramientas:** Claude Code, generar_biblioteca.py, extraer_modulo.py, validar_contrato.py, contraste.py, vocabulario_check.py, Playwright
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -99,3 +107,4 @@ Nace de analizar el sistema de código abierto **Helix** (MIT, de Marta Conde) y
 | En website con código existente: generar tokens.md con script y validar nombres de clase de cada contrato contra el CSS real antes de darlo por escrito. | caso-ds-02 | candidata |
 | En un kit sin codigo, no crear capa semantica ni renombrar propiedades hasta conocer los nombres de los tokens del cliente. | caso-ds-03 | candidata |
 | Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
+| Los ejemplos de una biblioteca publica salen solo de paginas publicadas: comprobar que cada pagina de origen responde en vivo. | caso-ds-01 | candidata |
