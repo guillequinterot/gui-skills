@@ -284,6 +284,14 @@ Relación con otras skills:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-audio-reel · guille
+
+- **Qué se hizo:** mezclar.py: mezcla voz, música y efectos sobre el video, con aviso de tramos donde la voz no sobresale y SRT desplazado
+- **Salió bien:** mismas medidas o mejores que la mezcla improvisada; selftest 57/59 (dependencias ausentes); QA de otra IA
+- **Salió mal / incidencia:** dos palabras siguen sin reconocerse en la pieza de prueba; nadie ha oído las mezclas
+- **Regla candidata:** ninguna
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
