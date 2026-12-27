@@ -198,10 +198,13 @@ def estimar(chunks):
     return minutos, {m: round(minutos * f, 1) for m, f in MIN_POR_MIN.items()}
 
 
-def segundos_de_computo(previo, generados, medido):
-    """Si todo salio de la cache, conserva lo que costo generarlo (no lo pisa con la decima de segundo de releerlo)."""
+def segundos_de_computo(previo, generados, medido, huella):
+    """Si todo salio de la cache, conserva lo que costo generarlo (no lo pisa con la decima de segundo de releerlo),
+    solo si el dato anterior es de este mismo audio (huella)."""
     anterior = (previo or {}).get("segundos_de_computo")
-    return anterior if not generados and anterior else round(medido, 1)
+    if not generados and anterior and previo.get("huella") == huella:
+        return anterior
+    return round(medido, 1)
 
 
 def build_parser():
@@ -290,6 +293,7 @@ def main():
                  f"Disponibles, en orden: {', '.join(otras) or 'ninguna'}. No se cambia de voz sin decirlo: elige con --voz.")
     os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
     generados = v["motor"] == "kokoro" or any(not os.path.exists(it["wav"]) for it in items)
+    huella = "|".join([v["clave"]] + [os.path.basename(it["wav"]) for it in items])
     t0 = time.monotonic()
     unido = os.path.join(a.out, "cache", "unido.wav")
     if v["motor"] == "kokoro":
@@ -312,7 +316,8 @@ def main():
     with open(meta_path, "w", encoding="utf-8") as f:
         json.dump({"voz": v["clave"], "motor": v["motor"], "seed": None if v["motor"] == "kokoro" else seed,
                    "ajustes": {k: v[k] for k in ("instruct", "speaker", "voice", "atempo", "exaggeration") if k in v},
-                   "idioma": a.lang, "segundos_de_computo": segundos_de_computo(previo, generados, time.monotonic() - t0)}, f, ensure_ascii=False, indent=1)
+                   "idioma": a.lang, "huella": huella,
+                   "segundos_de_computo": segundos_de_computo(previo, generados, time.monotonic() - t0, huella)}, f, ensure_ascii=False, indent=1)
     print(f"voz.wav ({v['clave']}) -> {final}\nNadie la ha oido: que una persona la escuche antes de usarla.")
     if a.align:
         return voz_local.alinear(a.guion, final, a.out, a.lang)

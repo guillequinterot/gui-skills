@@ -113,10 +113,11 @@ def t_numpy_relanza():
 
 def t_voz_computo():
     v = importlib.import_module("voz")
-    previo = {"segundos_de_computo": 189.0}
-    ok = (v.segundos_de_computo(previo, False, 0.3) == 189.0 and v.segundos_de_computo(previo, True, 12.04) == 12.0
-          and v.segundos_de_computo({}, False, 0.3) == 0.3)
-    return ok, "de cache conserva 189 s; si genera, anota lo medido"
+    previo = {"segundos_de_computo": 189.0, "huella": "a"}
+    f = v.segundos_de_computo
+    ok = (f(previo, False, 0.3, "a") == 189.0 and f(previo, True, 12.04, "a") == 12.0
+          and f(previo, False, 0.3, "b") == 0.3 and f({}, False, 0.3, "a") == 0.3)
+    return ok, "de cache conserva 189 s solo si es el mismo audio; si no, anota lo medido"
 
 
 def t_voz_orden():
