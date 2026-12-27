@@ -639,7 +639,7 @@ def _consolas_visibles():
 def t_remoto_sin_ventanas():
     import ast
     sin_flags, lanzamientos = [], 0
-    for n in ("remoto.py", "remoto_equipo.py", "remoto_proyecto.py"):
+    for n in ("remoto.py", "remoto_equipo.py", "remoto_proyecto.py", "remoto_args.py"):
         with open(os.path.join(HERE, n), encoding="utf-8") as f:
             arbol = ast.parse(f.read())
         for x in ast.walk(arbol):
@@ -683,6 +683,256 @@ def t_remoto_sin_ventanas():
                      else f"fallan {mal}: {sin_flags} {niveles}")
 
 
+def _enlazar(destino, enlace):
+    if os.name == "nt":
+        import _winapi
+        _winapi.CreateJunction(destino, enlace)
+    else:
+        os.symlink(destino, enlace)
+
+
+def t_remoto_argumentos():
+    ra = importlib.import_module("remoto_args")
+    malos = {
+        "ffmpeg": [["-i", "entrada/a.mp4", "C:/x.mp4"], ["C:salida.mp4"], [r"\\equipo\x\a.mp4"], ["/tmp/x.mp4"], ["../x.mp4"],  # privacy-scan: ignore (ruta inventada)
+                   ["salida/../../x.mp4"], [r"..\x.mp4"], ["-vf", r"metadata=print:file=C\\:/x.txt"], ["-vf", "metadata=print:file=../../x.txt"],
+                   ["-vf", "ssim=f=/x.log"], ["-passlogfile", "D:\\x"], ["-f", "tee", "salida/a.mp4|[f=mp4]../b.mp4"], ["rtmp://x/y"],
+                   ["-progress", "file:C:/x"], ["-dump_attachment:t", ""], ["-filter_complex_script", "entrada/f.txt"],
+                   ["-/filter_complex", "entrada/f.txt"]],
+        "mezclar": [["-o", "C:/x.mp4"], ["-oC:\\x.mp4"], ["--informe=..\\x.json"], ["--pistas", "/tmp"]],  # privacy-scan: ignore (ruta inventada)
+        "shotcut": [["target=otro.mp4"], ["-consumer", "avformat:x.mp4"], ["x264-params=stats=C:/x"], ["otro.mp4"], ["-serialize"]],
+        "effectcraft": [["--out", "x.mp4"], ["--queue"], ["--project=x.ecproj"], ["--template", "a"], ["suelto.mp4"]],
+        "hyperframes": [["init", "x"], ["upgrade"], ["render", "-o", "salida/a&calc.mp4"], ["render", "%TEMP%"],
+                        ["render", "-o", "..\\x.mp4"], ["render", "-oC:/x.mp4"], ["render", "entrada/a^b"], ["render", "a|b"],
+                        ["render", "--batch", "entrada/filas.json", "-o", "salida/{nombre}.mp4"]],
+    }
+    buenos = {
+        "ffmpeg": [["-i", "entrada/mi audio.wav", "salida/copia de prueba.wav"], ["-f", "lavfi", "-i", "sine=d=1", "salida/tono.wav"],
+                   ["-i", "entrada/a.mp4", "-map", "0:v", "-map", "0:a?", "-vf",
+                    "scale=1280:-2,fps=30000/1001,drawtext=text='24/7':x=(w-tw)/2:fontfile=entrada/f.ttf", "-filter_complex",
+                    "[0:v]scale=iw/2:ih*9/16[v];[v]null", "-ss", "00:00:01.5", "-c:v", "libx264", "salida/Q&A 100%...mp4"]],
+        "mezclar": [["--video", "entrada/imagen.mp4", "--voz", "entrada/voz.wav", "--voz-desfase", "0.35", "-o", "salida/pieza.mp4"]],
+        "shotcut": [["crf=20", "s=1280x720", "x264-params=keyint=30:scenecut=0"], []],
+        "effectcraft": [["--start", "1", "--fps", "30", "--quality=draft", "--allow-missing"], []],
+        "hyperframes": [["render", "entrada/pieza", "-o", "salida/hf.mp4", "--fps", "30", "--workers", "2"],
+                        ["render", "entrada/pieza", "--batch", "entrada/filas.json", "-o", "salida/v-{index}.mp4"]],
+    }
+    pasan = [(m, a) for m, casos in malos.items() for a in casos if ra.revisar(m, a) is None]
+    frenados = [(m, a, ra.revisar(m, a)) for m, casos in buenos.items() for a in casos if ra.revisar(m, a)]
+
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    trabajos = os.path.join(tmp, "a", "trabajos")
+    _, correr, restaurar = _remoto(tmp, remoto_host="equipo-prueba", remoto_trabajos=trabajos)
+    try:
+        orden = ("lanzar", "render", "--tema", "x", "--motor", "ffmpeg")
+        fin = ("--", "-f", "lavfi", "-i", "sine=d=1", "../../fuera.wav")
+        envio, seco = correr(*orden, "--sin-traer", *fin), correr(*orden, "--dry-run", *fin)
+        antes = envio[0] == 1 and seco[0] == 1 and "no se envia" in envio[1] and "entrada/" in envio[1] and not os.path.exists(trabajos)
+    finally:
+        restaurar()
+    ok = not pasan and not frenados and antes
+    total = sum(len(v) for v in malos.values())
+    return ok, f"{total} formas de escapar rechazadas antes de enviar; lo legitimo pasa" if ok else f"pasan {pasan}; frenados {frenados}; antes={antes}"
+
+
+def t_remoto_cmd():
+    """Un .cmd nunca recibe algo que cmd.exe tome como orden."""
+    eq = importlib.import_module("remoto_equipo")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    previo = {k: os.environ.get(k) for k in ("GUI_SKILLS_CONFIG", "PATH")}
+    try:
+        motor = os.path.join(tmp, "motor falso.cmd")
+        with open(motor, "w", encoding="ascii") as f:
+            f.write("@echo off\n>visto.txt echo %*\n")
+        os.environ["GUI_SKILLS_CONFIG"] = os.path.join(tmp, "config.json")
+        with open(os.environ["GUI_SKILLS_CONFIG"], "w", encoding="utf-8") as f:
+            json.dump({"hyperframes": motor}, f)
+
+        def probar(n, argumento):
+            ruta = os.path.join(tmp, "trabajos", f"2026-01-01-{n}")
+            os.makedirs(ruta)
+            eq.escribir_json(os.path.join(ruta, "trabajo.json"), {"comando": ["{programa:hyperframes}", "render", argumento]})
+            eq.correr(ruta)
+            return ruta, eq.leer_json(os.path.join(ruta, "estado.json"))["estado"]
+
+        frenados = []
+        for n, malo in enumerate(("a&echo.>marca.txt", "a|more", "%PATH%", 'a" & echo.>marca.txt & "', "a^b", "!x!", "a\nb")):
+            ruta, estado = probar(n, malo)
+            frenados.append(estado == "fallo" and not os.path.exists(os.path.join(ruta, "marca.txt"))
+                            and not os.path.exists(os.path.join(ruta, "visto.txt")))
+        normal = curvas = True
+        if os.name == "nt":
+            ruta, estado = probar(99, "salida/con espacios (v2).mp4")
+            normal = estado == "terminado" and os.path.exists(os.path.join(ruta, "visto.txt"))
+            raro = os.path.join(tmp, "l\u2019a\u2018b'c")          # comillas que PowerShell tambien toma como cierre
+            os.makedirs(raro)
+            eq.arrancar_desligado([sys.executable, "-c", "open('ok', 'w').close()"], raro)
+            limite = time.time() + 60
+            while time.time() < limite and not os.path.exists(os.path.join(raro, "ok")):
+                time.sleep(0.2)
+            curvas = os.path.exists(os.path.join(raro, "ok"))
+    finally:
+        for k, v in previo.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+        time.sleep(0.5)
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = all(frenados) and normal and curvas
+    return ok, (f"{len(frenados)} ordenes escondidas sin ejecutar; el nombre normal corre" if ok
+                else f"frenados={frenados} normal={normal} comillas={curvas}")
+
+
+def t_remoto_enlaces():
+    """Ni limpiar, ni las salidas, ni lo que llega siguen un enlace fuera de su carpeta."""
+    eq = importlib.import_module("remoto_equipo")
+    remoto = importlib.import_module("remoto")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    trabajos, fuera = os.path.join(tmp, "a", "trabajos"), os.path.join(tmp, "fuera")
+    mio = os.path.join(fuera, "sub", "mio.txt")
+    original = remoto.Transporte
+    enlaces = []
+
+    def enlazar(destino, enlace):
+        _enlazar(destino, enlace)
+        enlaces.append(enlace)
+
+    def rechaza(fn, *args, con=eq.Rechazo):
+        try:
+            fn(*args)
+        except con:
+            return True
+        return False
+
+    try:
+        os.makedirs(os.path.dirname(mio))
+        with open(mio, "wb") as f:
+            f.write(b"x" * 500000)
+        ruta = os.path.join(trabajos, "2026-01-01-con-enlaces")
+        for d in ("salida", os.path.join("entrada", "hondo")):
+            os.makedirs(os.path.join(ruta, d))
+        for n in ("trabajo.json", "traido.json"):
+            eq.escribir_json(os.path.join(ruta, n), {})
+        enlazar(fuera, os.path.join(ruta, "entrada", "hondo", "enlace"))
+        enlazar(fuera, os.path.join(ruta, "salida", "enlace"))
+        casos = {"salida con enlace dentro": rechaza(eq.resultados, ruta)}
+        otro = os.path.join(trabajos, "2026-01-01-salida-es-enlace")
+        os.makedirs(otro)
+        enlazar(fuera, os.path.join(otro, "salida"))
+        casos["salida que es enlace"] = rechaza(eq.resultados, otro)
+        orden = {"op": "limpiar", "trabajos": trabajos, "nombre": os.path.basename(ruta)}
+        casos["no cuenta lo de fuera"] = eq.atender(orden, cfg={})["bytes"] < 1000
+        eq.atender(dict(orden, confirmado=True), cfg={})
+        casos["limpiar borra el trabajo"] = not os.path.exists(ruta)
+        eq.borrar_arbol(otro)
+        casos["lo de fuera intacto"] = os.path.isfile(mio) and os.path.getsize(mio) == 500000
+
+        class Falso:
+            def __init__(self, c):
+                pass
+
+            def agente(self, orden, *a):
+                return {"estado": "terminado", "ruta": "x", "archivos": [{"rel": "salida/sub/nuevo.txt", "bytes": 1, "sha256": "0"}]}
+
+            def bajar(self, origen, destino):
+                with open(destino, "wb") as f:
+                    f.write(b"y")
+
+        remoto.Transporte = Falso
+        destino = os.path.join(tmp, "destino")
+        os.makedirs(destino)
+        enlazar(os.path.join(fuera, "sub"), os.path.join(destino, "sub"))
+        casos["no escribe por un enlace del destino"] = rechaza(remoto.recibir, {"trabajos": "x", "recibidos": tmp}, "2026-01-01-x",
+                                                                 destino, con=remoto.Fallo) and os.listdir(os.path.dirname(mio)) == ["mio.txt"]
+    finally:
+        remoto.Transporte = original
+        for e in enlaces:
+            if eq.es_enlace(e):
+                eq.borrar_arbol(e, ignorar=True)
+        eq.borrar_arbol(tmp, ignorar=True)
+    mal = [k for k, v in casos.items() if not v]
+    return not mal, "enlaces quitados sin seguirlos; lo de fuera intacto" if not mal else f"fallan: {mal}"
+
+
+def t_remoto_vigilante():
+    """La espera siempre termina sola y no se duplica."""
+    eq = importlib.import_module("remoto_equipo")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    remoto, correr, restaurar = _remoto(tmp, remoto_host="equipo-prueba", remoto_trabajos=os.path.join(tmp, "a", "trabajos"))
+    topes = ("PAUSA_S", "PAUSA_MAX_S", "ESPERA_MAX_S", "SIN_CONEXION_MAX_S")
+    previos = {k: getattr(remoto, k) for k in topes}
+    original = remoto.Transporte.agente
+    nombre, llamadas, casos = "2026-01-01-x", [], {}
+    c = remoto.ajustes()
+    ficha = remoto.ficha_local(nombre)
+
+    def con(responde, **limites):
+        """Corre la espera con un equipo simulado. Devuelve (codigo o el Fallo en texto, preguntas hechas)."""
+        for k in topes:
+            setattr(remoto, k, limites.get(k, 0.01 if k.startswith("PAUSA") else 60))
+        llamadas.clear()
+
+        def agente(self, orden, limite=120):
+            llamadas.append(orden["op"])
+            if len(llamadas) > 50:
+                raise AssertionError("la espera no termina")
+            return responde(orden)
+
+        remoto.Transporte.agente = agente
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                return remoto.esperar(c, nombre), len(llamadas)
+            except remoto.Fallo as e:
+                return str(e), len(llamadas)
+
+    def lanza(error):
+        def responde(orden):
+            raise error
+        return responde
+
+    corriendo = lambda orden: {"estado": "corriendo"}
+    try:
+        os.makedirs(remoto.carpeta_local(), exist_ok=True)
+        eq.escribir_json(ficha, {"destino": tmp, "lanzado": 100.0})
+        r = con(lanza(remoto.Fallo(eq.NO_EXISTE + nombre)))
+        casos["trabajo borrado alla"] = r[1] == 1 and eq.NO_EXISTE in r[0]
+        r = con(lanza(remoto.Fallo("otra cosa")))
+        casos["fallo repetido"] = r == ("otra cosa", 5)
+        r = con(lanza(remoto.SinConexion("apagado")), SIN_CONEXION_MAX_S=0)
+        casos["demasiado sin conexion"] = r[1] == 1 and "sin conexion" in r[0]
+
+        def se_cae_al_traer(orden):
+            if orden["op"] == "estado":
+                return {"estado": "terminado"}
+            raise remoto.SinConexion("se cae al traer")
+
+        r = con(se_cae_al_traer, SIN_CONEXION_MAX_S=0.05)
+        casos["se cae siempre al traer"] = isinstance(r[0], str) and "sin conexion" in r[0]
+        r = con(corriendo, ESPERA_MAX_S=0)
+        casos["tope total"] = r[1] == 1 and "sin terminar" in r[0]
+
+        def se_olvida(orden):
+            os.remove(ficha)
+            return {"estado": "corriendo"}
+
+        casos["olvidado aqui"] = con(se_olvida) == (1, 1)
+        eq.escribir_json(ficha, {"destino": tmp, "lanzado": 100.0})
+        with remoto.cerrojo(f"{nombre}.100000") as libre:
+            casos["no se duplica"] = libre and con(corriendo) == (1, 0)
+            otro = subprocess.run([sys.executable, os.path.join(HERE, "remoto.py"), "vigilar", ficha], capture_output=True,
+                                  stdin=subprocess.DEVNULL, timeout=60, creationflags=eq.SIN_VENTANA)
+            with open(os.path.splitext(ficha)[0] + ".log", encoding="utf-8") as f:
+                casos["ni desde otro proceso"] = otro.returncode == 1 and "ya hay otra espera" in f.read()
+        casos["candado limpio"] = not [n for n in os.listdir(remoto.carpeta_local()) if n.endswith(".cerrojo")]
+        remoto.Transporte.agente = lambda self, orden, limite=120: {"borrado": True, "ruta": "x", "bytes": 0}
+        casos["limpiar detiene la espera"] = correr("limpiar", nombre, "--si-borrar")[0] == 0 and not os.path.exists(ficha)
+    finally:
+        remoto.Transporte.agente = original
+        for k, v in previos.items():
+            setattr(remoto, k, v)
+        restaurar()
+    mal = [k for k, v in casos.items() if not v]
+    return not mal, "termina por tope, borrado o fallo repetido; una sola por trabajo" if not mal else f"fallan: {mal}"
+
+
 REMOTO_TESTS = [
     ("remoto: sin equipo, desactivado o apagado -> se hace local", t_remoto_sin_equipo),
     ("remoto: ida y vuelta en ruta con espacios, sin sobrescribir", t_remoto_ida_y_vuelta),
@@ -690,6 +940,10 @@ REMOTO_TESTS = [
     ("remoto: el resultado llega solo y sin sobrescribir", t_remoto_entrega),
     ("remoto: proyectos de Shotcut y EffectCraft viajan completos", t_remoto_proyectos),
     ("remoto: ningun proceso muestra ventana", t_remoto_sin_ventanas),
+    ("remoto: los argumentos no salen de la carpeta del trabajo", t_remoto_argumentos),
+    ("remoto: un nombre nunca se ejecuta como orden", t_remoto_cmd),
+    ("remoto: los enlaces no se siguen", t_remoto_enlaces),
+    ("remoto: la espera termina sola y no se duplica", t_remoto_vigilante),
 ]
 
 

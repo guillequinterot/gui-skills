@@ -72,6 +72,7 @@ python scripts/remoto.py estado [TRABAJO]
 python scripts/remoto.py traer TRABAJO [--destino <carpeta>]     # solo si no llegó (laptop apagada)
 python scripts/remoto.py limpiar TRABAJO --si-borrar             # solo un trabajo ya traído y si el usuario quiere borrarlo
 ```
+- **Lo que va después de `--`:** solo rutas relativas (`entrada/…`, `salida/…`). Se rechaza antes de enviar: rutas absolutas, con unidad, de red, URLs y `..` (una fuente de letra se sube con `--entrada`); en Shotcut, todo lo que no sea `propiedad=valor`; en EffectCraft, `--out`, `--queue` y demás opciones que escriben en otra parte; en HyperFrames, todo lo que no sea `render`, los caracteres `& | < > ^ % " !` (usa `--variables-file`) y, con `--batch`, marcadores distintos de `{index}`. **Es una guarda contra descuidos, no una frontera de seguridad.**
 - **Cómo lanzar desde aquí:** con `--esperar` y el comando en segundo plano; al terminar imprime `LLEGO: <ruta>` (dásela al usuario) y sigue el autoexamen, como con cualquier salida. Sin `--esperar` deja una espera propia sin ventana y el archivo llega a `--destino` o a `<Escritorio>/Audio-y-Render/recibidos/AAAA-MM-DD-tema/`.
 - **Proyectos:** `--proyecto` manda el `.mlt` o `.ecproj` con los archivos que usa (reescribe una copia) y se niega si falta alguno. **No viajan** las fuentes de letra ni los plug-ins: si la pieza usa fuentes propias, compruébalo en un fotograma.
 - Para mezclar, sube también los archivos que van junto a la voz (palabras `.json`, SRT, cues). `lanzar voz` y `lanzar musica`: ver sus sub-skills.

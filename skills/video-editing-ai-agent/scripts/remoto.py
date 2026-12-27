@@ -50,9 +50,13 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from _common import config_valor  # noqa: E402
+import remoto_args  # noqa: E402
 import remoto_equipo  # noqa: E402
 import remoto_proyecto  # noqa: E402
 import voz  # noqa: E402
+
+# topes de la espera: entre preguntas, total, y seguidos sin conexion
+PAUSA_S, PAUSA_MAX_S, ESPERA_MAX_S, SIN_CONEXION_MAX_S = 3, 30, 24 * 3600, 3600
 
 
 class SinConexion(Exception):
@@ -267,10 +271,18 @@ def preparar(a):
         raise Fallo("--proyecto, --comp y --salida son de los motores shotcut y effectcraft")
     if not a.resto:
         raise Fallo("faltan los argumentos del motor despues de -- (rutas relativas: entrada/... y salida/...)")
+    revisar_resto(a)
     inicio = {"ffmpeg": ["{programa:ffmpeg}", "-nostdin", "-n"], "mezclar": ["{python:numpy}", "scripts/mezclar.py"],
               "hyperframes": ["{programa:hyperframes}"]}[a.motor]
     w["cmd"], w["efectos"] = inicio + a.resto, a.motor == "mezclar"
     return w
+
+
+def revisar_resto(a):
+    """Los argumentos libres se revisan antes de conectarse."""
+    motivo = remoto_args.revisar(a.motor, a.resto)
+    if motivo:
+        raise Fallo(motivo)
 
 
 def preparar_proyecto(a, w):
@@ -290,6 +302,7 @@ def preparar_proyecto(a, w):
     salida = a.salida or tallo + ".mp4"
     if salida != os.path.basename(salida) or salida.startswith(".") or re.search(r'[\\/:*?"<>|]', salida):
         raise Fallo("--salida es solo un nombre de archivo, sin carpetas")
+    revisar_resto(a)
     w["extra"] = dict({"entrada/" + rel: origen for rel, origen in archivos.items()}, **{"entrada/" + proyecto: datos})
     if a.motor == "shotcut":            # melt: lo que venga despues de -- son propiedades de la salida y mandan
         w["cmd"] = ["{programa:melt}", proyecto, "-progress2", "-consumer", "avformat:../salida/" + salida, "real_time=-1",
@@ -423,26 +436,65 @@ def vigilar(ficha):
             return 1
 
 
-def esperar(c, nombre, horas=24):
-    """Pregunta hasta que el trabajo acabe y lo trae. Los cortes de conexion se aguantan."""
-    t, pausa, fallos, fin = Transporte(c), 3, 0, time.time() + horas * 3600
-    while True:
-        try:
-            e = t.agente({"op": "estado", "trabajos": c["trabajos"], "nombre": nombre, "lineas": 0})
-            if e["estado"] not in ("en_cola", "corriendo"):
-                return recibir(c, nombre, None, apartar=True)
-            fallos = 0
-        except SinConexion as ex:
-            print(f"sin conexion ({ex}); reintento", flush=True)
-        except Fallo as ex:
-            fallos += 1
-            print(f"AVISO: {ex}", flush=True)
-            if fallos >= 5:
-                raise
-        if time.time() > fin:
-            raise Fallo(f"{horas} h sin terminar: se deja de esperar")
-        time.sleep(pausa)
-        pausa = min(pausa * 1.5, 30)
+@contextlib.contextmanager
+def cerrojo(nombre):
+    """Da True si nadie mas espera este lanzamiento. El candado es del sistema: se suelta aunque el proceso muera."""
+    os.makedirs(carpeta_local(), exist_ok=True)
+    ruta = os.path.join(carpeta_local(), nombre + ".cerrojo")
+    libre = False
+    try:
+        with open(ruta, "a+b") as f:            # al cerrar el archivo se suelta el candado
+            f.seek(0)
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                libre = True
+            except OSError:
+                pass
+            yield libre
+    finally:
+        if libre:
+            with contextlib.suppress(OSError):
+                os.remove(ruta)
+
+
+def esperar(c, nombre):
+    """Pregunta hasta que el trabajo acabe y lo trae. Siempre termina solo: tope total, demasiado rato sin conexion,
+    fallo repetido, trabajo borrado alla u olvidado aqui. Solo hay una espera por lanzamiento."""
+    lanzado = (remoto_equipo.leer_json(ficha_local(nombre)) or {}).get("lanzado")
+    with cerrojo(f"{nombre}.{int((lanzado or 0) * 1000)}") as libre:
+        if not libre:
+            print(f"ya hay otra espera para {nombre}: esta termina", flush=True)
+            return 1
+        t, pausa, fallos, sin_red, fin = Transporte(c), PAUSA_S, 0, None, time.time() + ESPERA_MAX_S
+        while True:
+            actual = remoto_equipo.leer_json(ficha_local(nombre))
+            if lanzado and (actual or {}).get("lanzado") != lanzado:
+                print(f"{nombre} se borro o se lanzo otro con ese nombre: se deja de esperar", flush=True)
+                return 1
+            try:
+                e = t.agente({"op": "estado", "trabajos": c["trabajos"], "nombre": nombre, "lineas": 0})
+                if e["estado"] not in ("en_cola", "corriendo"):
+                    return recibir(c, nombre, None, apartar=True)
+                fallos, sin_red = 0, None
+            except SinConexion as ex:
+                sin_red = sin_red or time.time()
+                if time.time() - sin_red >= SIN_CONEXION_MAX_S:
+                    raise Fallo(f"{SIN_CONEXION_MAX_S / 60:.0f} min sin conexion: se deja de esperar. Luego: remoto.py traer {nombre}")
+                print(f"sin conexion ({ex}); reintento", flush=True)
+            except Fallo as ex:
+                fallos += 1
+                print(f"AVISO: {ex}", flush=True)
+                if fallos >= 5 or str(ex).startswith(remoto_equipo.NO_EXISTE):
+                    raise
+            if time.time() >= fin:
+                raise Fallo(f"{ESPERA_MAX_S / 3600:g} h sin terminar: se deja de esperar")
+            time.sleep(pausa)
+            pausa = min(pausa * 1.5, PAUSA_MAX_S)
 
 
 def recibir(c, nombre, destino, apartar=False):
@@ -479,8 +531,8 @@ def recibir(c, nombre, destino, apartar=False):
     llegaron, estaban = [], 0
     for f in salidas if bien else registro:
         final = os.path.join(destino, *f["destino"].split("/"))
-        base_real = os.path.realpath(destino)
-        if os.path.commonpath([base_real, os.path.realpath(final)]) != base_real:
+        base_real = os.path.normcase(os.path.realpath(destino))
+        if not os.path.normcase(os.path.realpath(final)).startswith(os.path.join(base_real, "")):          # vale entre discos
             raise Fallo("la ruta de salida atraviesa un enlace fuera del destino")
         if bien:
             llegaron.append(final)
@@ -564,6 +616,8 @@ def limpiar(a, c):
     r = Transporte(c).agente(orden)
     tam = f"{r['bytes'] / 1e6:.1f} MB"
     if r["borrado"]:
+        with contextlib.suppress(OSError):
+            os.remove(ficha_local(a.trabajo))          # una espera que siga viva lo nota y termina
         print(f"BORRADO en el equipo remoto: {r['ruta']} ({tam})")
         return 0
     print(f"NO se borro nada. Se borraria {r['ruta']} ({tam}). Para confirmarlo, repite con --si-borrar.")

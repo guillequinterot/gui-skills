@@ -31,6 +31,8 @@ EN_PROGRAMAS = {"melt": "shotcut/Shotcut/melt.exe", "effectcraft-cli": "effectcr
                 "hyperframes": "hyperframes/hyperframes.cmd"}
 SIN_VENTANA = getattr(subprocess, "CREATE_NO_WINDOW", 0)          # Windows: que ningun proceso abra consola
 ESPERA_ARRANQUE_S = 120
+NO_EXISTE = "no existe el trabajo "
+CMD_PELIGROSOS = frozenset('&|<>^%"!\r\n')          # cmd.exe (todo .cmd o .bat) los toma como ordenes
 
 
 class Rechazo(Exception):
@@ -129,10 +131,39 @@ def carpeta(trabajos, nombre):
     raiz = raiz_trabajos(trabajos)
     ruta = os.path.join(raiz, nombre)
     if not os.path.isdir(ruta):
-        raise Rechazo("no existe el trabajo " + nombre)
+        raise Rechazo(NO_EXISTE + nombre)
     if es_enlace(ruta) or os.path.normcase(os.path.dirname(os.path.realpath(ruta))) != os.path.normcase(raiz):
         raise Rechazo("el trabajo %s es un enlace hacia otro sitio: no se toca" % nombre)
     return ruta
+
+
+def tamano(ruta):
+    """Bytes que hay dentro de ruta, sin entrar en ningun enlace (os.walk si entra en las junctions)."""
+    if es_enlace(ruta):
+        return 0
+    if os.path.isdir(ruta):
+        return sum(tamano(os.path.join(ruta, n)) for n in os.listdir(ruta))
+    return os.path.getsize(ruta)
+
+
+def borrar_arbol(ruta, ignorar=False):
+    """Borra ruta. De un enlace o junction se quita el enlace: lo que hay al otro lado no se toca."""
+    try:
+        if es_enlace(ruta):
+            try:
+                os.unlink(ruta)
+            except OSError:
+                os.rmdir(ruta)
+            return
+        if not os.path.isdir(ruta):
+            os.remove(ruta)
+            return
+        for n in os.listdir(ruta):
+            borrar_arbol(os.path.join(ruta, n), ignorar)
+        os.rmdir(ruta)
+    except OSError:
+        if not ignorar:
+            raise
 
 
 def desempaquetar(ruta):
@@ -232,6 +263,9 @@ def huella(ruta):
 def resultados(ruta):
     """Archivos de salida/ (sin las carpetas cache ni las ocultas) y el registro, con tamano y huella."""
     lista = []
+    for propio in (os.path.join(ruta, "salida"), os.path.join(ruta, REGISTRO)):
+        if es_enlace(propio):
+            raise Rechazo("la salida contiene un enlace: " + propio)
     for base, dirs, archivos in os.walk(os.path.join(ruta, "salida")):
         dirs[:] = [d for d in dirs if d != "cache" and not d.startswith(".")]
         for d in dirs:
@@ -261,7 +295,7 @@ def arrancar_desligado(cmd, cwd):
     if os.name != "nt":
         return subprocess.Popen(cmd, cwd=cwd, start_new_session=True, stdin=subprocess.DEVNULL,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).pid
-    q = lambda s: "'" + s.replace("'", "''") + "'"
+    q = lambda s: "'" + re.sub("(['\u2018\u2019\u201a\u201b])", r"\1\1", s) + "'"          # PowerShell cierra tambien con las curvas
     cmd = [sin_consola(cmd[0])] + list(cmd[1:])
     ps = ("$ProgressPreference='SilentlyContinue';"
           "$s=New-CimInstance -CimClass (Get-CimClass Win32_ProcessStartup) -ClientOnly -Property @{ShowWindow=[uint16]0};"
@@ -316,6 +350,11 @@ def correr(ruta):
             env = entorno(cfg, ficha.get("path"), temporal)
             os.environ["PATH"] = env["PATH"]        # el proceso desligado nace con otro PATH: se busca con el de la sesion
             cmd = [resolver(cfg, ficha["comando"][0])] + ficha["comando"][1:]
+            if cmd[0].lower().endswith((".cmd", ".bat")):
+                malos = [x for x in cmd[1:] if CMD_PELIGROSOS & set(x)]
+                if malos:
+                    raise Rechazo("no se ejecuta: %s arranca por cmd.exe y este argumento se leeria como orden: %r"
+                                  % (os.path.basename(cmd[0]), malos[0]))
             donde = os.path.join(ruta, "entrada") if ficha.get("cwd") == "entrada" else ruta
             log.write(("> " + subprocess.list2cmdline(cmd) + "\n").encode("utf-8"))
             log.flush()
@@ -330,7 +369,7 @@ def correr(ruta):
         except Exception as e:  # noqa
             error = "%s: %s" % (type(e).__name__, e)
             log.write((error + "\n").encode("utf-8", "replace"))
-    shutil.rmtree(temporal, ignore_errors=True)
+    borrar_arbol(temporal, ignorar=True)
     estado.update(estado="terminado" if codigo == 0 else "fallo", codigo=codigo, fin=ahora(), error=error)
     escribir_json(os.path.join(ruta, ESTADO), estado)
     return codigo
@@ -388,7 +427,7 @@ def atender(orden, cfg=None, arrancar=arrancar_desligado):
     if op == "descartar":      # solo un trabajo que no llego a lanzarse (fallo la subida)
         if os.path.exists(os.path.join(ruta, FICHA)):
             raise Rechazo("ese trabajo ya se lanzo: usa limpiar")
-        shutil.rmtree(ruta)
+        borrar_arbol(ruta)
         return {"borrado": True}
 
     if not os.path.isfile(os.path.join(ruta, FICHA)):
@@ -415,11 +454,11 @@ def atender(orden, cfg=None, arrancar=arrancar_desligado):
     if op == "limpiar":
         if not estado["traido"]:
             raise Rechazo("ese trabajo no se ha traido todavia: primero `traer`")
-        tamano = sum(os.path.getsize(os.path.join(b, a)) for b, _, fs in os.walk(ruta) for a in fs)
+        ocupa = tamano(ruta)
         if orden.get("confirmado") is not True:
-            return {"borrado": False, "ruta": ruta.replace(os.sep, "/"), "bytes": tamano}
-        shutil.rmtree(ruta)
-        return {"borrado": True, "ruta": ruta.replace(os.sep, "/"), "bytes": tamano}
+            return {"borrado": False, "ruta": ruta.replace(os.sep, "/"), "bytes": ocupa}
+        borrar_arbol(ruta)
+        return {"borrado": True, "ruta": ruta.replace(os.sep, "/"), "bytes": ocupa}
 
     raise Rechazo("orden desconocida: " + op)
 

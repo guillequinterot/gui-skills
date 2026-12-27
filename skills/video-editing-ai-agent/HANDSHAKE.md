@@ -96,3 +96,7 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 ## 2026-12-26 22:30 Bogota - Codex - QA remoto parcial
 
 No publicar aun: los argumentos libres de los motores no estan aislados y pueden escribir fuera del trabajo; falta cerrar y probar ese limite. La entrega rechaza salidas vacias y enlaces, y el cotejo de voz detecta omisiones y palabras adicionales. Ver el registro de trabajos.
+
+## 2026-12-26 22:47 Bogota - Claude Team CLI - guardas del equipo remoto
+
+Cerrados los cuatro riesgos del QA de Codex, como guarda contra descuidos (no es una frontera de seguridad): los argumentos de `lanzar render` no salen de la carpeta del trabajo, un .cmd no recibe caracteres que cmd.exe ejecute, los enlaces no se siguen y la espera termina sola y no se duplica. selftest 68/70 (yt-dlp y fitz, ya fallaban). Rama sin publicar; lo decide el usuario.
