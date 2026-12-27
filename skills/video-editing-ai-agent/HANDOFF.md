@@ -300,6 +300,14 @@ Relación con otras skills:
 - **Regla candidata:** ninguna
 - **Herramientas:** Python, ffmpeg, SSH, Whisper
 
+### 2026-12-26 · banco-pruebas-remoto · guille
+
+- **Qué se hizo:** remoto.py: voz, musica y render en un segundo equipo, con entrega automatica; la skill revisa si el equipo esta activo antes de trabajar en local
+- **Salió bien:** Ida y vuelta real en los 11 motores; tras las guardas, repetidos ffmpeg, HyperFrames, Shotcut, EffectCraft y voz
+- **Salió mal / incidencia:** La primera version abria ventanas y no traia el resultado sola; la revision hallo argumentos que podian escribir fuera de la carpeta del trabajo y Chatterbox inventando frases Incidencia: No probados: piezas largas, reinicios ni musica y mezcla tras las guardas; no es una frontera de seguridad
+- **Regla candidata:** ninguna
+- **Herramientas:** remoto.py, OpenSSH, Shotcut, EffectCraft, HyperFrames
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
