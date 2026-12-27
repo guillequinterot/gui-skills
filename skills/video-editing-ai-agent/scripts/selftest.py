@@ -342,6 +342,7 @@ def _remoto(tmp, **ajustes):
     """Config de prueba + remoto con el transporte cambiado. Devuelve (modulo, correr(args) -> (codigo, texto), restaurar)."""
     remoto = importlib.import_module("remoto")
     cfg = os.path.join(tmp, "config.json")
+    ajustes.setdefault("remoto_recibidos", os.path.join(tmp, "recibidos"))
     with open(cfg, "w", encoding="utf-8") as f:
         json.dump(ajustes, f)
     claves = ("GUI_SKILLS_CONFIG", "VEA_REMOTO", "VEA_REMOTO_HOST", "VEA_REMOTO_SSH", "PATH")
@@ -418,7 +419,7 @@ def t_remoto_ida_y_vuelta():
         seco = correr(*render, "--dry-run", *orden)
         seco_limpio = seco[0] == 0 and os.listdir(trabajos) == ["no-es-un-trabajo"]
         falta = correr("comprobar", "--para", "musica")
-        lanzado = correr(*render, *orden)
+        lanzado = correr(*render, "--sin-traer", *orden)
         nombre = lanzado[1].split()[1]
         for _ in range(120):
             estado = correr("estado", nombre)
@@ -426,13 +427,13 @@ def t_remoto_ida_y_vuelta():
                 break
             time.sleep(0.5)
         destino = os.path.join(tmp, "resultados")
-        traido = correr("traer", nombre, "-o", destino)
-        salida = os.path.join(destino, nombre, "salida", "copia de prueba.wav")
+        traido = correr("traer", nombre, "--destino", destino)
+        salida = os.path.join(destino, "copia de prueba.wav")
         llego = os.path.getsize(salida) if os.path.exists(salida) else 0
-        otra = correr("traer", nombre, "-o", destino)
+        otra = correr("traer", nombre, "--destino", destino)
         with open(salida, "wb") as f:
             f.write(b"mio")
-        choque = correr("traer", nombre, "-o", destino)
+        choque = correr("traer", nombre, "--destino", destino)
         with open(salida, "rb") as f:
             intacto = f.read() == b"mio"
         sin_bandera = correr("limpiar", nombre)
@@ -495,10 +496,199 @@ def t_remoto_limpiar_seguro():
     return not mal, "rechaza rutas ajenas, sin traer y en curso; detecta el cortado" if not mal else f"fallan: {mal}"
 
 
+def t_remoto_entrega():
+    """El resultado llega solo: con --esperar y por la espera que deja `lanzar`; nunca pisa lo que ya habia."""
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    trabajos = os.path.join(tmp, "a b", "trabajos")
+    remoto, correr, restaurar = _remoto(tmp, remoto_host="equipo-prueba", remoto_trabajos=trabajos)
+    original, esperas = remoto.arrancar_espera, []
+    try:
+        remoto.arrancar_espera = esperas.append
+        hoy = time.strftime("%Y-%m-%d")
+        orden = ("--", "-f", "lavfi", "-i", "sine=d=1", "salida/tono.wav")
+        destino = os.path.join(tmp, "05-entregables", "pieza")
+        esperando = correr("lanzar", "render", "--tema", "uno", "--motor", "ffmpeg", "--destino", destino, "--esperar", *orden)
+        llego = os.path.join(destino, "tono.wav")
+        directo = os.path.isfile(llego) and f"LLEGO: {llego}" in esperando[1] and os.listdir(destino) == ["tono.wav"]
+        os.makedirs(os.path.join(tmp, "recibidos", hoy + "-dos"))
+        with open(os.path.join(tmp, "recibidos", hoy + "-dos", "tono.wav"), "wb") as f:
+            f.write(b"mio")
+        solo = correr("lanzar", "render", "--tema", "dos", "--motor", "ffmpeg", *orden)
+        remoto.vigilar(remoto.ficha_local(esperas[-1]))
+        apartado = os.path.join(tmp, "recibidos", hoy + "-dos-2", "tono.wav")
+        with open(os.path.join(tmp, "recibidos", hoy + "-dos", "tono.wav"), "rb") as f:
+            intacto = f.read() == b"mio"
+        fallo = correr("lanzar", "render", "--tema", "tres", "--motor", "ffmpeg", "--esperar", "--", "-i", "entrada/no.wav", "salida/x.wav")
+        sin_carpeta = not os.path.exists(os.path.join(tmp, "recibidos", hoy + "-tres"))
+    finally:
+        remoto.arrancar_espera = original
+        restaurar()
+    pasos = {"--esperar trae al destino": esperando[0] == 0 and directo, "lanzar deja la espera": solo[0] == 0 and len(esperas) == 1,
+             "la espera trae y aparta": os.path.basename(apartado) == "tono.wav" and intacto, "fallo sin carpeta vacia": fallo[0] == 1 and sin_carpeta}
+    mal = [k for k, v in pasos.items() if not v]
+    return not mal, "llega solo, sin pisar; el fallido solo deja su registro" if not mal else f"fallan {mal}: {esperando[1][-200:]!r}"
+
+
+def t_remoto_proyectos():
+    rp = importlib.import_module("remoto_proyecto")
+    eq = importlib.import_module("remoto_equipo")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+
+    def crear(*partes, texto="x"):
+        ruta = os.path.join(tmp, *partes)
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(texto)
+        return ruta.replace(os.sep, "/")
+
+    def clip(servicio, **props):
+        return "<producer>" + "".join(f'<property name="{k.replace("__", ":")}">{v}</property>'
+                                      for k, v in dict(props, mlt_service=servicio).items()) + "</producer>"
+
+    try:
+        video, liviano = crear("fuera", "mi clip.mp4"), crear("p", "proxies", "liviano.mp4")
+        crear("p", "media", "f_0001.png"), crear("p", "media", "f_0002.png"), crear("p", "cubo.cube")
+        partes = [clip("avformat", resource=video), clip("color", resource="#ff000000"), clip("qimage", resource="media/f_%04d.png"),
+                  clip("timewarp", resource="2:" + video, warp_resource=video), clip("avformat", **{"av.file": "cubo.cube"}),
+                  clip("avformat", resource=liviano, shotcut__proxy="1", shotcut__resource=video)]
+        texto = f'<mlt root="{os.path.join(tmp, "p")}"><consumer target="destino-de-este-equipo.mp4"/>{"".join(partes)}</mlt>'
+        proyecto = crear("p", "corte.mlt", texto=texto)
+        datos, archivos = rp.mlt(proyecto)
+        nuevo = datos.decode("utf-8")
+        nombres = sorted(os.path.basename(x) for x in archivos.values())
+        mlt_ok = (nombres == ["cubo.cube", "f_0001.png", "f_0002.png", "mi clip.mp4"] and tmp.replace(os.sep, "/") not in nuevo
+                  and tmp not in nuevo and "<consumer" not in nuevo and "2:media/" in nuevo and "shotcut:proxy" not in nuevo
+                  and nuevo.count("#ff000000") == 1 and all(not os.path.isabs(k) for k in archivos))
+        with open(proyecto, encoding="utf-8") as f:
+            intacto = f.read() == texto
+
+        def falta(fn, ruta):
+            try:
+                fn(ruta)
+            except rp.ProyectoIncompleto as e:
+                return "no-esta" in str(e)
+            return False
+
+        roto = crear("p", "roto.mlt", texto="<mlt>" + clip("avformat", resource="no-esta.mp4") + "</mlt>")
+        item = lambda **kw: {"kind": dict({"type": "Footage"}, **kw)}
+        ec = crear("p", "pieza.ecproj", texto=json.dumps({"items": {"1": item(path=video), "2": item(path="media/f_0001.png",
+                   sequence=["media/f_0001.png", "media/f_0002.png"])}, "renderQueue": [{"output": video}]}))
+        datos, archivos = rp.ecproj(ec)
+        p = json.loads(datos)
+        rutas = [p["items"]["1"]["kind"]["path"]] + p["items"]["2"]["kind"]["sequence"]
+        ec_ok = sorted(rutas) == sorted(archivos) and p["renderQueue"][0]["output"] == video
+        ec_roto = crear("p", "roto.ecproj", texto=json.dumps({"items": {"1": item(path="no-esta.png")}}))
+        exe = crear("base", "programas", "effectcraft", "effectcraft-9", "effectcraft-cli.exe")
+        cfg = eq.con_programas({}, os.path.join(tmp, "base", "trabajos"))
+        hallado = os.path.normcase(os.path.normpath(eq.programa(cfg, "effectcraft-cli") or ".")) == os.path.normcase(os.path.normpath(exe))
+        hallado = hallado or bool(shutil.which("effectcraft-cli"))
+        casos = {"mlt reescrito": mlt_ok, "original intacto": intacto, "mlt con falta": falta(rp.mlt, roto), "ecproj reescrito": ec_ok,
+                 "ecproj con falta": falta(rp.ecproj, ec_roto), "encuentra en programas/": hallado}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    mal = [k for k, v in casos.items() if not v]
+    return not mal, ".mlt y .ecproj viajan con sus archivos; lo que falta se dice" if not mal else f"fallan: {mal}"
+
+
+SONDA = """import ctypes, json, os, subprocess, sys
+from ctypes import wintypes
+class SI(ctypes.Structure):
+    _fields_ = [("cb", wintypes.DWORD), ("r", wintypes.LPWSTR), ("d", wintypes.LPWSTR), ("t", wintypes.LPWSTR)] + [
+        (n, wintypes.DWORD) for n in ("x", "y", "xs", "ys", "xc", "yc", "fill", "flags")] + [
+        ("show", wintypes.WORD), ("cb2", wintypes.WORD), ("r2", ctypes.c_void_p), ("i", wintypes.HANDLE), ("o", wintypes.HANDLE), ("e", wintypes.HANDLE)]
+si = SI()
+ctypes.windll.kernel32.GetStartupInfoW(ctypes.byref(si))
+ctypes.windll.kernel32.GetConsoleWindow.restype = wintypes.HWND
+h = ctypes.windll.kernel32.GetConsoleWindow()
+yo = [{"exe": os.path.basename(sys.executable).lower(), "pid": os.getpid(), "oculto": bool(si.flags & 1 and si.show == 0),
+       "visible": bool(h and ctypes.windll.user32.IsWindowVisible(wintypes.HWND(h)))}]
+nivel = int(sys.argv[1])
+if nivel:
+    python = os.path.join(os.path.dirname(sys.executable), "python.exe")
+    r = subprocess.run([python, __file__, str(nivel - 1)], capture_output=True, text=True,
+                       creationflags=subprocess.CREATE_NO_WINDOW if nivel == 2 else 0)
+    yo += json.loads(r.stdout)
+if nivel == 2:
+    with open(sys.argv[2] + ".parte", "w") as f:
+        json.dump(yo, f)
+    os.replace(sys.argv[2] + ".parte", sys.argv[2])
+else:
+    print(json.dumps(yo))
+"""
+
+
+def _consolas_visibles():
+    import ctypes
+    from ctypes import wintypes
+    u, halladas = ctypes.windll.user32, set()
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def ver(h, _):
+        if u.IsWindowVisible(h):
+            clase = ctypes.create_unicode_buffer(64)
+            u.GetClassNameW(h, clase, 64)
+            if clase.value in ("ConsoleWindowClass", "CASCADIA_HOSTING_WINDOW_CLASS"):
+                halladas.add(h)
+        return True
+
+    u.EnumWindows(ver, 0)
+    return halladas
+
+
+def t_remoto_sin_ventanas():
+    import ast
+    sin_flags, lanzamientos = [], 0
+    for n in ("remoto.py", "remoto_equipo.py", "remoto_proyecto.py"):
+        with open(os.path.join(HERE, n), encoding="utf-8") as f:
+            arbol = ast.parse(f.read())
+        for x in ast.walk(arbol):
+            if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and getattr(x.func.value, "id", "") in ("subprocess", "os") \
+                    and x.func.attr in ("run", "Popen", "call", "check_call", "check_output", "system", "popen", "startfile"):
+                claves = {k.arg for k in x.keywords}
+                lanzamientos += 1
+                if not claves & {"creationflags", "start_new_session"}:          # start_new_session: rama que no es Windows
+                    sin_flags.append(f"{n}:{x.lineno}")
+    if os.name != "nt":
+        return not sin_flags, f"{lanzamientos} lanzamientos revisados"
+    eq = importlib.import_module("remoto_equipo")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    base = getattr(sys, "_base_executable", sys.executable)
+    ocultos, niveles, nuevas = False, [], set()
+    try:
+        sonda = os.path.join(tmp, "sonda.py")
+        with open(sonda, "w", encoding="utf-8") as f:
+            f.write(SONDA)
+        antes = _consolas_visibles()
+        # el lanzador de un entorno virtual no hereda ShowWindow: eso se mira con el Python base; las consolas, con los dos
+        for n, python in enumerate(dict.fromkeys((base, sys.executable))):
+            salida = os.path.join(tmp, f"salida{n}.json")
+            eq.arrancar_desligado([python, sonda, "2", salida], tmp)          # como arranca un trabajo: WMI
+            fin = time.time() + 60
+            while time.time() < fin and not os.path.exists(salida):
+                nuevas |= _consolas_visibles() - antes
+                time.sleep(0.02)
+            with open(salida, encoding="utf-8") as f:
+                cadena = json.load(f)
+            ocultos = ocultos or cadena[0]["oculto"]
+            niveles += cadena
+    finally:
+        time.sleep(0.5)
+        shutil.rmtree(tmp, ignore_errors=True)
+    casos = {"todo lanzamiento lleva su bandera": not sin_flags, "WMI con pythonw": niveles[0]["exe"] == "pythonw.exe",
+             "WMI con ventana oculta": ocultos, "ni el ni sus hijos muestran consola": not any(x["visible"] for x in niveles),
+             "no aparecio ninguna ventana": not nuevas}
+    mal = [k for k, v in casos.items() if not v]
+    return not mal, (f"{lanzamientos} lanzamientos con bandera; proceso por WMI, hijo y nieto sin ventana" if not mal
+                     else f"fallan {mal}: {sin_flags} {niveles}")
+
+
 REMOTO_TESTS = [
     ("remoto: sin equipo, desactivado o apagado -> se hace local", t_remoto_sin_equipo),
     ("remoto: ida y vuelta en ruta con espacios, sin sobrescribir", t_remoto_ida_y_vuelta),
     ("remoto limpiar: solo trabajos traidos y dentro de su carpeta", t_remoto_limpiar_seguro),
+    ("remoto: el resultado llega solo y sin sobrescribir", t_remoto_entrega),
+    ("remoto: proyectos de Shotcut y EffectCraft viajan completos", t_remoto_proyectos),
+    ("remoto: ningun proceso muestra ventana", t_remoto_sin_ventanas),
 ]
 
 

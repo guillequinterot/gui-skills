@@ -42,7 +42,7 @@ python <scripts>/musica.py recordar --motor ace|claude --pieza "..." --estado ap
 ```
 Sin cita no se guarda nada como aprobado o rechazado. La memoria vive en `video-editing-ai-agent/memoria/musica-piezas.jsonl`: sin nombres de clientes ni marcas.
 
-**Antes de generar, mira el equipo remoto:** `python <scripts>/remoto.py comprobar --para musica --motor ace|claude`. Si dice `LISTO`, genera allá (`remoto.py lanzar musica --tema T --motor ace --prompt "..." --duracion 20`, o `--motor claude --pieza calida`; luego `estado` y `traer`); si no, aquí y dilo en una línea.
+**Antes de generar, mira el equipo remoto:** `python <scripts>/remoto.py comprobar --para musica --motor ace|claude`. Si dice `LISTO`, genera allá (`remoto.py lanzar musica --tema T --motor ace --prompt "..." --duracion 20`, o `--motor claude --pieza calida`), con `--destino <carpeta> --esperar` y en segundo plano: el audio llega solo; si no, aquí y dilo en una línea.
 
 ## 1. ACE-Step (audio.cpp 0.9.9, `ace-step-1.5-turbo-q8_0`)
 ```bash

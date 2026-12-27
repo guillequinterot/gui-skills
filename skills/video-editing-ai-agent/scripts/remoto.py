@@ -7,10 +7,17 @@
   python remoto.py lanzar musica --tema intro --motor claude --pieza calida [--duracion 20]
   python remoto.py lanzar render --tema intro --motor ffmpeg --entrada "mi video.mp4" -- -i "entrada/mi video.mp4" salida/out.mp4
   python remoto.py lanzar render --tema intro --motor mezclar --entrada imagen.mp4 --entrada voz.wav -- --video entrada/imagen.mp4 --voz entrada/voz.wav -o salida/pieza.mp4
+  python remoto.py lanzar render --tema intro --motor shotcut --proyecto corte.mlt [--salida video.mp4] [-- crf=20]
+  python remoto.py lanzar render --tema intro --motor effectcraft --proyecto pieza.ecproj [--comp Main] [--salida video.mp4]
   python remoto.py estado [TRABAJO]
-  python remoto.py traer TRABAJO -o CARPETA
+  python remoto.py traer TRABAJO [--destino CARPETA]    # recupera lo que no llego solo
   python remoto.py limpiar TRABAJO [--si-borrar]        # solo un trabajo ya traido; sin la bandera no borra nada
 Todos admiten --dry-run (dice que haria, sin conectarse).
+
+El resultado llega SOLO: `lanzar` deja en este equipo un proceso sin ventana que espera y lo trae a --destino (sin el,
+<recibidos>/AAAA-MM-DD-tema). Con --esperar `lanzar` no devuelve hasta que llega; con --sin-traer no se trae.
+Se comprueban tamano y sha256, nunca se sobrescribe y el original queda alla hasta `limpiar`.
+Con --proyecto viajan los archivos que el proyecto usa (se reescribe una copia); las fuentes de letra no viajan.
 
 `comprobar` sale siempre con 0; la primera palabra dice que hacer: LISTO (va al equipo remoto) o, para hacerlo local,
 FALTA, APAGADO, SIN_CONFIG, DESACTIVADO. Sin --para lista cada motor: LISTO o PARCIAL.
@@ -22,9 +29,12 @@ Ajustes en ~/.gui-skills/config.json (nunca en el repo):
   remoto_ssh           ejecutable de ssh local (por defecto `ssh`; `remoto_scp`, el scp de la misma carpeta)
   remoto_activo        false lo desactiva (tambien la variable VEA_REMOTO=0)
   remoto_tiempo_limite segundos que puede tardar `comprobar` (por defecto 30; con el equipo apagado responde en unos 8)
+  remoto_recibidos     carpeta de este equipo a la que llegan los resultados sin --destino
+                       (por defecto <Escritorio>/Audio-y-Render/recibidos)
 Las rutas de los motores las lee el equipo remoto de SU config.json (ver remoto_equipo.py).
 """
 import argparse
+import contextlib
 import datetime
 import json
 import os
@@ -33,6 +43,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import zipfile
 
@@ -40,6 +51,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from _common import config_valor  # noqa: E402
 import remoto_equipo  # noqa: E402
+import remoto_proyecto  # noqa: E402
 import voz  # noqa: E402
 
 
@@ -51,6 +63,27 @@ class Fallo(Exception):
     pass
 
 
+def escritorio():
+    if os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+                return os.path.expandvars(winreg.QueryValueEx(k, "Desktop")[0])
+        except OSError:
+            pass
+    return os.path.join(os.path.expanduser("~"), "Desktop")
+
+
+def carpeta_local():
+    """Lo que este equipo recuerda de cada trabajo lanzado (destino, registro de la espera), junto a config.json."""
+    cfg = os.environ.get("GUI_SKILLS_CONFIG") or os.path.join(os.path.expanduser("~"), ".gui-skills", "config.json")
+    return os.path.join(os.path.dirname(os.path.abspath(cfg)), "remoto")
+
+
+def ficha_local(nombre):
+    return os.path.join(carpeta_local(), nombre + ".json")
+
+
 def ajustes():
     ssh = config_valor("remoto_ssh", "VEA_REMOTO_SSH") or "ssh"
     carpeta, nombre = os.path.split(ssh)
@@ -59,7 +92,8 @@ def ajustes():
     return {"host": config_valor("remoto_host", "VEA_REMOTO_HOST"), "ssh": ssh, "scp": scp,
             "python": config_valor("remoto_python") or "python", "trabajos": (config_valor("remoto_trabajos") or "").rstrip("/\\"),
             "limite": float(config_valor("remoto_tiempo_limite") or 30),
-            "activo": str(activo).strip().lower() not in ("0", "false", "no")}
+            "activo": str(activo).strip().lower() not in ("0", "false", "no"),
+            "recibidos": config_valor("remoto_recibidos") or os.path.join(escritorio(), "Audio-y-Render", "recibidos")}
 
 
 def sin_config(c):
@@ -85,7 +119,7 @@ class Transporte:
     def agente(self, orden, limite=120):
         try:
             r = subprocess.run(self.cmd_agente(max(3, min(8, int(limite) // 3))), input=self.programa(orden).encode("utf-8"),
-                               capture_output=True, timeout=limite)
+                               capture_output=True, timeout=limite, creationflags=remoto_equipo.SIN_VENTANA)
         except subprocess.TimeoutExpired:
             raise SinConexion(f"no respondio en {limite:.0f} s")
         except OSError as e:
@@ -102,7 +136,8 @@ class Transporte:
         raise Fallo(f"el equipo remoto no contesto (revisa remoto_python): {detalle}")
 
     def _scp(self, args):
-        r = subprocess.run([self.c["scp"], "-q", "-p"] + self.opciones() + args, capture_output=True, stdin=subprocess.DEVNULL)
+        r = subprocess.run([self.c["scp"], "-q", "-p"] + self.opciones() + args, capture_output=True, stdin=subprocess.DEVNULL,
+                           creationflags=remoto_equipo.SIN_VENTANA)
         if r.returncode:
             raise Fallo("fallo la copia: " + r.stderr.decode("utf-8", "replace").strip()[-300:])
 
@@ -134,6 +169,8 @@ def motores():
     m["render ffmpeg"] = [("programa", "ffmpeg")]
     m["render mezclar"] = [("modulos", ["numpy"]), ("programa", "ffmpeg")]
     m["render hyperframes"] = [("programa", "hyperframes"), ("programa", "node"), ("programa", "ffmpeg")]
+    m["render shotcut"] = [("programa", "melt")]
+    m["render effectcraft"] = [("programa", "effectcraft-cli")]
     return m
 
 
@@ -197,15 +234,17 @@ def resumir(tema):
 
 
 def preparar(a):
-    """Trabajo pedido -> (comando que correra alla, archivos de entrada/, requisitos, necesita los efectos)."""
+    """Trabajo pedido -> comando que correra alla, archivos de entrada/, requisitos y lo que viaja dentro del paquete."""
+    w = {"entradas": [], "efectos": False, "extra": {}, "ficha": {}}
     if a.tipo == "voz":
         v = voz.elegir(a.voz, a.genero)
-        req = pedidos("voz", a.voz, a.genero, align=a.align)
+        w["req"] = pedidos("voz", a.voz, a.genero, align=a.align)
         cmd = ["{python}", "scripts/voz.py", "entrada/" + os.path.basename(a.guion), "-o", "salida", "--voz", v["clave"], "--lang", a.lang]
-        cmd += (["--seed", str(a.seed)] if a.seed is not None else []) + (["--align"] if a.align else [])
-        return cmd, [a.guion], req, False
+        w["cmd"] = cmd + (["--seed", str(a.seed)] if a.seed is not None else []) + (["--align"] if a.align else [])
+        w["entradas"] = [a.guion]
+        return w
     if a.tipo == "musica":
-        req = pedidos("musica", motor=a.motor)
+        w["req"] = pedidos("musica", motor=a.motor)
         if a.motor == "ace":
             if not a.prompt:
                 raise Fallo("--motor ace necesita --prompt")
@@ -218,13 +257,49 @@ def preparar(a):
             for k in ("duracion", "tempo", "tono", "cortes"):
                 if getattr(a, k) is not None:
                     cmd += [f"--{k}", str(getattr(a, k))]
-        return cmd, [], req, False
-    req = pedidos("render", motor=a.motor)
+        w["cmd"] = cmd
+        return w
+    w["req"] = pedidos("render", motor=a.motor)
+    w["entradas"] = list(a.entrada)
+    if a.motor in ("shotcut", "effectcraft"):
+        return preparar_proyecto(a, w)
+    if a.proyecto or a.comp or a.salida:
+        raise Fallo("--proyecto, --comp y --salida son de los motores shotcut y effectcraft")
     if not a.resto:
         raise Fallo("faltan los argumentos del motor despues de -- (rutas relativas: entrada/... y salida/...)")
     inicio = {"ffmpeg": ["{programa:ffmpeg}", "-nostdin", "-n"], "mezclar": ["{python:numpy}", "scripts/mezclar.py"],
               "hyperframes": ["{programa:hyperframes}"]}[a.motor]
-    return inicio + a.resto, a.entrada, req, a.motor == "mezclar"
+    w["cmd"], w["efectos"] = inicio + a.resto, a.motor == "mezclar"
+    return w
+
+
+def preparar_proyecto(a, w):
+    ext = ".mlt" if a.motor == "shotcut" else ".ecproj"
+    if not a.proyecto or os.path.splitext(a.proyecto)[1].lower() != ext:
+        raise Fallo(f"--motor {a.motor} necesita --proyecto archivo{ext}")
+    if not os.path.isfile(a.proyecto):
+        raise Fallo(f"no existe el proyecto: {a.proyecto}")
+    if a.comp and a.motor != "effectcraft":
+        raise Fallo("--comp es del motor effectcraft")
+    try:
+        datos, archivos = remoto_proyecto.PREPARAR[ext](a.proyecto)
+    except remoto_proyecto.ProyectoIncompleto as e:
+        raise Fallo(str(e))
+    tallo = os.path.splitext(os.path.basename(a.proyecto))[0]
+    proyecto = (resumir(tallo) or "proyecto") + ext
+    salida = a.salida or tallo + ".mp4"
+    if salida != os.path.basename(salida) or salida.startswith(".") or re.search(r'[\\/:*?"<>|]', salida):
+        raise Fallo("--salida es solo un nombre de archivo, sin carpetas")
+    w["extra"] = dict({"entrada/" + rel: origen for rel, origen in archivos.items()}, **{"entrada/" + proyecto: datos})
+    if a.motor == "shotcut":            # melt: lo que venga despues de -- son propiedades de la salida y mandan
+        w["cmd"] = ["{programa:melt}", proyecto, "-progress2", "-consumer", "avformat:../salida/" + salida, "real_time=-1",
+                    "vcodec=libx264", "crf=18", "preset=medium", "pix_fmt=yuv420p", "acodec=aac", "ab=192k",
+                    "movflags=+faststart"] + a.resto
+    else:
+        w["cmd"] = ["{programa:effectcraft-cli}", "render", "--project", proyecto, "--out", "../salida/" + salida,
+                    "--progress"] + (["--comp", a.comp] if a.comp else []) + a.resto
+    w["ficha"] = {"cwd": "entrada", "salida": "salida/" + salida}
+    return w
 
 
 def revisar_entradas(entradas):
@@ -238,7 +313,7 @@ def revisar_entradas(entradas):
         vistos[n.lower()] = p
 
 
-def empaquetar(destino, con_efectos):
+def empaquetar(destino, con_efectos, extra=None):
     """El trabajo viaja con los scripts de ESTE equipo (no depende de la version que haya alla), en un solo zip."""
     ruta = os.path.join(destino, remoto_equipo.PAQUETE)
     with zipfile.ZipFile(ruta, "w", zipfile.ZIP_DEFLATED) as z:
@@ -250,6 +325,11 @@ def empaquetar(destino, con_efectos):
             for base, _, archivos in os.walk(os.path.join(raiz, "assets", "sfx-cc0")):
                 for n in archivos:
                     z.write(os.path.join(base, n), os.path.relpath(os.path.join(base, n), raiz).replace(os.sep, "/"))
+        for nombre, origen in (extra or {}).items():
+            if isinstance(origen, bytes):
+                z.writestr(nombre, origen)
+            else:                          # video, imagenes y audio ya vienen comprimidos
+                z.write(origen, nombre, compress_type=zipfile.ZIP_STORED)
     return ruta
 
 
@@ -260,25 +340,36 @@ def lanzar(a, c):
         raise Fallo(f"no hay equipo remoto ({', '.join(sin_config(c))} sin definir): hazlo en este equipo")
     if not resumir(a.tema):
         raise Fallo("--tema necesita letras o numeros")
-    cmd, entradas, req, con_efectos = preparar(a)
+    w = preparar(a)
+    entradas, extra = w["entradas"], w["extra"]
     revisar_entradas(entradas)
+    ocupados = {n.split("/")[1].lower() for n in extra}
+    for p in entradas:
+        if os.path.basename(os.path.abspath(p)).lower() in ocupados:
+            raise Fallo(f"la entrada {p} choca con un archivo del proyecto")
     nombre = f"{datetime.date.today().isoformat()}-{resumir(a.tema)}"
+    destino = os.path.abspath(a.destino) if a.destino else None
     if a.dry_run:
         print(f"trabajo: {c['host']}:{c['trabajos']}/{nombre}")
         for p in entradas:
             print(f"  sube  {p} -> entrada/{os.path.basename(os.path.abspath(p))}")
-        print("  sube  paquete.zip (scripts/" + (" y assets/sfx-cc0/" if con_efectos else "") + ")")
-        print("  corre " + subprocess.list2cmdline(cmd))
+        for n, origen in extra.items():
+            print(f"  sube  {origen if isinstance(origen, str) else 'proyecto reescrito'} -> {n}")
+        print("  sube  paquete.zip (scripts/" + (" y assets/sfx-cc0/" if w["efectos"] else "") + ")")
+        print("  corre " + subprocess.list2cmdline(w["cmd"]))
+        if not a.sin_traer:
+            print("  trae  el resultado a " + (destino or os.path.join(c["recibidos"], nombre)))
         return 0
     t = Transporte(c)
-    hecho = t.agente({"op": "crear", "trabajos": c["trabajos"], "nombre": nombre, "motores": req})
+    empezo = time.time()
+    hecho = t.agente({"op": "crear", "trabajos": c["trabajos"], "nombre": nombre, "motores": w["req"]})
     if "faltan" in hecho:
         faltan = " | ".join(f"{k}: {'; '.join(v)}" for k, v in hecho["faltan"].items())
         raise Fallo(f"el equipo remoto no tiene lo necesario ({faltan}): hazlo en este equipo")
     nombre, ruta = hecho["nombre"], hecho["ruta"]
     try:
         with tempfile.TemporaryDirectory(prefix="remoto_") as tmp:
-            t.subir([empaquetar(tmp, con_efectos)], ruta)
+            t.subir([empaquetar(tmp, w["efectos"], extra)], ruta)
         if entradas:
             t.subir([os.path.abspath(p) for p in entradas], ruta + "/entrada")
     except (Fallo, OSError, KeyboardInterrupt):
@@ -287,13 +378,139 @@ def lanzar(a, c):
         except (Fallo, SinConexion):
             print(f"AVISO: quedo a medias la carpeta {ruta}; borrala a mano.")
         raise
-    ficha = {"tipo": a.tipo, "tema": a.tema, "comando": cmd}
+    ficha = dict(w["ficha"], tipo=a.tipo, tema=a.tema, comando=w["cmd"])
     try:
         t.agente({"op": "arrancar", "trabajos": c["trabajos"], "nombre": nombre, "ficha": ficha})
     except SinConexion as e:
         raise Fallo(f"se corto la conexion al arrancar ({e}). Antes de repetir, mira: remoto.py estado {nombre}")
-    print(f"LANZADO {nombre}\n  sigue alla aunque se corte la conexion. Estado: python remoto.py estado {nombre}\n"
-          f"  al terminar:  python remoto.py traer {nombre} -o <carpeta>")
+    local = {"destino": destino or os.path.abspath(os.path.join(c["recibidos"], nombre)), "lanzado": empezo,
+             "env": {k: os.environ[k] for k in ("GUI_SKILLS_CONFIG", "VEA_REMOTO_HOST", "VEA_REMOTO_SSH", "PATH") if k in os.environ}}
+    os.makedirs(carpeta_local(), exist_ok=True)
+    remoto_equipo.escribir_json(ficha_local(nombre), local)
+    print(f"LANZADO {nombre}\n  sigue alla aunque se corte la conexion. Estado: python remoto.py estado {nombre}", flush=True)
+    if a.sin_traer:
+        print(f"  al terminar:  python remoto.py traer {nombre}")
+        return 0
+    if a.esperar:
+        return esperar(c, nombre)
+    try:
+        arrancar_espera(nombre)
+    except (remoto_equipo.Rechazo, OSError) as e:
+        print(f"  AVISO: no se pudo dejar la espera en segundo plano ({e}). Al terminar: python remoto.py traer {nombre}")
+        return 0
+    print(f"  al terminar llega solo a: {local['destino']}\n  si no llega (laptop apagada): python remoto.py traer {nombre}")
+    return 0
+
+
+def arrancar_espera(nombre):
+    """Proceso de este equipo, sin ventana y suelto de la terminal, que espera el trabajo y lo trae."""
+    remoto_equipo.arrancar_desligado([sys.executable, os.path.abspath(__file__), "vigilar", ficha_local(nombre)], carpeta_local())
+
+
+def vigilar(ficha):
+    """Lo que corre ese proceso: el nombre del trabajo sale del nombre de la ficha y lo que dice queda en su .log."""
+    nombre = os.path.splitext(os.path.basename(ficha))[0]
+    local = remoto_equipo.leer_json(ficha)
+    if not local:
+        return 1
+    os.environ.update(local.get("env", {}))
+    with open(os.path.splitext(ficha)[0] + ".log", "a", encoding="utf-8", errors="replace") as log, \
+            contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+        try:
+            return esperar(ajustes(), nombre)
+        except (Fallo, SinConexion, OSError) as e:
+            print(f"ERROR: {e}. Recuperalo con: python remoto.py traer {nombre}", flush=True)
+            return 1
+
+
+def esperar(c, nombre, horas=24):
+    """Pregunta hasta que el trabajo acabe y lo trae. Los cortes de conexion se aguantan."""
+    t, pausa, fallos, fin = Transporte(c), 3, 0, time.time() + horas * 3600
+    while True:
+        try:
+            e = t.agente({"op": "estado", "trabajos": c["trabajos"], "nombre": nombre, "lineas": 0})
+            if e["estado"] not in ("en_cola", "corriendo"):
+                return recibir(c, nombre, None, apartar=True)
+            fallos = 0
+        except SinConexion as ex:
+            print(f"sin conexion ({ex}); reintento", flush=True)
+        except Fallo as ex:
+            fallos += 1
+            print(f"AVISO: {ex}", flush=True)
+            if fallos >= 5:
+                raise
+        if time.time() > fin:
+            raise Fallo(f"{horas} h sin terminar: se deja de esperar")
+        time.sleep(pausa)
+        pausa = min(pausa * 1.5, 30)
+
+
+def recibir(c, nombre, destino, apartar=False):
+    """Trae salida/ a la carpeta de destino, comprobando tamano y sha256, sin sobrescribir.
+    Con `apartar`, si alli ya hay algo distinto con ese nombre, usa <destino>-2, -3... en vez de rechazar."""
+    t = Transporte(c)
+    r = t.agente({"op": "archivos", "trabajos": c["trabajos"], "nombre": nombre}, 600)
+    local = remoto_equipo.leer_json(ficha_local(nombre)) or {}
+    destino = os.path.abspath(destino or local.get("destino") or os.path.join(c["recibidos"], nombre))
+    bien = r["estado"] == "terminado"
+    salidas = [dict(f, destino=f["rel"][len("salida/"):]) for f in r["archivos"] if f["rel"].startswith("salida/")]
+    if not bien:        # de un trabajo fallido solo sirve el registro, y no va a la carpeta de entregables
+        salidas = []
+        registro = [dict(f, destino=nombre + ".registro.log") for f in r["archivos"] if f["rel"] == "registro.log"]
+        destino = carpeta_local()
+    for f in salidas:
+        partes = f["destino"].split("/")
+        if any(p in ("", ".", "..") or re.search(r'[\\:*?\[\]"<>|]', p) for p in partes):
+            raise Fallo(f"nombre de salida que no se puede copiar: {f['rel']!r}")
+
+    def chocan(carpeta):
+        rutas = [(os.path.join(carpeta, *f["destino"].split("/")), f) for f in salidas]
+        return [p for p, f in rutas if os.path.exists(p) and not (os.path.isfile(p) and remoto_equipo.huella(p) == f["sha256"])]
+
+    if apartar:
+        base, n = destino, 2
+        while chocan(destino):
+            destino, n = f"{base}-{n}", n + 1
+    elif chocan(destino):
+        raise Fallo("ya existen y son distintos, no se sobrescriben (usa otra carpeta con --destino):\n  " + "\n  ".join(chocan(destino)))
+    llegaron, estaban = [], 0
+    for f in salidas if bien else registro:
+        final = os.path.join(destino, *f["destino"].split("/"))
+        if bien:
+            llegaron.append(final)
+            if os.path.exists(final):
+                estaban += 1
+                continue
+        os.makedirs(os.path.dirname(final), exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".parte_", dir=os.path.dirname(final)) as tmp:
+            parte = os.path.join(tmp, "parte")
+            t.bajar(f"{r['ruta']}/{f['rel']}", parte)
+            if os.path.getsize(parte) != f["bytes"] or remoto_equipo.huella(parte) != f["sha256"]:
+                raise Fallo(f"{f['rel']} llego distinto: repite traer")
+            if not bien:
+                os.replace(parte, final)
+                continue
+            if os.path.exists(final):
+                raise Fallo(f"{final} aparecio mientras se traia: no se sobrescribe")
+            os.rename(parte, final)
+    t.agente({"op": "marcar_traido", "trabajos": c["trabajos"], "nombre": nombre,
+              "archivos": {f["rel"]: f["sha256"] for f in r["archivos"]}}, 600)
+    if not bien:
+        print(f"FALLO {nombre}: el trabajo NO termino bien ({r['estado']}). Registro: {os.path.join(destino, nombre + '.registro.log')}", flush=True)
+        return 1
+    if not salidas:
+        print(f"FALLO {nombre}: termino sin archivos en salida/. Mira: python remoto.py estado {nombre}", flush=True)
+        return 1
+    for p in llegaron if len(llegaron) <= 6 else [destino]:
+        print(f"LLEGO: {p}")
+    tiempos = []
+    if r.get("inicio") and r.get("fin"):
+        dura = datetime.datetime.fromisoformat(r["fin"]) - datetime.datetime.fromisoformat(r["inicio"])
+        tiempos.append(f"computo alla {dura.total_seconds():.1f} s")
+    if local.get("lanzado"):
+        tiempos.append(f"total desde lanzar {time.time() - local['lanzado']:.0f} s")
+    print(f"  {len(llegaron)} archivo(s), {sum(f['bytes'] for f in salidas) / 1e6:.2f} MB, tamano y sha256 comprobados"
+          + (f" ({estaban} ya estaban)" if estaban else "") + ("; " + ", ".join(tiempos) if tiempos else ""), flush=True)
     return 0
 
 
@@ -311,6 +528,9 @@ def estado(a, c):
         return 0
     print(f"{r['nombre']}: {r['estado']}" + (f" (codigo {r['codigo']})" if r.get("codigo") else "") + ("  (traido)" if r["traido"] else ""))
     print(f"  inicio {r.get('inicio', '-')}  fin {r.get('fin') or '-'}  carpeta {r['ruta']}")
+    local = remoto_equipo.leer_json(ficha_local(a.trabajo))
+    if local:
+        print(f"  destino en este equipo: {local['destino']}")
     for linea in r["registro"]:
         print("  | " + linea)
     return 0 if r["estado"] in ("en_cola", "corriendo", "terminado") else 1
@@ -318,40 +538,11 @@ def estado(a, c):
 
 def traer(a, c):
     if a.dry_run:
-        print(f"traeria salida/ y registro.log de {c['trabajos']}/{a.trabajo} a {os.path.join(a.out, a.trabajo)}, sin sobrescribir")
+        local = remoto_equipo.leer_json(ficha_local(a.trabajo)) or {}
+        destino = a.destino or local.get("destino") or os.path.join(c["recibidos"], a.trabajo)
+        print(f"traeria salida/ de {c['trabajos']}/{a.trabajo} a {destino}, sin sobrescribir")
         return 0
-    t = Transporte(c)
-    r = t.agente({"op": "archivos", "trabajos": c["trabajos"], "nombre": a.trabajo}, 600)
-    destino = os.path.join(a.out, a.trabajo)
-    pendientes, chocan = [], []
-    for f in r["archivos"]:
-        partes = f["rel"].split("/")
-        if any(p in ("", ".", "..") or re.search(r'[\\:*?\[\]"<>|]', p) for p in partes):
-            raise Fallo(f"nombre de salida que no se puede copiar: {f['rel']!r}")
-        local = os.path.join(destino, *partes)
-        if not os.path.exists(local):
-            pendientes.append((f, local))
-        elif not (os.path.isfile(local) and remoto_equipo.huella(local) == f["sha256"]):
-            chocan.append(local)
-    if chocan:
-        raise Fallo("ya existen y son distintos, no se sobrescriben (usa otra carpeta con -o):\n  " + "\n  ".join(chocan))
-    for f, local in pendientes:
-        os.makedirs(os.path.dirname(local), exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix=".parte_", dir=os.path.dirname(local)) as tmp:
-            parte = os.path.join(tmp, "parte")
-            t.bajar(f"{r['ruta']}/{f['rel']}", parte)
-            if remoto_equipo.huella(parte) != f["sha256"]:
-                raise Fallo(f"{f['rel']} llego distinto: repite traer")
-            if os.path.exists(local):
-                raise Fallo(f"{local} aparecio mientras se traia: no se sobrescribe")
-            os.rename(parte, local)
-    t.agente({"op": "marcar_traido", "trabajos": c["trabajos"], "nombre": a.trabajo,
-              "archivos": {f["rel"]: f["sha256"] for f in r["archivos"]}}, 600)
-    salidas = [f for f in r["archivos"] if f["rel"].startswith("salida/")]
-    print(f"{'TRAIDO' if r['estado'] == 'terminado' else 'TRAIDO (el trabajo NO termino bien: ' + r['estado'] + ')'}: "
-          f"{len(salidas)} archivo(s) de salida y el registro en {destino}"
-          + (f" ({len(r['archivos']) - len(pendientes)} ya estaban)" if len(pendientes) < len(r["archivos"]) else ""))
-    return 0 if r["estado"] == "terminado" and salidas else 1
+    return recibir(c, a.trabajo, a.destino)
 
 
 def limpiar(a, c):
@@ -381,7 +572,7 @@ def build_parser():
     p.add_argument("--para", choices=["voz", "musica", "render"])
     p.add_argument("--voz")
     p.add_argument("--genero", choices=["mujer", "hombre"])
-    p.add_argument("--motor", help="ace|claude (musica) o ffmpeg|mezclar|hyperframes (render)")
+    p.add_argument("--motor", help="ace|claude (musica) o ffmpeg|mezclar|hyperframes|shotcut|effectcraft (render)")
     p.add_argument("--align", action="store_true")
 
     tipos = sub.add_parser("lanzar", help="manda un trabajo").add_subparsers(dest="tipo", required=True)
@@ -401,10 +592,17 @@ def build_parser():
     m.add_argument("--tono", type=int)
     m.add_argument("--cortes")
     r = nuevo(tipos, "render", epilog="despues de -- van los argumentos del motor, con rutas entrada/... y salida/...")
-    r.add_argument("--motor", required=True, choices=["ffmpeg", "mezclar", "hyperframes"])
+    r.add_argument("--motor", required=True, choices=["ffmpeg", "mezclar", "hyperframes", "shotcut", "effectcraft"])
+    r.add_argument("--proyecto", help=".mlt (shotcut) o .ecproj (effectcraft); viaja con los archivos que usa")
+    r.add_argument("--comp", help="composicion de EffectCraft (sin ella, la activa)")
+    r.add_argument("--salida", help="nombre del video (por defecto, el del proyecto en .mp4)")
     r.add_argument("--entrada", action="append", default=[], help="archivo o carpeta que se sube a entrada/ (repetible)")
     for x in (v, m, r):
         x.add_argument("--tema", required=True, help="nombre corto: la carpeta sera AAAA-MM-DD-tema")
+        x.add_argument("--destino", help="carpeta de este equipo a la que llega el resultado")
+        modo = x.add_mutually_exclusive_group()
+        modo.add_argument("--esperar", action="store_true", help="no devuelve hasta que llega el resultado")
+        modo.add_argument("--sin-traer", action="store_true", help="no traerlo solo")
     for x in (v, m):
         x.add_argument("--seed", type=int)
 
@@ -413,7 +611,7 @@ def build_parser():
     e.add_argument("--lineas", type=int, default=8)
     t = nuevo(sub, "traer", help="copia los resultados sin sobrescribir")
     t.add_argument("trabajo")
-    t.add_argument("-o", "--out", required=True)
+    t.add_argument("-o", "--destino", help="por defecto, el que se dio al lanzar")
     li = nuevo(sub, "limpiar", help="borra alla un trabajo ya traido")
     li.add_argument("trabajo")
     li.add_argument("--si-borrar", action="store_true", help="confirmacion explicita")
@@ -427,6 +625,8 @@ def main(argv=None):
         except Exception:
             pass
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["vigilar"] and len(argv) == 2:          # uso interno: el proceso que deja `lanzar`
+        return vigilar(argv[1])
     resto = []
     if "--" in argv:
         i = argv.index("--")

@@ -5,10 +5,13 @@ Dos usos:
   - atender(orden): lo que pide remoto.py (comprobar, crear, arrancar, estado, archivos, marcar_traido, descartar, limpiar);
   - python remoto_equipo.py <carpeta-del-trabajo>: corre el trabajo. Lo arranca `arrancar`, desligado de la sesion SSH.
 Las rutas de los motores salen del ~/.gui-skills/config.json de ESE equipo (mismas claves que en el que pide), mas
-`kokoro_dir`, `ffmpeg`, `node` y `hyperframes` (opcionales: sin ellas se usa ~/.gui-skills/kokoro y el PATH).
+`kokoro_dir`, `ffmpeg`, `node`, `hyperframes`, `melt` y `effectcraft_cli` (opcionales: sin ellas se usa
+~/.gui-skills/kokoro, el PATH y la carpeta `programas` que este al lado de la de trabajos).
+Nada de lo que se arranca aqui muestra ventana.
 """
 import base64
 import datetime
+import glob
 import hashlib
 import json
 import os
@@ -22,7 +25,11 @@ MARCA = "@@REMOTO@@"
 PAQUETE = "paquete.zip"
 FICHA, ESTADO, REGISTRO, TRAIDO = "trabajo.json", "estado.json", "registro.log", "traido.json"
 NOMBRE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,80}\Z")
-PROGRAMAS = ("ffmpeg", "node", "hyperframes")
+PROGRAMAS = ("ffmpeg", "node", "hyperframes", "melt", "effectcraft-cli")
+CLAVES = {"effectcraft-cli": "effectcraft_cli"}          # nombre del programa -> clave de config, si difieren
+EN_PROGRAMAS = {"melt": "shotcut/Shotcut/melt.exe", "effectcraft-cli": "effectcraft/*/effectcraft-cli.exe",
+                "hyperframes": "hyperframes/hyperframes.cmd"}
+SIN_VENTANA = getattr(subprocess, "CREATE_NO_WINDOW", 0)          # Windows: que ningun proceso abra consola
 ESPERA_ARRANQUE_S = 120
 
 
@@ -44,22 +51,34 @@ def dir_kokoro(cfg):
 
 
 def programa(cfg, nombre):
-    ruta = cfg.get(nombre)
+    ruta = cfg.get(CLAVES.get(nombre, nombre))
     if ruta:
         return ruta if os.path.isfile(ruta) else None
-    return shutil.which(nombre)
+    ruta = shutil.which(nombre)
+    if ruta or nombre not in EN_PROGRAMAS or not cfg.get("_programas"):
+        return ruta
+    hallados = glob.glob(os.path.join(glob.escape(cfg["_programas"]), *EN_PROGRAMAS[nombre].split("/")))
+    version = lambda p: [(int(x), "") if x.isdigit() else (-1, x) for x in re.split(r"(\d+)", p)]          # 0.27 va despues de 0.9
+    return max(hallados, key=version) if hallados else None
+
+
+def con_programas(cfg, trabajos):
+    """La config mas la carpeta `programas` hermana de la de trabajos."""
+    return dict(cfg, _programas=os.path.join(os.path.dirname(os.path.abspath(trabajos)), "programas")) if trabajos else cfg
 
 
 def python_con(cfg, modulos):
     """Primer Python (el propio o el del entorno de Kokoro) que tiene todos esos modulos, o None."""
     venv = os.path.join(dir_kokoro(cfg), "venv")
-    for py in (sys.executable, os.path.join(venv, "Scripts", "python.exe"), os.path.join(venv, "bin", "python")):
+    propio = re.sub(r"(?i)pythonw(\.exe)?\Z", r"python\1", sys.executable)        # el que corre desligado es pythonw
+    for py in (propio, os.path.join(venv, "Scripts", "python.exe"), os.path.join(venv, "bin", "python")):
         if not os.path.isfile(py):
             continue
         if not modulos:
             return py
         codigo = "import importlib.util as u,sys; sys.exit(any(u.find_spec(m) is None for m in sys.argv[1:]))"
-        if subprocess.run([py, "-c", codigo] + list(modulos), capture_output=True, stdin=subprocess.DEVNULL).returncode == 0:
+        if subprocess.run([py, "-c", codigo] + list(modulos), capture_output=True, stdin=subprocess.DEVNULL,
+                          creationflags=SIN_VENTANA).returncode == 0:
             return py
     return None
 
@@ -141,7 +160,7 @@ def escribir_json(ruta, datos):
 
 
 def ahora():
-    return datetime.datetime.now().isoformat(timespec="seconds")
+    return datetime.datetime.now().isoformat(timespec="milliseconds")
 
 
 def marca_de_proceso(pid):
@@ -211,10 +230,10 @@ def huella(ruta):
 
 
 def resultados(ruta):
-    """Archivos de salida/ (sin las carpetas cache) y el registro, con tamano y huella."""
+    """Archivos de salida/ (sin las carpetas cache ni las ocultas) y el registro, con tamano y huella."""
     lista = []
     for base, dirs, archivos in os.walk(os.path.join(ruta, "salida")):
-        dirs[:] = [d for d in dirs if d != "cache" and not es_enlace(os.path.join(base, d))]
+        dirs[:] = [d for d in dirs if d != "cache" and not d.startswith(".") and not es_enlace(os.path.join(base, d))]
         lista += [os.path.join(base, a) for a in archivos]
     if os.path.isfile(os.path.join(ruta, REGISTRO)):
         lista.append(os.path.join(ruta, REGISTRO))
@@ -223,17 +242,28 @@ def resultados(ruta):
 
 # ---------------- arranque y ejecucion
 
+def sin_consola(python):
+    """pythonw.exe, si esta junto a ese python: un proceso sin consola no puede mostrar ninguna."""
+    w = os.path.join(os.path.dirname(python), "pythonw.exe")
+    return w if os.path.basename(python).lower() == "python.exe" and os.path.isfile(w) else python
+
+
 def arrancar_desligado(cmd, cwd):
-    """En Windows, OpenSSH mata los hijos al cerrar la sesion: el proceso se crea por WMI, fuera de ella."""
+    """En Windows, OpenSSH mata los hijos al cerrar la sesion: el proceso se crea por WMI, fuera de ella.
+    Va con la ventana oculta (ShowWindow=0) y, si es Python, con pythonw."""
     if os.name != "nt":
         return subprocess.Popen(cmd, cwd=cwd, start_new_session=True, stdin=subprocess.DEVNULL,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).pid
     q = lambda s: "'" + s.replace("'", "''") + "'"
+    cmd = [sin_consola(cmd[0])] + list(cmd[1:])
     ps = ("$ProgressPreference='SilentlyContinue';"
-          "$r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=%s;CurrentDirectory=%s};"
+          "$s=New-CimInstance -CimClass (Get-CimClass Win32_ProcessStartup) -ClientOnly -Property @{ShowWindow=[uint16]0};"
+          "$r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=%s;CurrentDirectory=%s;"
+          "ProcessStartupInformation=$s};"
           "Write-Output ('RV={0} PID={1}' -f $r.ReturnValue,$r.ProcessId)") % (q(subprocess.list2cmdline(cmd)), q(cwd))
     b64 = base64.b64encode(ps.encode("utf-16le")).decode("ascii")
-    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", b64], capture_output=True, stdin=subprocess.DEVNULL)
+    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-EncodedCommand", b64],
+                       capture_output=True, stdin=subprocess.DEVNULL, creationflags=SIN_VENTANA)
     m = re.search(rb"RV=(\d+) PID=(\d+)", r.stdout)
     if not m or m.group(1) != b"0":
         raise Rechazo("Windows no dejo crear el proceso: " + (r.stdout + r.stderr).decode("ascii", "replace")[-300:])
@@ -242,7 +272,7 @@ def arrancar_desligado(cmd, cwd):
 
 def resolver(cfg, token):
     """{python}, {python:numpy,soundfile} o {programa:ffmpeg} -> ruta en este equipo."""
-    m = re.match(r"^\{(python|programa)(?::([\w,]+))?\}\Z", token)
+    m = re.match(r"^\{(python|programa)(?::([\w,-]+))?\}\Z", token)
     if not m:
         return token
     if m.group(1) == "python":
@@ -254,10 +284,13 @@ def resolver(cfg, token):
     return ruta
 
 
-def entorno(cfg, path_inicial):
-    propios = [os.path.dirname(cfg[p]) for p in PROGRAMAS if cfg.get(p) and os.path.isfile(cfg[p])]
-    return dict(os.environ, PATH=os.pathsep.join(propios + [path_inicial or os.environ.get("PATH", "")]),
-                VEA_KOKORO_DIR=dir_kokoro(cfg), PYTHONUTF8="1", PYTHONUNBUFFERED="1")
+def entorno(cfg, path_inicial, temporal=None):
+    propios = [os.path.dirname(cfg[c]) for c in (CLAVES.get(p, p) for p in PROGRAMAS) if cfg.get(c) and os.path.isfile(cfg[c])]
+    env = dict(os.environ, PATH=os.pathsep.join(propios + [path_inicial or os.environ.get("PATH", "")]),
+               VEA_KOKORO_DIR=dir_kokoro(cfg), PYTHONUTF8="1", PYTHONUNBUFFERED="1")
+    if temporal:        # los temporales y caches del trabajo quedan dentro de su carpeta
+        env.update(TEMP=temporal, TMP=temporal, LOCALAPPDATA=temporal)
+    return env
 
 
 def correr(ruta):
@@ -268,18 +301,29 @@ def correr(ruta):
         import ctypes
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
     codigo, error = 1, None
+    temporal = os.path.join(ruta, "tmp")
     with open(os.path.join(ruta, REGISTRO), "ab") as log:
         try:
-            cfg = leer_config()
-            env = entorno(cfg, ficha.get("path"))
+            cfg = con_programas(leer_config(), os.path.dirname(ruta))
+            os.makedirs(temporal, exist_ok=True)
+            env = entorno(cfg, ficha.get("path"), temporal)
             os.environ["PATH"] = env["PATH"]        # el proceso desligado nace con otro PATH: se busca con el de la sesion
             cmd = [resolver(cfg, ficha["comando"][0])] + ficha["comando"][1:]
+            donde = os.path.join(ruta, "entrada") if ficha.get("cwd") == "entrada" else ruta
             log.write(("> " + subprocess.list2cmdline(cmd) + "\n").encode("utf-8"))
             log.flush()
-            codigo = subprocess.run(cmd, cwd=ruta, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT).returncode
+            codigo = subprocess.run(cmd, cwd=donde, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                    creationflags=SIN_VENTANA).returncode
+            salida = ficha.get("salida")          # algunos motores salen con 0 sin haber escrito nada
+            if codigo == 0 and salida:
+                final = os.path.join(ruta, *salida.split("/"))
+                if not os.path.isfile(final) or not os.path.getsize(final):
+                    codigo, error = 1, "el motor termino sin generar " + salida
+                    log.write((error + "\n").encode("utf-8"))
         except Exception as e:  # noqa
             error = "%s: %s" % (type(e).__name__, e)
             log.write((error + "\n").encode("utf-8", "replace"))
+    shutil.rmtree(temporal, ignore_errors=True)
     estado.update(estado="terminado" if codigo == 0 else "fallo", codigo=codigo, fin=ahora(), error=error)
     escribir_json(os.path.join(ruta, ESTADO), estado)
     return codigo
@@ -292,6 +336,7 @@ def atender(orden, cfg=None, arrancar=arrancar_desligado):
     op, trabajos = orden["op"], orden.get("trabajos")
 
     if op == "comprobar":
+        cfg = con_programas(cfg, trabajos)
         motores = {nombre: [x for x in (falta(cfg, r) for r in reqs) if x] for nombre, reqs in orden["motores"].items()}
         return {"motores": motores, "trabajos_existe": bool(trabajos) and os.path.isdir(trabajos)}
 
@@ -350,7 +395,8 @@ def atender(orden, cfg=None, arrancar=arrancar_desligado):
         raise Rechazo("el trabajo sigue %s" % estado["estado"].replace("_", " "))
 
     if op == "archivos":
-        return {"estado": estado["estado"], "ruta": ruta.replace(os.sep, "/"), "archivos": resultados(ruta)}
+        return {"estado": estado["estado"], "ruta": ruta.replace(os.sep, "/"), "archivos": resultados(ruta),
+                "inicio": estado.get("inicio"), "fin": estado.get("fin")}
 
     if op == "marcar_traido":
         reales = {a["rel"]: a["sha256"] for a in resultados(ruta)}
