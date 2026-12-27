@@ -142,20 +142,21 @@ def t_voz_bloques():
 def t_voz_kokoro():
     v = importlib.import_module("voz")
     tmp = tempfile.mkdtemp(prefix="vea_kok_")
-    previo = (v.faltantes, v.ff, v.subprocess.run, sys.argv)
+    previo = (v.faltantes, v.ff, v.subprocess.run, sys.argv, v.voz_local.python_con_whisper)
     try:
         guion = os.path.join(tmp, "g.txt")
         with open(guion, "w", encoding="utf-8") as f:
             f.write("Hola.\n")
         v.faltantes, v.ff = (lambda voz: []), (lambda args: None)
         v.subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0)
+        v.voz_local.python_con_whisper = lambda: None
         sys.argv = ["voz.py", guion, "-o", os.path.join(tmp, "out"), "--voz", "dora"]
         with contextlib.redirect_stdout(io.StringIO()):
             codigo = v.main()
         with open(os.path.join(tmp, "out", "voz-meta.json"), encoding="utf-8") as f:
             meta = json.load(f)
     finally:
-        v.faltantes, v.ff, v.subprocess.run, sys.argv = previo
+        v.faltantes, v.ff, v.subprocess.run, sys.argv, v.voz_local.python_con_whisper = previo
         shutil.rmtree(tmp, ignore_errors=True)
     return codigo == 0 and meta["voz"] == "dora", "voz.py con dora llega hasta voz-meta.json (sin generar audio)"
 

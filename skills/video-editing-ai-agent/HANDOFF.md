@@ -292,6 +292,14 @@ Relación con otras skills:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · banco-pruebas-qa-remoto · Codex
+
+- **Qué se hizo:** QA parcial del comando remoto y cotejo de voz con el guion
+- **Salió bien:** Dos trabajos cortos llegaron con hash y las pruebas sinteticas detectan texto adicional y silencio
+- **Salió mal / incidencia:** Argumentos libres de motores sin aislamiento; no publicar hasta corregir y probar
+- **Regla candidata:** ninguna
+- **Herramientas:** Python, ffmpeg, SSH, Whisper
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

@@ -233,8 +233,15 @@ def resultados(ruta):
     """Archivos de salida/ (sin las carpetas cache ni las ocultas) y el registro, con tamano y huella."""
     lista = []
     for base, dirs, archivos in os.walk(os.path.join(ruta, "salida")):
-        dirs[:] = [d for d in dirs if d != "cache" and not d.startswith(".") and not es_enlace(os.path.join(base, d))]
-        lista += [os.path.join(base, a) for a in archivos]
+        dirs[:] = [d for d in dirs if d != "cache" and not d.startswith(".")]
+        for d in dirs:
+            if es_enlace(os.path.join(base, d)):
+                raise Rechazo("la salida contiene un enlace: " + os.path.join(base, d))
+        for a in archivos:
+            p = os.path.join(base, a)
+            if es_enlace(p):
+                raise Rechazo("la salida contiene un enlace: " + p)
+            lista.append(p)
     if os.path.isfile(os.path.join(ruta, REGISTRO)):
         lista.append(os.path.join(ruta, REGISTRO))
     return [{"rel": os.path.relpath(p, ruta).replace(os.sep, "/"), "bytes": os.path.getsize(p), "sha256": huella(p)} for p in sorted(lista)]

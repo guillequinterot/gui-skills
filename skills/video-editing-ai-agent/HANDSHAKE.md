@@ -92,3 +92,7 @@ corre en CPU). Para tu máquina: `python scripts/handshake.py --project <carpeta
 - Sin diarización: no se sabe quién habla.
 - Un `.py` con una ruta de Windows pegada puede corromperse (`\v` → tabulador vertical): se detectó y corrigió en esta migración (`fetch_reference.py`, `video_understand.py`, `install-shotcut-stack.ps1`).
 - Rutas y comandos de `install/` y de `engine-hyperframes.md` están escritos para Windows.
+
+## 2026-12-26 22:30 Bogota - Codex - QA remoto parcial
+
+No publicar aun: los argumentos libres de los motores no estan aislados y pueden escribir fuera del trabajo; falta cerrar y probar ese limite. La entrega rechaza salidas vacias y enlaces, y el cotejo de voz detecta omisiones y palabras adicionales. Ver el registro de trabajos.

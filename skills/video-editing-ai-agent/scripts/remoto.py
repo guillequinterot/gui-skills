@@ -28,7 +28,7 @@ Ajustes en ~/.gui-skills/config.json (nunca en el repo):
   remoto_python        Python de ese equipo (por defecto `python`)
   remoto_ssh           ejecutable de ssh local (por defecto `ssh`; `remoto_scp`, el scp de la misma carpeta)
   remoto_activo        false lo desactiva (tambien la variable VEA_REMOTO=0)
-  remoto_tiempo_limite segundos que puede tardar `comprobar` (por defecto 30; con el equipo apagado responde en unos 8)
+  remoto_tiempo_limite segundos que puede tardar `comprobar` (por defecto 10, maximo 10)
   remoto_recibidos     carpeta de este equipo a la que llegan los resultados sin --destino
                        (por defecto <Escritorio>/Audio-y-Render/recibidos)
 Las rutas de los motores las lee el equipo remoto de SU config.json (ver remoto_equipo.py).
@@ -91,7 +91,7 @@ def ajustes():
     activo = os.environ.get("VEA_REMOTO", config_valor("remoto_activo"))
     return {"host": config_valor("remoto_host", "VEA_REMOTO_HOST"), "ssh": ssh, "scp": scp,
             "python": config_valor("remoto_python") or "python", "trabajos": (config_valor("remoto_trabajos") or "").rstrip("/\\"),
-            "limite": float(config_valor("remoto_tiempo_limite") or 30),
+            "limite": max(1, min(10, float(config_valor("remoto_tiempo_limite") or 10))),
             "activo": str(activo).strip().lower() not in ("0", "false", "no"),
             "recibidos": config_valor("remoto_recibidos") or os.path.join(escritorio(), "Audio-y-Render", "recibidos")}
 
@@ -458,6 +458,9 @@ def recibir(c, nombre, destino, apartar=False):
         salidas = []
         registro = [dict(f, destino=nombre + ".registro.log") for f in r["archivos"] if f["rel"] == "registro.log"]
         destino = carpeta_local()
+    if bien and (not salidas or any(f["bytes"] <= 0 for f in salidas)):
+        print(f"FALLO {nombre}: termino sin archivos utiles en salida/. Mira: python remoto.py estado {nombre}", flush=True)
+        return 1
     for f in salidas:
         partes = f["destino"].split("/")
         if any(p in ("", ".", "..") or re.search(r'[\\:*?\[\]"<>|]', p) for p in partes):
@@ -476,6 +479,9 @@ def recibir(c, nombre, destino, apartar=False):
     llegaron, estaban = [], 0
     for f in salidas if bien else registro:
         final = os.path.join(destino, *f["destino"].split("/"))
+        base_real = os.path.realpath(destino)
+        if os.path.commonpath([base_real, os.path.realpath(final)]) != base_real:
+            raise Fallo("la ruta de salida atraviesa un enlace fuera del destino")
         if bien:
             llegaron.append(final)
             if os.path.exists(final):
@@ -492,14 +498,19 @@ def recibir(c, nombre, destino, apartar=False):
                 continue
             if os.path.exists(final):
                 raise Fallo(f"{final} aparecio mientras se traia: no se sobrescribe")
-            os.rename(parte, final)
-    t.agente({"op": "marcar_traido", "trabajos": c["trabajos"], "nombre": nombre,
-              "archivos": {f["rel"]: f["sha256"] for f in r["archivos"]}}, 600)
+            try:
+                os.link(parte, final)  # creacion atomica: nunca sustituye un archivo que aparece durante la copia
+            except FileExistsError:
+                raise Fallo(f"{final} aparecio mientras se traia: no se sobrescribe")
+            os.unlink(parte)
+    if bien:
+        t.agente({"op": "marcar_traido", "trabajos": c["trabajos"], "nombre": nombre,
+                  "archivos": {f["rel"]: f["sha256"] for f in r["archivos"]}}, 600)
     if not bien:
         print(f"FALLO {nombre}: el trabajo NO termino bien ({r['estado']}). Registro: {os.path.join(destino, nombre + '.registro.log')}", flush=True)
         return 1
     if not salidas:
-        print(f"FALLO {nombre}: termino sin archivos en salida/. Mira: python remoto.py estado {nombre}", flush=True)
+        print(f"FALLO {nombre}: termino sin archivos utiles en salida/. Mira: python remoto.py estado {nombre}", flush=True)
         return 1
     for p in llegaron if len(llegaron) <= 6 else [destino]:
         print(f"LLEGO: {p}")
