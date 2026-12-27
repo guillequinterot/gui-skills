@@ -16,6 +16,13 @@ Tomar de la ficha la pregunta textual, el trabajo de la pieza y la prueba. Si la
 
 Carrusel: la portada es visual y texto. Post de texto: la primera línea. Correo: el asunto y la primera frase. **Prueba rápida:** enseñar un segundo el primer cuadro a alguien ajeno; debe decir de qué trata y qué espera ver.
 
+### Video sin cara ni voz **[P]**
+
+Quedan dos capas: visual y texto. Lo que haría la primera frase (dar la razón para quedarse) lo hace la **primera pantalla de texto**; en el registro, `gancho_verbal` dice «sin voz».
+
+- **Tiempo de lectura:** alguien ajeno ve el video una vez en el teléfono y debe alcanzar a leer cada pantalla. Si no, menos texto o más tiempo. No hay cifra medida.
+- **Música:** no es una capa; la pieza se entiende con el sonido apagado. Anotar de dónde sale y su licencia. Si es generada con IA, qué se declara lo dice `contenido-sin-slop` ([imagen y video](../../contenido-sin-slop/references/03-imagen-video-redes.md)).
+
 ## 3. Familias según el trabajo **[P]**
 
 | Trabajo | Familias | Plantillas para adaptar |
@@ -38,6 +45,10 @@ Nueve opciones **[P]**: tres familias por tres redacciones, cambiando también l
 - [ ] La persona lo diría así en voz alta.
 
 Quedan dos finalistas que se diferencian en **una sola cosa**: la frase, el texto o el primer cuadro. Pasan la puerta con el resto del guion.
+
+**En arranque** ([02](02-investigacion-y-busqueda.md), sección 3) bastan **tres** opciones, una por familia **[P]**.
+
+La finalista que no sale y las descartadas que valga la pena recordar van a `templates/registro-ganchos.csv` con `estado` `finalista` o `descartado` ([06](06-medicion.md), sección 5). Antes de publicar solo existe la prueba rápida de la sección 2; comparar de verdad exige publicar (sección 7).
 
 ## 5. Dar la respuesta pronto
 

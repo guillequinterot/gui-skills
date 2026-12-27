@@ -57,6 +57,17 @@ Leídos el 2026-12-26: **ninguno consulta redes sociales**.
 
 Qué cuenta como señal se fija por proyecto (por ejemplo, tres personas distintas en un mes). Los «me gusta» solos no bastan. Que un tema tenga señal social **no** justifica crear una página: eso lo decide `seo-content-system`.
 
+### Arranque: cuenta nueva o sin línea base **[P]**
+
+Sin línea base ([06](06-medicion.md), sección 2: menos de 10 piezas del mismo formato y red) es normal que ningún tema tenga señal social. Mientras dure:
+
+- Una pieza de prueba por ficha, sin series. El ritmo se llena con **fichas distintas**; si no alcanzan, se publica menos.
+- Una frase `oída` sin evidencia de búsqueda también puede tener su pieza de prueba.
+- Uno o dos formatos fijos, para poder comparar.
+- Las piezas de conectar cierran con una pregunta que alguien pueda contestar, y a quien escribe se le pregunta cómo llegó.
+
+La ficha que consiga señal pasa al cruce normal sin esperar.
+
 ## 4. Fuentes gratis de búsqueda social
 
 Estado y enlaces en [08-fuentes.md](08-fuentes.md). Ninguna da el volumen exacto de búsquedas dentro de una red.
@@ -100,5 +111,31 @@ Una fila por tema. Ejemplo **inventado**, estudio de cocinas a medida:
 | origen / derivados | artículo sobre qué cambia el precio / reel de la bisagra, carrusel de tres renglones |
 | accion / destino | leer la guía / URL del artículo |
 | medida | llegadas al artículo y mensajes con cotización |
+| red_o_fuente / veces | `oída`: mensajes directos, último mes / 4 |
+| estado | lista |
+| fuente_y_permiso | cotizaciones en la carpeta del proyecto; son propias y van sin datos de clientes |
+| falta | nada |
 
 Sin `prueba_propia` la ficha no pasa a texto: es lo primero que preguntará la puerta.
+
+### Qué basta para redactar **[P]**
+
+La etiqueta de la frase va al principio de `red_o_fuente`:
+
+| Etiqueta | De dónde sale la frase | ¿Se puede redactar? |
+|---|---|---|
+| `oída` | la dijo o escribió una persona: comentario, mensaje, llamada, correo o comentario público del sector | sí; «me preguntan» solo si se lo preguntaron a la marca |
+| `buscada` | Search Console o sugerencia de autocompletar, con fuente y fecha | sí, como pieza de prueba; nunca se presenta como dicha por un cliente. Autocompletar no dice cuántos la buscan |
+| `supuesta` | la escribió el equipo o la IA, o se dedujo de artículos o resultados web | no: queda `por validar` |
+
+### Estado y columnas de la ficha **[P]**
+
+| `estado` | Significa |
+|---|---|
+| `por validar` | falta una frase `oída` o `buscada`, la prueba propia o un permiso; no pasa a texto |
+| `lista` | tiene todo eso: puede pasar a texto |
+| `en uso` | ya tiene pieza en el calendario; su avance se mira allí |
+| `descartada` | no se hará; el motivo va en `falta` |
+
+- `fuente_y_permiso`: dónde está la prueba (archivo o enlace y fecha) y, si aparece alguien, su permiso escrito.
+- `falta`: lo que se necesita para avanzar y quién lo tiene.

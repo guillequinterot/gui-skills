@@ -93,6 +93,12 @@ class PuertaHuellaTest(unittest.TestCase):
         self._registrar(self._fila(), self._fila(pasada="texto", decision="descartar"))
         self.assertEqual(self._cotejar(self.piezas)[0], 1)
 
+    def test_pendiente_no_pasa(self) -> None:
+        self._registrar(self._fila(decision="pendiente", semaforo="amarillo"))
+        codigo, salida = self._cotejar(self.piezas)
+        self.assertEqual(codigo, 1)
+        self.assertIn("pendiente", salida)
+
     def test_archivo_ausente_o_registro_sin_columnas(self) -> None:
         self._registrar(self._fila())
         with contextlib.redirect_stderr(io.StringIO()):

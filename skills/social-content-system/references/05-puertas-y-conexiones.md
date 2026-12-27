@@ -9,13 +9,14 @@ Pasa **toda** pieza de redes: guion, caption, carrusel, post, historia y cada co
 | **Texto** | antes de diseñar, grabar o editar | propósito, algo propio, datos con su fuente abierta, gancho que se cumple |
 | **Final** | con la pieza terminada, antes de enseñarla para aprobar | lo que cambió o se añadió: texto en pantalla, subtítulos, imágenes, caption, primer comentario |
 
-**Evidencia:** una fila por pieza y pasada en `registro-puerta.csv`, en la carpeta del proyecto: qué se revisó, qué se encontró, qué se corrigió, quién y con qué decisión. El detector en verde no basta: no ve si algo es nuevo ni si es cierto.
+**Evidencia:** una fila por pieza y pasada en `registro-puerta.csv`, en la carpeta del proyecto: qué se revisó, qué se encontró, qué se corrigió, quién y con qué decisión. En el calendario, `puerta_texto` y `puerta_final` llevan la decisión y la fecha de esa fila. El detector en verde no basta: no ve si algo es nuevo ni si es cierto.
 
 | Decisión | Qué pasa |
 |---|---|
 | `publicar` | sigue a aprobación del dueño |
 | `reescribir` | vuelve a la ficha: casi siempre falta prueba propia, no estilo |
 | `descartar` | se anota el motivo; el hueco del calendario queda libre |
+| `pendiente` | falta un dato o permiso del dueño: se le pide, la pieza espera y sale lo que diga `si_no_llega` |
 
 - **Sin fila, no se entrega.** Se dice «pendiente de la puerta».
 - **La huella cubre la pieza entera:** texto, cada medio, miniatura, subtítulos y metadatos. Si cambia cualquiera, la pasada se repite aunque el texto siga igual; se coteja con `contenido-sin-slop/scripts/puerta_huella.py`.

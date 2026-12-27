@@ -29,7 +29,7 @@
 
 ## 3. Enlaces medidos
 
-| Pieza | URL con `utm_source`, `utm_medium=social`, `utm_campaign`, `utm_content` | Probado el |
+| Pieza | URL con `utm_source`, `utm_medium` (el del proyecto; si no hay, `social`), `utm_campaign`, `utm_content` | Probado el |
 |---|---|---|
 | | | |
 

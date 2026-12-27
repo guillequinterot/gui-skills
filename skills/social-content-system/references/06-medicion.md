@@ -43,4 +43,4 @@ Desde el 29 de julio de 2026 cualquiera puede añadir sus cuentas de Instagram, 
 
 ## 5. Registro de ganchos (`templates/registro-ganchos.csv`)
 
-Una fila por versión publicada. `que_cambio` lleva **una** sola variable frente a `version_de`; si cambiaron dos, la comparación no vale. `edad_dias` dice cuándo se leyó la cifra. Las conclusiones se escriben como hipótesis hasta repetirse.
+Una fila por versión publicada (`estado` `publicado` o vacío). Las opciones guardadas sin publicar van con `estado` `finalista` o `descartado`, sin cifras y con el motivo en `conclusion`; no entran en ninguna mediana ni comparación **[P]**. `que_cambio` lleva **una** sola variable frente a `version_de`; si cambiaron dos, la comparación no vale. `edad_dias` dice cuándo se leyó la cifra. Las conclusiones se escriben como hipótesis hasta repetirse.
