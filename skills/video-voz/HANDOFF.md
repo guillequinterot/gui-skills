@@ -51,6 +51,14 @@ Sub-skill de `video-editing-ai-agent` para la voz en off: orden de voces aprobad
 - **Regla candidata:** ninguna
 - **Herramientas:** Python y Whisper
 
+### 2026-12-27 · caso-reel-02 · guille
+
+- **Qué se hizo:** Narración con voz Qwen diseñada generada en el equipo remoto; el aviso de Whisper pasa a código 4 con ALERTA-VOZ.txt
+- **Salió bien:** El usuario aprobó el video con esa voz sin comentarla; una toma con sílaba de más se resolvió empalmando dos tomas
+- **Salió mal / incidencia:** Whisper oye mal el nombre de la marca y levanta aviso aunque la toma sirva: hay que escuchar; la voz no quedó elegida como preferencia
+- **Regla candidata:** ninguna
+- **Herramientas:** Qwen, Kokoro, Whisper
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

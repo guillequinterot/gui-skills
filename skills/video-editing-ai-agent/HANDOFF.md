@@ -308,6 +308,14 @@ Relación con otras skills:
 - **Regla candidata:** ninguna
 - **Herramientas:** remoto.py, OpenSSH, Shotcut, EffectCraft, HyperFrames
 
+### 2026-12-27 · caso-reel-02 · guille
+
+- **Qué se hizo:** Video educativo 9:16 de 51.6 s rehecho y aprobado para subirlo (V017); se llevó a la skill el arreglo del render HyperFrames remoto y el estado alerta de la voz
+- **Salió bien:** Aprobación general del usuario. Voz, música, render y mezcla en el equipo remoto; en la laptop solo montaje y revisiones. Pruebas de remoto y voz 17/17 y una prueba real de la alerta
+- **Salió mal / incidencia:** El primer render remoto se canceló al codificar y la voz buena con aviso de Whisper salía como fallo sin entregar archivos; ambos corregidos. selftest completo sin correr (renderiza en la laptop); la voz y la música solo las oyó el usuario, que no comentó la voz
+- **Regla candidata:** ninguna
+- **Herramientas:** HyperFrames, Qwen, Kokoro, ACE-Step, ffmpeg, Whisper, remoto.py
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

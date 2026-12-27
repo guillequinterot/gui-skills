@@ -69,6 +69,8 @@ Versión de la skill: **1.7.0** (2026-12-26). Historial de versiones: 1.7.0 sub-
 | 2026-11-14 | ffmpeg | script | scripts/verify_entrega.py: decodifica fotograma 0 y ultimo, compara fondo esperado, etiquetas BT.709/TV (avisa y asume si faltan), costura de bucle, sondas y pico tras el codec. | selftest: fondo ok pasa; fondo, duracion y bucle con salto fallan; sin etiquetas avisa | caso-fuentes-video-02 | ffmpeg, numpy |
 | 2026-11-14 | ffmpeg | script | scripts/music_edit.py: mapa por compas (total/graves/agudos) y corte en compases con fundidos de empalme; salida = multiplo exacto del compas. | selftest: compases 5-8 +13 dB; 2x4 compases = 16.000 s | caso-fuentes-video-02 | ffmpeg, numpy |
 | 2026-11-14 | skill | reference | direccion-y-revision.md, assets/critics/ (5 lentes), tratamiento-template, brand-producto-template; secciones nuevas en production-workflow (12), narracion-y-demos (7), story-design (12), motion-recetas (10), errores (11), visual-qa. Selftest 45/45. | selftest.py 45/45 (291 s) | caso-fuentes-video-02 | selftest |
+| 2026-12-27 | hyperframes | fix | remoto_equipo.py pone HYPERFRAMES_RENDER_DETACHED=1 en los trabajos remotos: el render se cancelaba al cerrarse el proceso padre | render real de 51 s con la misma línea en una copia de los scripts; prueba de que el motor recibe la variable | caso-reel-02 |  |
+| 2026-12-27 | remoto | fix | voz con aviso de Whisper: estado alerta (codigo 4) y ALERTA-VOZ.txt, en vez de fallo sin entrega | trabajo real en el equipo remoto (Kokoro) y prueba de regresión en selftest.py | caso-reel-02 |  |
 
 ## Candidatos (sin verificar)
 - Palabras cortas (the/of/and) en pantalla 0.2–0.4 s pueden parpadear → unir a la siguiente palabra (pendiente de feedback del cliente).

@@ -933,6 +933,63 @@ def t_remoto_vigilante():
     return not mal, "termina por tope, borrado o fallo repetido; una sola por trabajo" if not mal else f"fallan: {mal}"
 
 
+def t_remoto_alerta():
+    """REGRESION: voz generada + aviso de Whisper no es un fallo: llega con su ALERTA. Y HyperFrames no se cancela."""
+    eq = importlib.import_module("remoto_equipo")
+    voz = importlib.import_module("voz")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    trabajos = os.path.join(tmp, "a", "trabajos")
+    remoto, correr, restaurar = _remoto(tmp, remoto_host="equipo-prueba", remoto_trabajos=trabajos)
+    casos, alinear = {}, voz.voz_local.alinear
+    try:
+        guion = os.path.join(tmp, "guion.txt")
+        with open(guion, "w", encoding="utf-8") as f:
+            f.write("hola mundo")
+
+        def cotejar(oido):
+            def falso(_guion, wav, out, _lang):
+                with open(os.path.join(out, "voz-words.json"), "w", encoding="utf-8") as f:
+                    json.dump({os.path.basename(wav): [{"w": x} for x in oido.split()]}, f)
+                return 0
+            voz.voz_local.alinear = falso
+            with contextlib.redirect_stdout(io.StringIO()):
+                return voz.revisar_transcripcion(guion, os.path.join(tmp, "voz.wav"), tmp, "es")
+
+        aviso = os.path.join(tmp, voz.ARCHIVO_ALERTA)
+        casos["sin diferencias: 0 y sin aviso"] = cotejar("hola mundo") == 0 and not os.path.exists(aviso)
+        casos["con diferencias: codigo propio y aviso escrito"] = cotejar("hola mundo fetek") == voz.ALERTA_GUION and "fetek" in open(aviso, encoding="utf-8").read()
+        ficha_voz = remoto.preparar(remoto.build_parser().parse_args(["lanzar", "voz", guion, "--tema", "x", "--voz", "ryan"]))["ficha"]
+        casos["lanzar voz declara la alerta"] = ficha_voz["alerta"]["codigo"] == voz.ALERTA_GUION
+
+        def trabajo(nombre, codigo, archivos):
+            ruta = os.path.join(trabajos, nombre)
+            os.makedirs(os.path.join(ruta, "salida"))
+            programa = "import os,sys\n" + "".join("open('salida/%s','w').write('x')\n" % x for x in archivos)
+            programa += "open('salida/entorno.txt','w').write(os.environ.get('HYPERFRAMES_RENDER_DETACHED','no'))\nsys.exit(%d)" % codigo
+            eq.escribir_json(os.path.join(ruta, "trabajo.json"), dict(ficha_voz, tipo="voz", comando=[sys.executable, "-c", programa]))
+            eq.correr(ruta)
+            destino = os.path.join(tmp, "entrega", nombre)
+            return eq.estado_de(ruta), correr("traer", nombre, "--destino", destino), destino
+
+        e, traido, destino = trabajo("2026-01-01-alerta", voz.ALERTA_GUION, ["voz.wav", voz.ARCHIVO_ALERTA])
+        casos["queda en alerta, no en fallo"] = e["estado"] == "alerta" and eq.estado_de(os.path.join(trabajos, "2026-01-01-alerta"))["traido"]
+        casos["llega la voz con su aviso"] = os.path.isfile(os.path.join(destino, "voz.wav")) and os.path.isfile(os.path.join(destino, voz.ARCHIVO_ALERTA))
+        casos["la alerta se ve"] = traido[0] == voz.ALERTA_GUION and "ALERTA 2026-01-01-alerta" in traido[1] and "LLEGO:" in traido[1] and "FALLO" not in traido[1]
+        ver = correr("estado", "2026-01-01-alerta")
+        casos["estado tambien la muestra"] = ver[0] == voz.ALERTA_GUION and "ALERTA" in ver[1]
+        with open(os.path.join(destino, "entorno.txt"), encoding="utf-8") as f:
+            casos["el motor recibe HYPERFRAMES_RENDER_DETACHED=1"] = f.read() == "1"
+        e, traido, destino = trabajo("2026-01-01-sin-voz", voz.ALERTA_GUION, [voz.ARCHIVO_ALERTA])
+        casos["sin voz.wav sigue siendo fallo"] = e["estado"] == "fallo" and traido[0] == 1 and not os.path.exists(destino)
+        e, traido, destino = trabajo("2026-01-01-roto", 1, ["voz.wav", voz.ARCHIVO_ALERTA])
+        casos["otro codigo sigue siendo fallo"] = e["estado"] == "fallo" and traido[0] == 1
+    finally:
+        voz.voz_local.alinear = alinear
+        restaurar()
+    mal = [k for k, v in casos.items() if not v]
+    return not mal, "la voz con alerta llega y el aviso se ve; los fallos siguen siendo fallos" if not mal else f"fallan: {mal}"
+
+
 REMOTO_TESTS = [
     ("remoto: sin equipo, desactivado o apagado -> se hace local", t_remoto_sin_equipo),
     ("remoto: ida y vuelta en ruta con espacios, sin sobrescribir", t_remoto_ida_y_vuelta),
@@ -944,6 +1001,7 @@ REMOTO_TESTS = [
     ("remoto: un nombre nunca se ejecuta como orden", t_remoto_cmd),
     ("remoto: los enlaces no se siguen", t_remoto_enlaces),
     ("remoto: la espera termina sola y no se duplica", t_remoto_vigilante),
+    ("REGRESION remoto: voz con alerta se entrega; HyperFrames sobrevive al padre", t_remoto_alerta),
 ]
 
 
