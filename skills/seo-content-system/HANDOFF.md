@@ -281,6 +281,22 @@ Relación con otras skills del repo:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-26 · qa-skill-seo-1-12-1 · Grok Bot (SEO Master)
+
+- **Qué se hizo:** QA de la 1.12.0 (commit a7d46e2) pedida por el dueño y correcciones 1.12.1, sin commit ni publicación. Revisión de solo lectura con Claude Team CLI; correcciones aplicadas desde el box con Python (UTF-8). Respaldo previo: D:\guille-diseno\_respaldos\seo-content-system-v1.12.0-2026-12-26-pre-qa. <!-- privacy-scan: ignore -->
+- **Salió bien:** se corrigieron cinco defectos: la frase «un artículo nuevo al mes sin autorización extra» (blog-production-line §7) ahora aclara que publicar exige aprobación escrita; el extractor de Search Console ya no deja escribir la salida dentro de la skill por un nombre «..x» o por un enlace, ni dentro del repo, ni sobre la credencial; proporcion_domina con tres decimales; redacción de la revisión trimestral alineada con la tabla por tipo de sitio; conteos de HANDSHAKE y modos del prompt web. Pruebas en Windows: test_kwr 150, GSC 31, schema 10, disavow 4, site_seo_gate 16, sin fallos; versión web regenerada y al día; privacy_scan sin hallazgos.
+- **Salió mal / incidencia:** no se hizo commit ni push (no pedido). La copia del box estaba en 1.5.0.
+- **Regla candidata:** ninguna
+- **Herramientas:** Python 3.12, Node, tools/build_hosted.py, tools/privacy_scan.py
+
+### 2026-12-26 · qa-skill-seo-1-12-1-verificacion · Grok Bot (SEO Master)
+
+- **Qué se hizo:** verificación de solo lectura de la 1.12.1 con Claude Pro CLI y ajustes menores: el extractor de Search Console rechaza una salida que sea un enlace (también a un archivo aún inexistente) y solo trata como repo una carpeta con .git; la revisión trimestral de sitios pequeños y la columna de entregables remiten a la tabla por tipo de sitio para el mapa; HANDSHAKE «Última actualización» menciona la 1.12.1. El respaldo de 1.12.0 se movió fuera del repo, a D:\guille-diseno\_respaldos\seo-content-system-v1.12.0-2026-12-26-pre-qa. <!-- privacy-scan: ignore -->
+- **Salió bien:** Pro confirmó los cinco puntos y que no se revirtió ninguna decisión del dueño.
+- **Salió mal / incidencia:** sigue sin commit ni publicación (decide el dueño).
+- **Regla candidata:** ninguna
+- **Herramientas:** Python, Node, tools/build_hosted.py
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)

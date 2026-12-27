@@ -382,5 +382,14 @@ with tempfile.TemporaryDirectory() as tmp:
     escribir(d("dos.csv"), "keyword,pais,posicion,url\na,CO,1,https://x.example\na,MX,1,https://y.example\n")
     ok(correr("kwr_serp_agrupar.py", d("dos.csv")).returncode == 2 and correr("kwr_serp_agrupar.py", d("dos.csv"), "--pais", "CO").returncode == 0, "no mezcla países")
 
+# QA 2026-12-26: proporcion_domina con tres decimales no se lee como miles
+for _v in ("0.625", "0,625", 0.625):
+    ok(ve.leer_parametros(None, {**P, "proporcion_domina": _v})["proporcion_domina"] == 0.625, f"proporcion_domina {_v!r} se lee 0.625")
+try:
+    ve.leer_parametros(None, {**P, "proporcion_domina": "abc"})
+    ok(False, "proporcion_domina no numérica falla")
+except c.ErrorKwr:
+    ok(True, "proporcion_domina no numérica falla")
+
 print("\nRESULTADO:", "TODO CORRECTO" if fallos == 0 else "%d fallo(s)" % fallos)
 sys.exit(1 if fallos else 0)

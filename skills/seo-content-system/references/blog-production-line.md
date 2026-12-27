@@ -69,7 +69,7 @@ Antes de decir «pasa», comprobar que un aviso **ya existía sin tu cambio** (c
 ## 7. Flujo y estados (cada paso se puede repetir sin efectos dobles)
 
 `datos` (1 a 3 datos propios del cliente) → `borrador` (articulo.html + meta.json) → `anti-slop` → `assets` (imagen, PDF, láminas) → `preparado` (subir medios al CMS; reemplazar marcadores del PDF y de medios) → copia en borrador para vista previa → **aprobación escrita** → `aplicado` (respaldo automático de la entrada original y del SEO anterior, actualización, purga, verificación en vivo: 200, 1 H1, FAQ, canonical propio, sin noindex, imagen y PDF presentes, **bloques JSON-LD en vivo**) → `video` (el ID se añade después; la entrada se reconstruye y se vuelve a aplicar) → `redes` → `cerrado` (registro y siguiente paso).
-Un artículo nuevo al mes sin autorización extra; las redirecciones 301 y las despublicaciones siempre con aprobación.
+Un artículo nuevo al mes entra en el alcance acordado sin autorización de alcance extra; publicarlo sigue exigiendo la aprobación escrita del dueño. Las redirecciones 301 y las despublicaciones siempre con aprobación.
 
 ## 8. Derivados del artículo (mismo mensaje, formato propio)
 

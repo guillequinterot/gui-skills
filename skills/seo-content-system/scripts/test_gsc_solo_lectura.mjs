@@ -77,6 +77,38 @@ for (const [nombre, args] of [
   const antes = pedidas.length;
   ok(await correr(args) === 1 && pedidas.length === antes, `${nombre}: se rechaza antes de llamar`);
 }
+// QA 2026-12-26: la salida no puede caer dentro de la skill ni del repo por rutas engañosas
+{
+  const skill = path.dirname(new URL('../datos.csv', import.meta.url).pathname.replace(/^\/(?=[A-Za-z]:)/, ''));
+  const dentroPuntos = path.join(skill, '..x.csv');
+  const antes1 = pedidas.length;
+  ok(await correr([...base.slice(0, -1), dentroPuntos]) === 1 && pedidas.length === antes1 && !fs.existsSync(dentroPuntos), 'un nombre que empieza por «..» dentro de la skill se rechaza');
+  const enlace = path.join(tmp, 'enlace-skill');
+  fs.symlinkSync(skill, enlace, 'junction');
+  const porEnlace = path.join(enlace, 'por-enlace.csv');
+  const antes2 = pedidas.length;
+  ok(await correr([...base.slice(0, -1), porEnlace]) === 1 && pedidas.length === antes2 && !fs.existsSync(porEnlace), 'la salida por un enlace a la skill se rechaza');
+  fs.rmSync(enlace, { force: true });
+  const repo = path.dirname(path.dirname(skill));
+  if (path.basename(path.dirname(skill)) === 'skills') {
+    const enRepo = path.join(repo, 'qa-gsc-no-escribir.csv');
+    const antes3 = pedidas.length;
+    ok(await correr([...base.slice(0, -1), enRepo]) === 1 && pedidas.length === antes3 && !fs.existsSync(enRepo), 'la salida dentro del repo se rechaza');
+  }
+  try {
+    const colgante = path.join(tmp, 'colgante.csv');
+    fs.symlinkSync(path.join(skill, 'colado-qa.csv'), colgante);
+    const antes5 = pedidas.length;
+    ok(await correr([...base.slice(0, -1), colgante]) === 1 && pedidas.length === antes5 && !fs.existsSync(path.join(skill, 'colado-qa.csv')), 'la salida por un enlace a un archivo aún inexistente se rechaza');
+    fs.rmSync(colgante, { force: true });
+  } catch (e) {
+    if (e.code !== 'EPERM') throw e;
+    console.log('  omitido: este equipo no deja crear enlaces simbólicos (EPERM)');
+  }
+  const antes4 = pedidas.length;
+  ok(await correr([...base.slice(0, -1), credencial, '--forzar']) === 1 && pedidas.length === antes4 && JSON.parse(fs.readFileSync(credencial, 'utf8')).client_email === 'robot', 'la salida no puede pisar la credencial ni con --forzar');
+}
+
 const ajena = path.join(tmp, 'ajena.json');
 fs.writeFileSync(ajena, JSON.stringify({ ...cuenta, token_uri: 'https://tokens.invalid/token' }));
 const antes = pedidas.length;

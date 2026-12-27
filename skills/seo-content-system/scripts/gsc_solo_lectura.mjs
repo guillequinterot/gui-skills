@@ -21,6 +21,36 @@ const BANDERAS = ['listar', 'forzar'];
 const POR_PAGINA = 25000;
 const CARPETA_SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// Ruta real: resuelve enlaces (junctions, symlinks) del ancestro existente más cercano,
+// porque la salida puede no existir todavía.
+function rutaReal(p) {
+  let actual = path.resolve(p);
+  const resto = [];
+  for (;;) {
+    try {
+      return path.join(fs.realpathSync.native(actual), ...resto.reverse());
+    } catch {
+      const padre = path.dirname(actual);
+      if (padre === actual) return path.resolve(p);
+      resto.push(path.basename(actual));
+      actual = padre;
+    }
+  }
+}
+
+function dentroDe(carpeta, ruta) {
+  const rel = path.relative(carpeta, ruta);
+  return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
+}
+
+// Raíz del repo gui-skills si la skill vive en él (carpeta padre «skills»); si no, null.
+function raizRepo(skill) {
+  const padre = path.dirname(skill);
+  if (path.basename(padre) !== 'skills') return null;
+  const raiz = path.dirname(padre);
+  return fs.existsSync(path.join(raiz, '.git')) ? raiz : null;
+}
+
 export class ErrorGsc extends Error {
   constructor(mensaje, codigo = 1) {
     super(mensaje);
@@ -103,9 +133,29 @@ export function leerArgs(argv) {
   a.pais = a.pais?.toLowerCase();
   a.maxFilas = Number(a['max-filas'] ?? 100000);
   if (!Number.isInteger(a.maxFilas) || a.maxFilas < 1) throw new ErrorGsc('--max-filas es un entero mayor que 0');
-  const relativa = path.relative(CARPETA_SKILL, path.resolve(a.salida));
-  if (!relativa.startsWith('..') && !path.isAbsolute(relativa)) {
+  try {
+    if (fs.lstatSync(path.resolve(a.salida)).isSymbolicLink()) {
+      throw new ErrorGsc('la salida no puede ser un enlace: elige la ruta real del archivo');
+    }
+  } catch (e) {
+    if (e instanceof ErrorGsc) throw e;
+  }
+  const skillReal = rutaReal(CARPETA_SKILL);
+  const salidaReal = rutaReal(a.salida);
+  if (dentroDe(skillReal, salidaReal)) {
     throw new ErrorGsc('la salida son datos del proyecto: no se escribe dentro de la skill');
+  }
+  const repo = raizRepo(skillReal);
+  if (repo && dentroDe(repo, salidaReal)) {
+    throw new ErrorGsc('la salida son datos del proyecto: no se escribe dentro del repo');
+  }
+  if (a.credencial) {
+    const cred = rutaReal(a.credencial);
+    const mismoArchivo = fs.existsSync(cred) && fs.existsSync(salidaReal)
+      && fs.statSync(cred).ino === fs.statSync(salidaReal).ino && fs.statSync(cred).dev === fs.statSync(salidaReal).dev;
+    if (salidaReal === cred || mismoArchivo || (fs.existsSync(cred) && fs.statSync(cred).isDirectory() && dentroDe(cred, salidaReal))) {
+      throw new ErrorGsc('la salida no puede ser la credencial ni quedar dentro de su carpeta');
+    }
   }
   if (fs.existsSync(a.salida) && !a.forzar) throw new ErrorGsc('la salida ya existe; elige otra o usa --forzar');
   return a;
