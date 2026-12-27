@@ -239,13 +239,26 @@ def t_mezclar_no_sobrescribe():
             f.write("original")
         p = _mz(["--video", r("video.mp4"), "--musica", r("musica.wav"), "-o", r("salida.mp4")])
         intacto = open(r("salida.mp4")).read() == "original" and not os.path.exists(r("salida.mezcla.json"))
-        d = _mz(["--video", r("video.mp4"), "--voz", r("voz.wav"), "--musica", r("musica.wav"), "-o", r("nueva.mp4"), "--dry-run"])
-        seco = d.returncode == 0 and "PLAN" in d.stdout and not os.path.exists(r("nueva.mp4")) and not os.path.exists(r("nueva.mezcla.json"))
+        d = _mz(["--video", r("video.mp4"), "--voz", r("voz.wav"), "--musica", r("musica.wav"), "-o", r("nueva.mp4"), "--pistas", r("pistas"), "--dry-run"])
+        seco = d.returncode == 0 and "PLAN" in d.stdout and all(not os.path.exists(r(n)) for n in ("nueva.mp4", "nueva.mezcla.json", "nueva.srt", "pistas"))
         with open(r("efectos.json"), "w", encoding="utf-8") as f:
             json.dump({"biblioteca": r("no-existe"), "efectos": [{"t": 1.0, "id": "a", "categoria": "pop", "archivo": "pop/fs-467951-ui-button-click.ogg"}]}, f)
         c = _mz(["--video", r("video.mp4"), "--efectos", r("efectos.json"), "--cues", r("cues.json"), "-o", r("fx.mp4"), "--dry-run"])
         manda = c.returncode == 0 and "2.00 s  pop" in c.stdout and "cues sin efecto" in c.stdout
         return p.returncode != 0 and "ya existe" in p.stderr and intacto and seco and manda, "no sobrescribe; --dry-run no escribe; el cue manda sobre efectos.json"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_mezclar_salidas_coincidentes():
+    tmp = tempfile.mkdtemp(prefix="vea_mz_")
+    try:
+        r = _mz_material(tmp)
+        for informe in (r("salida.mp4"), r("salida.srt")):
+            p = _mz(["--video", r("video.mp4"), "--voz", r("voz.wav"), "-o", r("salida.mp4"), "--informe", informe])
+            if p.returncode == 0 or "mismo archivo" not in p.stderr or any(os.path.exists(r(n)) for n in ("salida.mp4", "salida.srt")):
+                return False, "la colisión no se rechazó antes de escribir"
+        return True, "informe coincidente con video o SRT rechazado sin escribir"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -294,6 +307,7 @@ AUDIO_TESTS = [
     ("musica recordar: exige la cita del usuario", t_musica_memoria),
     ("mezclar: nivel, pico, musica en huecos, SRT, video", t_mezclar_completa),
     ("mezclar: no sobrescribe y --dry-run no escribe", t_mezclar_no_sobrescribe),
+    ("mezclar: rechaza salidas coincidentes antes de escribir", t_mezclar_salidas_coincidentes),
     ("mezclar: funciona con una sola fuente", t_mezclar_una_fuente),
     ("mezclar: avisa con el segundo si la voz queda tapada", t_mezclar_avisa_tapada),
     ("efectos: varia la toma y no sonoriza lo que no toca", t_efectos),

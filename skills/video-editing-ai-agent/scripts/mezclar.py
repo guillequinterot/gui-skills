@@ -469,6 +469,9 @@ def main(argv=None):
         sys.exit("ERROR: no queda nada que mezclar")
     rutas_pistas = {k: os.path.join(a.pistas, k + ".wav") for k in pistas} if a.pistas else {}
     nuevos = [a.salida, informe] + ([salida_srt] if salida_srt else []) + list(rutas_pistas.values())
+    normalizadas = [os.path.normcase(os.path.realpath(p)) for p in nuevos]
+    if len(set(normalizadas)) != len(normalizadas):
+        sys.exit("ERROR: dos salidas apuntan al mismo archivo; usa nombres distintos")
     for p in nuevos:
         if os.path.exists(p):
             sys.exit(f"ERROR: ya existe {p}; no se sobrescribe, usa otro nombre")

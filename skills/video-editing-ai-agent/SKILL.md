@@ -57,7 +57,7 @@ Al primer «video», decide qué audio necesita la pieza, dilo en el plan y llam
 ```bash
 python scripts/mezclar.py --video imagen.mp4 --voz voz.wav --voz-desfase 0.35 --musica musica.wav --efectos efectos.json --cues cues.json -o pieza.mp4
 ```
-Archivo nuevo, imagen sin recodificar, −16 LUFS (`--lufs -14` si el destino lo pide) y pico medidos en el MP4, SRT corrido e informe `pieza.mezcla.json` con los segundos donde la voz casi no sobresale: léelos y pásaselos a quien vaya a escuchar.
+Archivo nuevo, imagen sin recodificar, objetivo de −16 LUFS con voz o música (`--lufs -14` si el destino lo pide) y pico medidos en el MP4; solo efectos no se normalizan a LUFS. Si hay SRT de voz, se desplaza; el informe `pieza.mezcla.json` muestra los segundos donde la voz casi no sobresale: léelos y pásaselos a quien vaya a escuchar.
 **Tiempos en este PC:** Qwen ~17 min y Chatterbox ~23 min por minuto de narración; ACE-Step ~12 min por 20 s. Avísalo y lanza en segundo plano mientras sigues con la imagen.
 **Lo que sigue pidiendo permiso:** gastar créditos (ElevenLabs/Magnific), instalar o descargar, exportar y publicar.
 

@@ -59,7 +59,7 @@ python <scripts>/voz.py guion.txt -o <proyecto>/voz [--voz CLAVE | --genero muje
    `--lista` muestra el orden; `--doctor` qué hay instalado; `--dry-run` enseña los comandos sin generar nada.
 4. **Verifica:** `matchRate` de la alineación (inteligible, no bonito), duración frente al video, y **una persona la escucha**. Claude no oye.
 5. **Guarda la toma aprobada:** `voz-meta.json` tiene voz y semilla; anótalo en el `video-handoff.md` del proyecto junto con la cita del usuario.
-6. **Mezcla** con la imagen (y música y efectos, si van): `python <scripts>/mezclar.py --video imagen.mp4 --voz <proyecto>/voz/voz.wav --voz-desfase 0.35 -o pieza.mp4`. Toma solo los tiempos por palabra y el SRT que deja `--align`, y escribe el SRT corrido con el mismo desfase.
+6. **Mezcla** con la imagen (y música y efectos, si van): `python <scripts>/mezclar.py --video imagen.mp4 --voz <proyecto>/voz/voz.wav --voz-desfase 0.35 -o pieza.mp4`. Usa los tiempos por palabra disponibles o estima los tramos por energía; si encuentra un SRT, lo escribe corrido con el mismo desfase. `--palabras` y `--srt` permiten indicar archivos explícitos.
 
 **Tiempo aproximado por minuto de narración** (este PC, CPU, ocupado): Kokoro ~1 min · Qwen ~17 · Chatterbox ~23. Orientativo: las muestras de ~10 s tardaron de 2 a 9 min (Qwen) y de 2,5 a 7 min (Chatterbox).
 
