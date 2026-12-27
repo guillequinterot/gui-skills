@@ -269,6 +269,7 @@ def main():
 
     final = os.path.join(a.out, "voz.wav")
     if v["motor"] == "kokoro":
+        items = []                                # sin bloques propios: voz_local.py lleva su cache
         cmd = [KOKORO_PY, os.path.join(HERE, "voz_local.py"), a.guion, "-o", os.path.join(a.out, "kokoro"), "--voice", v["voice"], "--lang", a.lang]
         if a.dry_run:
             print(subprocess.list2cmdline(cmd))

@@ -16,7 +16,7 @@ Incluye pruebas de REGRESION de fallos reales ya corregidos:
   - video_understand: debe avisar si el audio es mas corto que el video;
   - cut_dip: un corte directo da hueco 0 % y un corte con negro intermedio da hueco alto.
 """
-import argparse, glob, importlib, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, contextlib, glob, importlib, io, json, os, re, shutil, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -137,6 +137,27 @@ def t_voz_bloques():
     chunks = v.voz_local.spoken_text("Uno. Dos.\n\nTres.\n")
     n = {k: len(v.bloques(v.elegir(k), chunks)) for k in ("narradora", "ryan", "chatterbox-serena")}
     return n == {"narradora": 1, "ryan": 2, "chatterbox-serena": 3}, f"bloques {n} (diseñada: una sola llamada)"
+
+
+def t_voz_kokoro():
+    v = importlib.import_module("voz")
+    tmp = tempfile.mkdtemp(prefix="vea_kok_")
+    previo = (v.faltantes, v.ff, v.subprocess.run, sys.argv)
+    try:
+        guion = os.path.join(tmp, "g.txt")
+        with open(guion, "w", encoding="utf-8") as f:
+            f.write("Hola.\n")
+        v.faltantes, v.ff = (lambda voz: []), (lambda args: None)
+        v.subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0)
+        sys.argv = ["voz.py", guion, "-o", os.path.join(tmp, "out"), "--voz", "dora"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            codigo = v.main()
+        with open(os.path.join(tmp, "out", "voz-meta.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+    finally:
+        v.faltantes, v.ff, v.subprocess.run, sys.argv = previo
+        shutil.rmtree(tmp, ignore_errors=True)
+    return codigo == 0 and meta["voz"] == "dora", "voz.py con dora llega hasta voz-meta.json (sin generar audio)"
 
 
 def t_musica_revision():
@@ -303,6 +324,7 @@ AUDIO_TESTS = [
     ("voz: rehacer desde la cache no pisa el tiempo real de generacion", t_voz_computo),
     ("voz: respeta el orden de voces, el genero y las muestras aprobadas", t_voz_orden),
     ("voz: la voz disenada se genera en una sola llamada", t_voz_bloques),
+    ("REGRESION voz: las voces Kokoro no se caen al guardar los datos", t_voz_kokoro),
     ("musica revisar: detecta cola muda, pico y falta de duracion", t_musica_revision),
     ("musica recordar: exige la cita del usuario", t_musica_memoria),
     ("mezclar: nivel, pico, musica en huecos, SRT, video", t_mezclar_completa),
@@ -311,6 +333,172 @@ AUDIO_TESTS = [
     ("mezclar: funciona con una sola fuente", t_mezclar_una_fuente),
     ("mezclar: avisa con el segundo si la voz queda tapada", t_mezclar_avisa_tapada),
     ("efectos: varia la toma y no sonoriza lo que no toca", t_efectos),
+]
+
+
+# ---------------- remoto.py (sin red: el "equipo remoto" es una carpeta local y un `python -` de verdad)
+
+def _remoto(tmp, **ajustes):
+    """Config de prueba + remoto con el transporte cambiado. Devuelve (modulo, correr(args) -> (codigo, texto), restaurar)."""
+    remoto = importlib.import_module("remoto")
+    cfg = os.path.join(tmp, "config.json")
+    with open(cfg, "w", encoding="utf-8") as f:
+        json.dump(ajustes, f)
+    claves = ("GUI_SKILLS_CONFIG", "VEA_REMOTO", "VEA_REMOTO_HOST", "VEA_REMOTO_SSH", "PATH")
+    previo = {k: os.environ.get(k) for k in claves}
+    for k in claves[1:4]:
+        os.environ.pop(k, None)
+    os.environ["GUI_SKILLS_CONFIG"] = cfg
+    os.environ["PATH"] = os.path.dirname(shutil.which(FFMPEG) or FFMPEG) + os.pathsep + os.environ["PATH"]
+    original = remoto.Transporte
+
+    class Carpeta(original):
+        def cmd_agente(self, conectar=8):
+            return [sys.executable, "-"]
+
+        def subir(self, origenes, destino):
+            for o in origenes:
+                d = os.path.join(destino, os.path.basename(o))
+                shutil.copytree(o, d) if os.path.isdir(o) else shutil.copy2(o, d)
+
+        def bajar(self, origen, destino):
+            shutil.copy2(origen, destino)
+
+    remoto.Transporte = Carpeta
+
+    def correr(*args):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            codigo = remoto.main(list(args))
+        return codigo, buf.getvalue()
+
+    def restaurar():
+        remoto.Transporte = original
+        for k, v in previo.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    return remoto, correr, restaurar
+
+
+def t_remoto_sin_equipo():
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    remoto, correr, restaurar = _remoto(tmp)
+    try:
+        sin = correr("comprobar", "--para", "render")
+        lanzar = correr("lanzar", "musica", "--tema", "x", "--motor", "claude", "--pieza", "calida")
+        with open(os.environ["GUI_SKILLS_CONFIG"], "w", encoding="utf-8") as f:
+            json.dump({"remoto_host": "equipo-prueba", "remoto_trabajos": os.path.join(tmp, "a", "trabajos"), "remoto_activo": False}, f)
+        apagado_a_mano = correr("comprobar")
+        os.environ["VEA_REMOTO"] = "1"
+
+        def muerto(self, orden, limite=120):
+            raise remoto.SinConexion("sin red")
+
+        remoto.Transporte.agente = muerto
+        apagado = correr("comprobar", "--para", "voz")
+    finally:
+        restaurar()
+    got = [(sin[0], sin[1].split(":")[0]), (apagado_a_mano[0], apagado_a_mano[1].split(":")[0]), (apagado[0], apagado[1].split(":")[0])]
+    ok = got == [(0, "SIN_CONFIG"), (0, "DESACTIVADO"), (0, "APAGADO")] and lanzar[0] == 1
+    return ok, f"comprobar: {', '.join(g[1] for g in got)} (todos con codigo 0); lanzar sin equipo -> {lanzar[0]}"
+
+
+def t_remoto_ida_y_vuelta():
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    trabajos = os.path.join(tmp, "Escritorio con espacios", "trabajos")
+    _, correr, restaurar = _remoto(tmp, remoto_host="equipo-prueba", remoto_trabajos=trabajos)
+    try:
+        entrada = os.path.join(tmp, "mi audio.wav")
+        ff(["-f", "lavfi", "-i", "sine=f=220:d=1", entrada])
+        ajeno = os.path.join(trabajos, "no-es-un-trabajo")
+        os.makedirs(ajeno)
+        render = ("lanzar", "render", "--tema", "Prueba Ñandú", "--motor", "ffmpeg", "--entrada", entrada)
+        orden = ("--", "-i", "entrada/mi audio.wav", "salida/copia de prueba.wav")
+        seco = correr(*render, "--dry-run", *orden)
+        seco_limpio = seco[0] == 0 and os.listdir(trabajos) == ["no-es-un-trabajo"]
+        falta = correr("comprobar", "--para", "musica")
+        lanzado = correr(*render, *orden)
+        nombre = lanzado[1].split()[1]
+        for _ in range(120):
+            estado = correr("estado", nombre)
+            if " en_cola" not in estado[1] and " corriendo" not in estado[1]:
+                break
+            time.sleep(0.5)
+        destino = os.path.join(tmp, "resultados")
+        traido = correr("traer", nombre, "-o", destino)
+        salida = os.path.join(destino, nombre, "salida", "copia de prueba.wav")
+        llego = os.path.getsize(salida) if os.path.exists(salida) else 0
+        otra = correr("traer", nombre, "-o", destino)
+        with open(salida, "wb") as f:
+            f.write(b"mio")
+        choque = correr("traer", nombre, "-o", destino)
+        with open(salida, "rb") as f:
+            intacto = f.read() == b"mio"
+        sin_bandera = correr("limpiar", nombre)
+        sigue = os.path.isdir(os.path.join(trabajos, nombre))
+        borrado = correr("limpiar", nombre, "--si-borrar")
+        quedan = os.listdir(trabajos)
+    finally:
+        restaurar()
+    pasos = {"dry-run no crea nada": seco_limpio, "dice que motor falta": falta[1].startswith("FALTA") and "ace_step_model" in falta[1],
+             "lanza": lanzado[0] == 0 and nombre.endswith("-prueba-nandu"), "termina": ": terminado" in estado[1],
+             "trae": traido[0] == 0 and llego > 1000, "repetir no falla": otra[0] == 0 and "ya estaban" in otra[1],
+             "no sobrescribe": choque[0] == 1 and intacto, "limpiar pide bandera": sin_bandera[0] == 2 and sigue,
+             "limpia solo el suyo": borrado[0] == 0 and quedan == ["no-es-un-trabajo"]}
+    mal = [k for k, v in pasos.items() if not v]
+    return not mal, ("lanzar, estado, traer y limpiar en una ruta con espacios" if not mal
+                     else f"fallan {mal}: comprobar={falta[1][:200]!r} estado={estado[1][-120:]!r} traer={traido[1][-120:]!r}")
+
+
+def t_remoto_limpiar_seguro():
+    eq = importlib.import_module("remoto_equipo")
+    tmp = tempfile.mkdtemp(prefix="vea_rem_")
+    trabajos = os.path.join(tmp, "a", "trabajos")
+    fuera = os.path.join(tmp, "fuera")
+
+    def trabajo(ruta, traido):
+        os.makedirs(ruta)
+        for n in ("trabajo.json", "traido.json")[:2 if traido else 1]:
+            with open(os.path.join(ruta, n), "w", encoding="utf-8") as f:
+                f.write("{}")
+
+    def rechaza(nombre, raiz=trabajos):
+        try:
+            eq.atender({"op": "limpiar", "trabajos": raiz, "nombre": nombre, "confirmado": True}, cfg={})
+        except eq.Rechazo:
+            return True
+        return False
+
+    try:
+        trabajo(fuera, True)
+        trabajo(os.path.join(trabajos, "2026-01-01-sin-traer"), False)
+        casos = {"..": rechaza(".."), "salida del arbol": rechaza("2026-01-01-x/../../fuera"), "ruta absoluta": rechaza(fuera),
+                 "sin traer": rechaza("2026-01-01-sin-traer"), "raiz de disco": rechaza("2026-01-01-x", os.path.abspath(os.sep))}
+        vivo = os.path.join(trabajos, "2026-01-01-corriendo")
+        trabajo(vivo, True)
+        eq.escribir_json(os.path.join(vivo, "estado.json"), {"estado": "corriendo", "pid": os.getpid(), "marca": eq.marca_de_proceso(os.getpid())})
+        casos["en curso"] = rechaza("2026-01-01-corriendo")
+        eq.escribir_json(os.path.join(vivo, "estado.json"), {"estado": "corriendo", "pid": os.getpid(), "marca": -1})
+        casos["cortado sale interrumpido"] = eq.estado_de(vivo)["estado"] == "interrumpido"
+        if os.name == "nt":
+            import _winapi
+            _winapi.CreateJunction(fuera, os.path.join(trabajos, "2026-01-01-enlace"))
+            casos["junction hacia fuera"] = rechaza("2026-01-01-enlace")
+        casos["no borro nada ajeno"] = os.path.exists(os.path.join(fuera, "trabajo.json"))
+    finally:
+        enlace = os.path.join(trabajos, "2026-01-01-enlace")
+        if os.path.isdir(enlace):
+            os.rmdir(enlace)
+        shutil.rmtree(tmp, ignore_errors=True)
+    mal = [k for k, v in casos.items() if not v]
+    return not mal, "rechaza rutas ajenas, sin traer y en curso; detecta el cortado" if not mal else f"fallan: {mal}"
+
+
+REMOTO_TESTS = [
+    ("remoto: sin equipo, desactivado o apagado -> se hace local", t_remoto_sin_equipo),
+    ("remoto: ida y vuelta en ruta con espacios, sin sobrescribir", t_remoto_ida_y_vuelta),
+    ("remoto limpiar: solo trabajos traidos y dentro de su carpeta", t_remoto_limpiar_seguro),
 ]
 
 
@@ -705,7 +893,7 @@ def main():
         ok = (textos == ["Hola, mundo.", "Segunda frase con veinte cosas.", "Otro parrafo."] and gaps == [0.0, 0.3, 1.05])
         return ok, f"frases {textos}; pausas {gaps} (usa la forma hablada, sin marcadores ni notas)"
     check("voz_local: el guion se trocea en frases con la forma hablada, sin marcadores ni notas", voz_texto_ok)
-    for nombre, prueba in AUDIO_TESTS:
+    for nombre, prueba in AUDIO_TESTS + REMOTO_TESTS:
         check(nombre, prueba)
 
     def entrega_ok():

@@ -57,6 +57,7 @@ Sub-skill de [`video-editing-ai-agent`](../video-editing-ai-agent/SKILL.md). Her
 python <scripts>/voz.py guion.txt -o <proyecto>/voz [--voz CLAVE | --genero mujer|hombre] --align
 ```
    `--lista` muestra el orden; `--doctor` qué hay instalado; `--dry-run` enseña los comandos sin generar nada.
+   **Antes, mira el equipo remoto:** `python <scripts>/remoto.py comprobar --para voz --voz CLAVE`. Si dice `LISTO`, genera allá (`remoto.py lanzar voz guion.txt --tema T --voz CLAVE --align`, luego `estado` y `traer`); si no, aquí y dilo en una línea.
 4. **Verifica:** `matchRate` de la alineación (inteligible, no bonito), duración frente al video, y **una persona la escucha**. Claude no oye.
 5. **Guarda la toma aprobada:** `voz-meta.json` tiene voz y semilla; anótalo en el `video-handoff.md` del proyecto junto con la cita del usuario.
 6. **Mezcla** con la imagen (y música y efectos, si van): `python <scripts>/mezclar.py --video imagen.mp4 --voz <proyecto>/voz/voz.wav --voz-desfase 0.35 -o pieza.mp4`. Usa los tiempos por palabra disponibles o estima los tramos por energía; si encuentra un SRT, lo escribe corrido con el mismo desfase. `--palabras` y `--srt` permiten indicar archivos explícitos.
