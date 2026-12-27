@@ -97,6 +97,14 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-27 · caso-redes-02 · guille
+
+- **Qué se hizo:** Cambiar texto y adjuntos (PDF de 10 paginas y 10 imagenes) de dos posts ya programados, con respaldo previo.
+- **Salió bien:** editPost cambia texto y adjuntos conservando ID, fecha y hora: no hay que borrar ni se ocupa cupo del plan.
+- **Salió mal / incidencia:** nada relevante
+- **Regla candidata:** Para corregir un post programado, respaldar y editar (editPost) en vez de borrar y crear.
+- **Herramientas:** API GraphQL de Buffer
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -108,3 +116,4 @@ Cliente seguro de la API GraphQL de Buffer para crear borradores, programar y pu
 | Programar varios posts de video con ejecutores distintos: usar una carpeta de medios por tipo de pieza y limpiar solo cuando todos sus posts figuren sent. | caso-redes-02 | candidata |
 | Antes de crear en lote, comprobar que la lectura de la cola devuelve algo conocido; una cola vacia sin error se trata como lectura fallida. | caso-migracion-01 | candidata |
 | Antes de programar, revisar que las cifras de la pieza sigan siendo ciertas en la fecha de salida. | caso-video-blog-01 | candidata |
+| Para corregir un post programado, respaldar y editar (editPost) en vez de borrar y crear. | caso-redes-02 | candidata |
