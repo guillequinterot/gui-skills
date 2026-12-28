@@ -333,6 +333,14 @@ Contenido de la carpeta:
 - **Regla candidata:** Antes de publicar, medir foco, hover y presionado de cada tipo de control con un navegador automatizado, tambien sobre los fondos de color de acento.
 - **Herramientas:** Claude Code, Playwright, Chrome
 
+### 2026-12-28 · caso-marca-estudio-01 · guille
+
+- **Qué se hizo:** Web de un estudio creativo (WordPress con constructor visual): video incrustado como fondo del hero y 3 imágenes nuevas en el menú desplegable de servicios. Segunda vuelta pedida por el dueño: que el video arranque solo y que el hero sea más alto. Aprobado por el dueño.
+- **Salió bien:** Cada imagen del menú se asignó por el icono que representa y se comprimió (152 KB a 8 KB). Antes de tocar el video se diagnosticaron las causas de que no arrancara (portada tapada 5 s y espera a la carga, animaciones reducidas o ahorro de datos lo bloqueaban, sin reintento si el navegador frenaba el arranque): pasó a moverse en unos 3 s. El alto siguió la proporción del video en computador y se limitó en móvil para no cortar las palabras. Respaldo con script de reversa.
+- **Salió mal / incidencia:** La primera entrega se dio por buena porque el video se reproducía, pero el dueño no lo veía arrancar solo y lo quería más alto. No se confirmó en qué equipo lo vio; no se probó en teléfonos reales, Safari ni Firefox. El ejecutor no cargó esta skill. Arrancar aun con animaciones reducidas es un compromiso de accesibilidad, con botón de pausa. Incidencia: La primera purga de caché respondió que tuvo éxito y siguió sirviendo la página vieja: hubo que purgar por URL. El reproductor incrustado muestra sus botones unos segundos en cada vuelta y no se pueden quitar.
+- **Regla candidata:** En un hero con video de fondo, acordar antes de entregar: si debe arrancar siempre solo (también con animaciones reducidas, con botón de pausa) y qué alto se espera; preferir archivo propio a un reproductor incrustado; medir cuánto tarda en moverse, no solo si reproduce.
+- **Herramientas:** WordPress, constructor visual, caché de página, navegador integrado, WP-CLI
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -363,6 +371,7 @@ Contenido de la carpeta:
 | En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada. | caso-ds-03 | candidata |
 | Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
 | Antes de publicar, medir foco, hover y presionado de cada tipo de control con un navegador automatizado, tambien sobre los fondos de color de acento. | caso-ds-01 | candidata |
+| En un hero con video de fondo, acordar antes de entregar: si debe arrancar siempre solo (también con animaciones reducidas, con botón de pausa) y qué alto se espera; preferir archivo propio a un reproductor incrustado; medir cuánto tarda en moverse, no solo si reproduce. | caso-marca-estudio-01 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
