@@ -325,6 +325,14 @@ Contenido de la carpeta:
 - **Regla candidata:** ninguna
 - **Herramientas:** no indicadas
 
+### 2026-12-27 · caso-ds-01 · guille
+
+- **Qué se hizo:** Rediseño oscuro de un sitio propio publicado con aprobación del dueño (opcion A de varias maquetas, textos y precios). Despues el dueño pidio quitar el marco que encajonaba el diseño y se publico la version sin marco: fondos a sangre, 240 px por lado a 1920 (contenido 1440) y 80 px por seccion.
+- **Salió bien:** Publicar con respaldo previo, comparacion de hashes y capturas en varios anchos; documentar despues los valores reales en un kit en lugar de rediseñar.
+- **Salió mal / incidencia:** El marco se aprobo en maqueta y se retiro ya publicado. El estilo nuevo dejo estados desiguales (foco invisible sobre el color de acento, enlaces sin hover ni presionado) que aparecieron en el QA del kit.
+- **Regla candidata:** Antes de publicar, medir foco, hover y presionado de cada tipo de control con un navegador automatizado, tambien sobre los fondos de color de acento.
+- **Herramientas:** Claude Code, Playwright, Chrome
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -354,6 +362,7 @@ Contenido de la carpeta:
 | Antes de montar texto sobre foto, comprobar que hay zona pareja con contraste suficiente; no resolverlo con sombras. Si la foto no la tiene, pedir o generar fondo, o usar un bloque liso tras preguntar. | caso-marca-unas-01 | candidata |
 | En Figma, despues de redimensionar un marco con imagenes, verificar por script que ninguna quede distorsionada. | caso-ds-03 | candidata |
 | Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
+| Antes de publicar, medir foco, hover y presionado de cada tipo de control con un navegador automatizado, tambien sobre los fondos de color de acento. | caso-ds-01 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
