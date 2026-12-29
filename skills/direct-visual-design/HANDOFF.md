@@ -341,6 +341,14 @@ Contenido de la carpeta:
 - **Regla candidata:** En un hero con video de fondo, acordar antes de entregar: si debe arrancar siempre solo (también con animaciones reducidas, con botón de pausa) y qué alto se espera; preferir archivo propio a un reproductor incrustado; medir cuánto tarda en moverse, no solo si reproduce.
 - **Herramientas:** WordPress, constructor visual, caché de página, navegador integrado, WP-CLI
 
+### 2026-12-28 · caso-ds-01 · guille
+
+- **Qué se hizo:** QA visual, de botones y de animaciones de seis paginas de servicio con dos revisiones de modelo; correcciones en local, publicacion con respaldo aprobada por el usuario y verificacion en vivo por hash y clics reales
+- **Salió bien:** separar la revision visual de la de interaccion encontro dos fallas graves distintas (contenido inalcanzable en movil y un boton de video sin accion); probar con clics y teclado reales sobre el sitio publicado
+- **Salió mal / incidencia:** una prueba de visibilidad con espera corta dio un falso positivo en secciones con entrada animada; el guion de publicacion salio con saltos de linea de Windows y habia que convertirlo antes de subirlo Incidencia: con animaciones ligadas al scroll, las capturas de pagina completa deben hacerse con movimiento reducido y la prueba de visibilidad debe esperar al menos 400 ms
+- **Regla candidata:** en el QA de una web, incluir una pasada propia de interaccion (hover, pulsado, foco, teclado, movimiento reducido) ademas de la visual
+- **Herramientas:** no indicadas
+
 <!-- registro:fin -->
 
 ## 5. Reglas candidatas (sin aprobar)
@@ -372,6 +380,7 @@ Contenido de la carpeta:
 | Cuando el dueño pide usar el menu de un sitio existente, confirmar si conserva el tema claro u oscuro del sitio o sigue la guia. | caso-ds-03 | candidata |
 | Antes de publicar, medir foco, hover y presionado de cada tipo de control con un navegador automatizado, tambien sobre los fondos de color de acento. | caso-ds-01 | candidata |
 | En un hero con video de fondo, acordar antes de entregar: si debe arrancar siempre solo (también con animaciones reducidas, con botón de pausa) y qué alto se espera; preferir archivo propio a un reproductor incrustado; medir cuánto tarda en moverse, no solo si reproduce. | caso-marca-estudio-01 | candidata |
+| en el QA de una web, incluir una pasada propia de interaccion (hover, pulsado, foco, teclado, movimiento reducido) ademas de la visual | caso-ds-01 | candidata |
 
 ### Decisiones pendientes heredadas (del cierre del 2026-10-09)
 
